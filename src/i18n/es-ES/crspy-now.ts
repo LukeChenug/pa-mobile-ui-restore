@@ -1,0 +1,27 @@
+const translation = {
+  pageTitle: 'Crspy Now',
+  menuTitle: '01.Crspy Now',
+  pageAria: 'Página de chat principal Crspy Now',
+  chatAreaAria: 'Área de chat principal',
+  nowPanelToggleAria: 'Abrir panel Now',
+  heroPrefix: 'Hola, soy ',
+  heroBrand: 'Crspy',
+  heroSubtitle: '¿En qué puedo ayudarte?',
+  nowPanelAria: 'Panel Now',
+  nowPanelTitle: 'Quizá debas prestar atención a esto',
+  nowPanelCloseAria: 'Cerrar panel Now',
+  nowTabListAria: 'Pestañas Now',
+  nowTabSchedule: 'Agenda',
+  nowTabScheduleCount: '5',
+  nowTabTask: 'Tareas',
+  nowTabTaskCount: '3',
+  nowTabUsability: 'Usabilidad',
+  nowTabUsabilityCount: '4',
+  nowTabContacts: 'Contactos',
+  nowTabContactsCount: '5',
+  nowTabGoals: 'Objetivos',
+  nowTabGoalsCount: '0',
+  nowEmptyTitle: 'No hay contenido que requiera atención por ahora',
+};
+
+export default translation;

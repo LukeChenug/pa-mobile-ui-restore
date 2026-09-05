@@ -1,0 +1,460 @@
+.pageRoot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  background: #e5e5e5;
+  color: var(--text-primary);
+
+  :global {
+    button {
+      font-family: inherit;
+    }
+  }
+}
+
+.reopenBtn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: var(--space-elements-s) var(--space-elements-l);
+  border: var(--border-width-default) solid var(--border-weak-default);
+  border-radius: var(--radius-comp1);
+  background: var(--container-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-info-default);
+    outline-offset: 2px;
+  }
+}
+
+.modalRootInPreview {
+  pointer-events: auto;
+}
+
+.personalCenterModalRoot {
+  :global {
+    .h5-omni-modal-mask,
+    .ant-modal-mask {
+      background: rgba(0, 0, 0, 0.51) !important;
+    }
+
+    .h5-omni-modal-body,
+    .ant-modal-body {
+      overflow: hidden !important;
+    }
+  }
+}
+
+.personalCenterModal {
+  --hojo-modal-padding: 0;
+  --hojo-modal-max-height: none;
+  --pc-modal-width: 800px;
+  --pc-modal-height: 560px;
+
+  :global {
+    .h5-omni-modal-content,
+    .ant-modal-content {
+      width: var(--pc-modal-width) !important;
+      max-width: var(--pc-modal-width) !important;
+      max-height: none !important;
+      height: var(--pc-modal-height) !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      background: var(--background) !important;
+      border-radius: 16px !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
+    .h5-omni-modal-body,
+    .ant-modal-body {
+      margin-top: 0 !important;
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      height: 100% !important;
+      overflow: hidden !important;
+      display: flex !important;
+      flex-direction: column !important;
+      color: var(--text-primary);
+    }
+  }
+}
+
+.modalBody {
+  /* Figma textsecondary fallback #959693（与全局 --text-secondary #2b2d2880 不同） */
+  --text-secondary: #959693;
+  /*
+   * Figma 3137:35507 左侧区 198px = 侧栏 166px + 与主区间距 32px（原 190 区侧栏 +8px）
+   * 主内容区 546px；800 = 24 + 166 + 32 + 546 + 32
+   */
+  --pc-sidebar-zone-width: 198px;
+  --pc-main-gap: 32px;
+  --pc-main-width: 546px;
+  --pc-sidebar-width: calc(var(--pc-sidebar-zone-width) - var(--pc-main-gap));
+  --pc-nav-highlight-inset-left: 24px;
+  --pc-nav-highlight-inner-padding-left: 8px;
+  --pc-nav-content-inset-left: 32px;
+  --pc-body-padding-x: 32px;
+  --pc-sidebar-padding-right: 24px;
+  --pc-sidebar-text-inset-right: 24px;
+  --pc-nav-highlight-inset-right: 16px;
+
+  height: var(--pc-modal-height);
+  max-height: var(--pc-modal-height);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  overflow: hidden;
+}
+
+.body {
+  flex: 1 1 0;
+  min-height: 0;
+  height: 0;
+  display: flex;
+  gap: var(--pc-main-gap);
+  align-items: stretch;
+  overflow: hidden;
+  /* 侧栏内容左缘 24px；icon/标题再内缩 8px → 32px */
+  padding: 0 var(--pc-body-padding-x) 0 var(--pc-nav-highlight-inset-left);
+  box-sizing: border-box;
+}
+
+.sidebar {
+  width: var(--pc-sidebar-width);
+  flex: 0 0 var(--pc-sidebar-width);
+  align-self: stretch;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-right: 0.5px solid var(--border-weak-default);
+  box-sizing: border-box;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.sidebarScroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(43, 45, 40, 0.25) transparent;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(43, 45, 40, 0.2);
+    border-radius: 4px;
+  }
+}
+
+.sidebarScrollInner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px var(--pc-sidebar-text-inset-right) 32px 0;
+  box-sizing: border-box;
+}
+
+.navSection {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  /* 分组标题与 icon 对齐弹窗 x=32px（24 + 8） */
+  padding-left: var(--pc-nav-highlight-inner-padding-left);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.navSectionLabel {
+  margin: 0;
+  color: var(--text-secondary);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.navItem {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  padding: var(--space-elements-xs) 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+
+.navItemActive {
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    /* 背景左缘落在 navSection 左缘（弹窗 x=24px），icon 保持 x=32px */
+    left: calc(-1 * var(--pc-nav-highlight-inner-padding-left));
+    right: calc(-1 * (var(--pc-sidebar-padding-right) - var(--pc-nav-highlight-inset-right)));
+    background: var(--container-secondary);
+    border-radius: var(--radius-comp2);
+    z-index: -1;
+  }
+}
+
+.navIcon,
+.navLabel {
+  position: relative;
+}
+
+.navIcon {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  font-size: var(--size-icon-xs);
+  line-height: 0;
+  flex-shrink: 0;
+}
+
+.navLabel {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.main {
+  flex: 0 0 var(--pc-main-width);
+  width: var(--pc-main-width);
+  max-width: var(--pc-main-width);
+  min-width: 0;
+  min-height: 0;
+  padding: 32px 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.mainHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-m);
+  width: 100%;
+}
+
+.mainHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  min-width: 0;
+  flex: 1;
+}
+
+.mainTitle {
+  margin: 0;
+  color: var(--text-primary);
+  min-width: 0;
+
+  &:global(.cnHeadlineSStrong) {
+    color: var(--text-primary);
+  }
+}
+
+/* Figma 3137:35507 — 联系人「待确认」标题 */
+.contactsPanelTitle {
+  margin: 0;
+  min-width: 0;
+  color: var(--text-primary);
+
+  &:global(.cnHeadlineMsStrong) {
+    color: var(--text-primary);
+  }
+}
+
+.mainHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-m);
+  flex-shrink: 0;
+}
+
+.iconGhostBtn,
+.outlinePillBtn,
+.roundIconBtn,
+.listRow {
+  font: inherit;
+  appearance: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.iconGhostBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.backIcon {
+  width: 24px;
+  height: 24px;
+  font-size: 24px;
+  line-height: 0;
+}
+
+.outlinePillBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-elements-xxs);
+  height: 30px;
+  padding: 0 var(--space-elements-s);
+  border: none;
+  border-radius: 70px;
+  background: var(--container-primary);
+  color: var(--text-primary);
+  box-sizing: border-box;
+}
+
+.outlinePillIcon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+  line-height: 0;
+  flex-shrink: 0;
+}
+
+.outlinePillLabel {
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* Figma 3137:35507 — buttonXs-fill「名片上传」 */
+.uploadCardBtn {
+  height: 30px;
+  padding: 0 var(--space-elements-m);
+}
+
+.uploadCardBtnIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+  line-height: 0;
+  flex-shrink: 0;
+}
+
+.uploadCardBtnLabel {
+  color: var(--text-primary);
+  white-space: nowrap;
+
+  &:global(.cnBodyM) {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    line-height: 20px;
+  }
+}
+
+.roundIconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--container-secondary);
+  flex-shrink: 0;
+}
+
+.roundIcon {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  font-size: var(--size-icon-xs);
+  line-height: 0;
+}
+
+.listSection {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.listRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  color: var(--text-primary);
+}
+
+.listRowLabel {
+  color: var(--text-primary);
+}
+
+.listChevron {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  font-size: var(--size-icon-xs);
+  line-height: 0;
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.listDivider {
+  width: 100%;
+  height: 0.5px;
+  background: var(--divider-list);
+  flex-shrink: 0;
+}

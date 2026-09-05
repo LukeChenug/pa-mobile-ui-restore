@@ -1,0 +1,229 @@
+/* Figma 10010:3239 — 文档编辑-总览 */
+
+.pageRoot {
+  --doc-widget-section-gap: 40px;
+  --doc-widget-inner-gap: 20px;
+  --doc-widget-row-safe-gap: 30px;
+  --doc-widget-ref-row-active-bg: #ececec;
+
+  position: relative;
+}
+
+/* Figma 10534:3397 — 总览-调整生效中（仅 isUpdating 挂载） */
+.pageRootUpdating {
+  --text-primary-disabled: #cacac9;
+  --text-secondary: #959693;
+
+  position: relative;
+
+  .disabledText {
+    color: var(--text-primary-disabled);
+  }
+
+  .secondaryText {
+    color: var(--text-secondary);
+  }
+
+  .docBodyDimmed {
+    opacity: 0.4;
+  }
+
+  .fieldPlaceholder {
+    color: var(--text-primary-disabled);
+  }
+
+  .syncToBodyBtnDisabled {
+    cursor: not-allowed;
+    color: var(--text-primary-disabled);
+  }
+
+  .syncToBodyLabelDisabled {
+    color: var(--text-primary-disabled);
+  }
+
+  .inlineActionLabelDisabled {
+    color: var(--text-primary-disabled);
+  }
+
+  .pillBtnLabelDisabled {
+    color: var(--text-primary-disabled);
+  }
+
+  .docToolbarOutlineBtn {
+    opacity: 1;
+    color: var(--text-primary-disabled);
+    cursor: not-allowed;
+  }
+
+  .docToolbarOutlineBtnIcon {
+    color: inherit;
+  }
+
+  /* 图表下 AI调整/下载：文字 textPrimary */
+  .chartOutlineBtnLabelDimmed {
+    color: var(--text-primary);
+  }
+}
+
+.fieldBoxWithChevron {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fieldChevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  font-size: 16px;
+  line-height: 0;
+}
+
+.chartFrame {
+  width: 100%;
+  max-width: 836px;
+  aspect-ratio: 836 / 334;
+  border: 1px solid #f1f1f1;
+  border-radius: var(--radius-comp1);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.chartImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chartActionsEnum {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-elements-s);
+  align-items: flex-start;
+}
+
+.chartActionsGroup {
+  display: flex;
+  gap: var(--space-elements-s);
+  align-items: center;
+}
+
+.chartOutlineBtnLabel {
+  transform: translateY(1px);
+}
+
+.tableGuideBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: fit-content;
+  border-radius: var(--radius-comp1);
+  background: var(--background);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Figma 11284:3279 — 列表与表格 16px */
+.drivingBlockWithTable {
+  gap: 16px;
+}
+
+.tableGuide {
+  width: auto;
+  border-collapse: collapse;
+}
+
+.tableGuideTh {
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--container-secondary);
+  border-bottom: 1px solid var(--border-weak-default, #f1f1f1);
+  white-space: nowrap;
+
+  &:first-child {
+    padding-right: 16px;
+  }
+
+  &:last-child {
+    padding-left: 16px;
+  }
+}
+
+.tableGuideTd {
+  padding: 8px 12px;
+  color: var(--text-primary);
+  background: var(--container-primary);
+  border-bottom: 1px solid var(--border-weak-default, #f1f1f1);
+  vertical-align: top;
+  white-space: nowrap;
+
+  &:first-child {
+    padding-right: 16px;
+  }
+
+  &:last-child {
+    padding-left: 16px;
+  }
+}
+
+.tableGuide tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tableGuideActions {
+  display: flex;
+  gap: var(--space-elements-s);
+  align-items: center;
+}
+
+.editPanelFlow {
+  align-self: stretch;
+  min-height: 0;
+}
+
+.overviewPanelCard {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.toastStack {
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  align-items: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 45px;
+  padding: 13px 36px;
+  border-radius: 8px;
+  background: var(--icon-primary);
+  color: var(--text-inverse);
+  white-space: nowrap;
+}
+
+.toastText:global(.cnBodyL) {
+  margin: 0;
+  color: inherit;
+}
+
+.toastRetryUnderline {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

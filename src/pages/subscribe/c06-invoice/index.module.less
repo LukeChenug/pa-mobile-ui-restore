@@ -1,0 +1,339 @@
+/* c06 开票 — HTML 转页面；Token kebab-case；状态栏由 MobilePreview 承接 */
+
+@project-font-stack: var(--font-montserrat-name), var(--font-notosanssc-name), 'Montserrat', 'Noto Sans SC', sans-serif;
+
+.pageRoot {
+  width: 100%;
+  max-width: 402px;
+  margin: 0 auto;
+  position: relative;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background-color: var(--background);
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  border: 1px solid var(--border-weak-default);
+  overflow-x: clip;
+  box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+  font-family: @project-font-stack;
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+  }
+
+  :global(#hojo-header) {
+    flex-shrink: 0;
+  }
+}
+
+.scrollContent {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: clip;
+  padding: var(--space-elements-m) var(--space-elements-l) 96px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.invoiceCard {
+  background-color: var(--container-primary);
+  border: 1px solid var(--border-weak-default);
+  border-radius: var(--radius-comp0);
+  overflow: hidden;
+}
+
+.amountSummary {
+  display: none;
+}
+
+.isInvoiceIssued {
+  .amountSummary {
+    display: block;
+  }
+
+  .typeOptions {
+    display: none;
+  }
+
+  .invoiceTypeStatic {
+    display: block;
+  }
+
+  .invoiceInput[readonly] {
+    cursor: default;
+    color: var(--text-primary);
+    opacity: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .submitBtn {
+    background-color: var(--container-bp-default);
+    color: var(--text-inverse);
+    cursor: pointer;
+  }
+}
+
+.invoiceRow {
+  min-height: 52px;
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-elements-s);
+  padding: 0 var(--space-elements-m);
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: var(--space-elements-s);
+    right: var(--space-elements-s);
+    bottom: 0;
+    height: 0.5px;
+    background-color: var(--divider-list);
+  }
+
+  &:last-child::after {
+    display: none;
+  }
+}
+
+.invoiceLabel {
+  color: var(--text-primary);
+  white-space: nowrap;
+  width: 6em;
+}
+
+.invoiceTypeCell {
+  min-width: 0;
+}
+
+.typeOptions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xl);
+}
+
+.radioItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--text-primary);
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-secondary);
+    outline-offset: 2px;
+    border-radius: var(--radius-comp2);
+  }
+}
+
+.radioDot {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1px solid var(--border-weak-default);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: var(--container-primary);
+
+  svg {
+    opacity: 0;
+  }
+}
+
+.radioItemActive {
+  .radioDot {
+    background-color: var(--icon-primary);
+    border-color: var(--icon-primary);
+    color: var(--text-inverse);
+
+    svg {
+      opacity: 1;
+    }
+  }
+}
+
+.invoiceTypeStatic {
+  display: none;
+  color: var(--text-primary);
+}
+
+.fieldsGroupHidden {
+  display: none;
+}
+
+.fieldsGroup {
+  .invoiceRow:last-child::after {
+    display: none;
+  }
+}
+
+.invoiceInput {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  min-width: 0;
+
+  &::placeholder {
+    color: var(--text-primary-disabled);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.invoiceAmountValue {
+  display: block;
+  min-width: 0;
+  color: var(--text-primary);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.submitWrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--space-elements-s) var(--space-elements-l) var(--space-elements-l);
+  background: var(--background);
+}
+
+.submitBtn {
+  width: 100%;
+  height: var(--size-comph-s);
+  min-width: 88px;
+  padding: var(--space-elements-min) var(--space-card-padding-xms);
+  border: none;
+  border-radius: var(--radius-comp1);
+  background-color: var(--container-bs-default);
+  color: var(--text-primary-disabled);
+  cursor: not-allowed;
+}
+
+.submitBtnActive {
+  background-color: var(--container-bp-default);
+  color: var(--text-inverse);
+  cursor: pointer;
+}
+
+/* 与 k01-knowledge-home 网页链接弹窗同源（HojoPopup + uploadSheetHojoPopupBody） */
+.webLinkPopupSheet {
+  width: 100%;
+  background-color: var(--container-primary);
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+}
+
+.webLinkInputWrap {
+  margin-bottom: 40px;
+}
+
+.webLinkInput {
+  width: 100%;
+  padding: var(--space-elements-s) 0;
+  border: none;
+  border-bottom: 1px solid var(--text-primary);
+  background: transparent;
+  outline: none;
+  color: var(--text-primary);
+
+  &::placeholder {
+    color: var(--text-secondary);
+  }
+}
+
+.btnFull {
+  width: 100%;
+}
+
+.btnSmallPrimary {
+  height: var(--size-comph-s);
+  min-width: var(--size-comph-w-xl);
+  padding: var(--space-elements-min) var(--space-card-padding-xms);
+  background-color: var(--container-bp-default);
+  color: var(--text-inverse);
+  border-radius: var(--radius-comp1);
+}
+
+.btnSmallDisabled {
+  height: var(--size-comph-s);
+  min-width: var(--size-comph-w-xl);
+  padding: var(--space-elements-min) var(--space-card-padding-xms);
+  background-color: var(--container-secondary);
+  color: var(--text-primary-disabled);
+  border-radius: var(--radius-comp1);
+  cursor: not-allowed;
+}
+
+.webLinkSubmit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+
+  &:active:not(:disabled) {
+    opacity: 0.85;
+  }
+}
+
+.uploadSheetHojoPopupBody {
+  :global {
+    div[class*='customerPopupContainer'] > div:first-child {
+      padding: 20px 20px 0;
+      box-sizing: border-box;
+      height: 56px;
+      min-height: 56px;
+    }
+
+    div[class*='fullWidth']:not([class*='fitContainer'])
+      div[class*='customerPopupContainer']
+      > div[class*='contentWrapper'] {
+      max-height: calc(95vh - var(--safe-area-inset-bottom) - 56px);
+    }
+  }
+
+  /* 与 HTML upload-popup-close 一致：圆形背板 containerSecondary */
+  .closeBtnSurface {
+    background: var(--container-secondary);
+  }
+}

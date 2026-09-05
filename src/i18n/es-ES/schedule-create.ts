@@ -1,0 +1,71 @@
+const translation = {
+  pageTitle: 'Agregar agenda',
+  actions: {
+    close: 'Cerrar',
+    done: 'Listo',
+    addAttachment: 'Agregar archivo adjunto',
+  },
+  common: {
+    enterPlaceholder: 'Por favor ingresa',
+  },
+  dateFormats: {
+    short: 'd MMM',
+    full: 'd MMM yyyy',
+  },
+  defaults: {
+    trainingDuration: '1 hora',
+  },
+  scheduleTypes: {
+    normal: { name: 'General', titlePlaceholder: 'Titulo del evento' },
+    sports: { name: 'Deporte', titlePlaceholder: 'Agregar deporte' },
+    meeting: { name: 'Reunion', titlePlaceholder: 'Agregar reunion' },
+    movie: { name: 'Pelicula', titlePlaceholder: 'Agregar pelicula' },
+    flight: { name: 'Vuelo', titlePlaceholder: 'Agregar vuelo' },
+    train: { name: 'Tren', titlePlaceholder: 'Agregar tren' },
+  },
+  repeat: {
+    none: 'No repetir',
+    daily: 'Diariamente',
+    weekly: 'Semanalmente',
+    monthly: 'Mensualmente',
+    yearly: 'Anualmente',
+  },
+  remind: {
+    none: 'Sin recordatorio',
+    '5min': '5 minutos antes',
+    '15min': '15 minutos antes',
+    '30min': '30 minutos antes',
+    '1hour': '1 hora antes',
+    '1day': '1 dia antes',
+  },
+  fields: {
+    scheduleType: 'Tipo de agenda',
+    scheduleTypePicker: 'Elegir tipo de agenda',
+    meetingMinutes: { label: 'Minutas de reunion', placeholder: 'Vincular registro' },
+    meetingLink: { label: 'Enlace de reunion', placeholder: 'URL de la reunion' },
+    cinemaInfo: { label: 'Informacion del cine', placeholder: 'Ingresa informacion del cine' },
+    movieSeatNumber: { label: 'Numero de asiento', placeholder: 'Agregar numero de asiento' },
+    flightNumber: { label: 'Numero de vuelo', placeholder: 'Ingresa numero de vuelo' },
+    flightDepartureDate: { label: 'Fecha de salida' },
+    flightSeatNumber: { label: 'Numero de asiento', placeholder: 'Agregar numero de asiento' },
+    gateNumber: { label: 'Puerta de embarque' },
+    trainingDuration: { label: 'Duracion del entrenamiento' },
+    heartRateRange: { label: 'Frecuencia cardiaca', placeholder: 'Ingresa el rango de pulsaciones' },
+    trainNumber: { label: 'Numero de tren' },
+    departureStation: { label: 'Estacion de salida' },
+    arrivalStation: { label: 'Estacion de llegada' },
+    startTime: 'Hora de inicio',
+    endTime: 'Hora de finalizacion',
+    repeat: 'Repetir',
+    remind: 'Recordatorio',
+    participants: { label: 'Participantes' },
+    location: { label: 'Ubicacion' },
+    note: { placeholder: 'Quieres tomartelo con calma hoy?' },
+  },
+  aiSuggestion: {
+    title: 'Sugerencias dinamicas de IA',
+    description: 'Al activarlo, las sugerencias se actualizaran dinamicamente segun tu agenda diaria.',
+  },
+};
+
+export default translation;

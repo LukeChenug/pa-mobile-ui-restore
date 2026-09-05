@@ -1,0 +1,707 @@
+/* 与 global.less body、k04-merge-fragments `.pageRoot` 一致；表单控件默认常为系统字体，需 inherit */
+@project-font-stack: var(--font-montserrat-name), var(--font-notosanssc-name), 'Montserrat', 'Noto Sans SC', sans-serif;
+
+@oss-icon-pa: 'https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons';
+
+.cardContainer {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  background-color: var(--background);
+  color: var(--text-primary);
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+  font-family: @project-font-stack;
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+  }
+
+  :global(#hojo-header) {
+    flex-shrink: 0;
+  }
+}
+
+/** 与 merge 页 `.mergeFragmentsPopupFont` 同源：HojoPopup 挂到 workbench 等非 body 链路上时仍用项目字体栈 */
+.detailSheetPopupFont {
+  font-family: @project-font-stack;
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+  }
+}
+
+.moreWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.scrollContent {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.headerSection {
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+  background: linear-gradient(135deg, #F4F4F4 50%, #E5E5E5 100%);
+  border-radius: var(--radius-card);
+}
+
+.infoRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-m);
+  margin-bottom: var(--space-elements-m);
+}
+
+.coverIcon {
+  width: 64px;
+  height: 64px;
+  background-color: var(--container-bt-weak-default);
+  border-radius: var(--radius-in-card);
+  border: 1px solid var(--border-bt-weak-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    object-fit: contain;
+  }
+}
+
+.infoText {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.tagRow {
+  display: flex;
+  gap: var(--space-elements-xs);
+}
+
+.kbTypeTag, .statusTag {
+  padding: 2px var(--space-card-padding-left-right-xxs);
+  border-radius: var(--radius-comp2);
+}
+
+.kbTypeTag {
+  &.task {
+    background-color: var(--container-bt-weak-default);
+    color: var(--text-bt-default);
+    border: 1px solid var(--border-bt-weak-default);
+  }
+  &.topic {
+    background-color: var(--container-secondary);
+    color: var(--text-secondary);
+  }
+}
+
+.statusTag {
+  background-color: var(--container-secondary);
+  color: var(--text-bt-default);
+}
+
+.desc {
+  color: var(--text-primary);
+  margin-top: var(--space-elements-m);
+  line-height: 1.5;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-elements-m);
+  margin-top: var(--space-elements-s);
+  color: var(--text-secondary);
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-xxs);
+}
+
+.metaIcon {
+  color: var(--icon-primary);
+  flex-shrink: 0;
+}
+
+.statsRow {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-elements-l);
+}
+
+.statItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  .cnDisplayXxsStrong {
+    color: var(--text-primary);
+  }
+  .cnBodyS {
+    color: var(--text-secondary);
+  }
+}
+
+.pageContent {
+  padding: 0 var(--space-card-padding-left-right-s) var(--space-card-padding-updown-s);
+}
+
+.aiBannerGroup {
+  margin: var(--space-elements-xl) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xs);
+}
+
+.aiBanner {
+  background-color: var(--container-bt-weak-default);
+  border-radius: var(--radius-in-card);
+  padding: var(--space-elements-xs) var(--space-card-padding-left-right-xs);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-primary);
+
+  &.inverse {
+    background-color: var(--container-bp-default);
+    color: var(--text-inverse);
+    :global(.pa-icon) {
+      color: var(--text-inverse);
+    }
+    /* 提高特异性，压过 PaSystemIconRoot 的 .svg { color: var(--icon-primary) }，与正文同为 --text-inverse */
+    .aiBannerChevronInverse {
+      color: var(--text-inverse);
+    }
+  }
+}
+
+.aiContent {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+}
+
+/* 与 c01-private-cloud `.dynListHeader` / `.dynFilterBtn` 同源 */
+.veinsSectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-s);
+  margin-bottom: 24px;
+}
+
+.veinsSectionHeaderTitle {
+  color: var(--text-title);
+}
+
+.veinsSectionHeaderFilters {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.veinsFilterBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-xxs);
+  border: none;
+  border-radius: var(--radius-comp0);
+  background-color: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  padding: 0;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-info-default);
+    outline-offset: 2px;
+  }
+}
+
+.veinsFilterBtnFiltered {
+  color: var(--text-bt-default);
+
+  .veinsFilterBtnIcon {
+    color: var(--text-bt-default);
+  }
+}
+
+.veinsFilterBtnIcon {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  display: block;
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  background-color: currentColor;
+  mask-image: url('@{oss-icon-pa}/icon-pa-swap.svg');
+  -webkit-mask-image: url('@{oss-icon-pa}/icon-pa-swap.svg');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+/* —— 全部筛选弹窗：壳层与 c04-my-feedback「联系我们」HojoPopup 同源 —— */
+.filterSheetHojoPopupBody {
+  :global {
+    div[class*='customerPopupContainer'] > div:first-child {
+      padding: 20px 20px 0;
+      box-sizing: border-box;
+      height: 56px;
+      min-height: 56px;
+    }
+
+    div[class*='fullWidth']:not([class*='fitContainer'])
+      div[class*='customerPopupContainer']
+      > div[class*='contentWrapper'] {
+      max-height: calc(95vh - var(--safe-area-inset-bottom) - 56px);
+    }
+  }
+
+  .closeBtnSurface {
+    background: var(--container-secondary);
+  }
+}
+
+.filterSheetScroll {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+  max-height: calc(85vh - 56px - var(--safe-area-inset-bottom));
+  overflow-y: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* 与 k04-merge-fragments / guide card-tag 同源 */
+.filterSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+  padding-bottom: var(--space-elements-l);
+
+  &:last-of-type {
+    padding-bottom: 0;
+  }
+}
+
+.filterSectionTitle {
+  color: var(--text-title);
+  margin: 0;
+}
+
+.filterTagGrid {
+  display: grid;
+  gap: var(--space-elements-xs);
+  width: 100%;
+  min-width: 0;
+}
+
+.filterTagGridCols2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.filterTagGridCols3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.filterTag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-comph-xs);
+  padding: var(--space-elements-min) var(--space-card-padding-left-right-xxs);
+  border: none;
+  border-radius: var(--radius-comp2);
+  background-color: var(--container-secondary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+  width: 100%;
+  text-align: center;
+  word-break: break-word;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-info-default);
+    outline-offset: 2px;
+  }
+}
+
+.filterTagActive {
+  border: 1px solid var(--border-bt-weak-default);
+  background-color: var(--container-bt-weak-default);
+  color: var(--text-bt-default);
+}
+
+.filterDateRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  margin-top: var(--space-elements-xs);
+}
+
+.filterDateInput {
+  flex: 1;
+  min-width: 0;
+  height: var(--size-comph-xs);
+  border: none;
+  border-radius: var(--radius-comp2);
+  background-color: var(--container-secondary);
+  padding: 0 var(--space-card-padding-left-right-xs);
+  color: var(--text-primary);
+  box-sizing: border-box;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  text-align: center;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-info-default);
+    outline-offset: 2px;
+  }
+}
+
+/* 未选日期：占位文案色 */
+.filterDateInputPlaceholder {
+  color: var(--text-primary-disabled);
+}
+
+/* 已选日期：与 .filterTagActive 一致的高亮文字色 */
+.filterDateInputFilled {
+  color: var(--text-bt-default);
+}
+
+.filterDateInputFocused {
+  color: var(--text-bt-default);
+}
+
+.filterDatePickerBody {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  padding-bottom:0;
+
+  :global {
+    > div:first-child {
+      border: none !important;
+      background: transparent;
+    }
+  }
+}
+
+.filterDateDash {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.filterFooter {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-elements-s);
+  margin-top: var(--space-elements-l);
+  padding-top: var(--space-elements-s);
+}
+
+.filterFooterBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-comph-s);
+  min-width: 0;
+  border: none;
+  border-radius: var(--radius-comp1);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-info-default);
+    outline-offset: 2px;
+  }
+}
+
+.filterFooterBtnClear {
+  background-color: var(--container-secondary);
+  color: var(--text-primary);
+}
+
+.filterFooterBtnConfirm {
+  background-color: var(--container-bp-default);
+  color: var(--text-inverse);
+}
+
+.sectionBlock {
+  margin-bottom: var(--space-elements-xl);
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-elements-m);
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-primary);
+}
+
+.sectionCount {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-secondary);
+
+  /* 与「N个碎片」文案同色（--text-secondary），并压过系统图标默认 --icon-primary */
+  .sectionCountChevron {
+    color: var(--text-secondary);
+  }
+}
+
+.chipList {
+  display: flex;
+  gap: var(--space-elements-s);
+  overflow-x: auto;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.chipCard {
+  flex-shrink: 0;
+  min-width: 0;
+  width: 150px;
+  padding: var(--space-elements-m);
+  background-color: var(--container-primary);
+  border-radius: var(--radius-in-card);
+  border: 1px solid var(--border-weak-default);
+}
+
+/* 行裁剪放在内层，避免 padding 与 -webkit-box 同层导致多显示一行 */
+.chipCardText {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.sectionDivider {
+  height: 1px;
+  background-color: var(--divider-list);
+  margin-bottom: var(--space-elements-xl);
+}
+
+/**
+ * 与 k04-merge-fragments `.mergePrefHojoPopupBody` 同源：
+ * 仅标题、无副标题时压缩标题栏，避免 HojoPopup 默认 75px 预留副标题区。
+ * 内边距改由 `.sheetPopupBody` 只包内容区，不与标题栏叠加。
+ */
+.detailSheetHojoPopupBody {
+  :global {
+    div[class*='customerPopupContainer'] > div:first-child {
+      padding: 20px 20px 0;
+      box-sizing: border-box;
+      height: 56px;
+      min-height: 56px;
+    }
+  }
+}
+
+/** 对应 merge 页 `.actionPopupSheet`：仅内容区留白，不包一层到标题上 */
+.sheetPopupBody {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+}
+
+/** HojoPopup 头部右侧主操作，与 merge `.mergePrefPopupNext` 一致（非 absolute） */
+.sheetPopupAction {
+  color: var(--text-bt-default);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font-weight: 600;
+}
+
+.popupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: var(--space-elements-l);
+}
+
+.popupTitle {
+  color: var(--text-title);
+}
+
+.popupClose {
+  position: absolute;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  border: none;
+  background-color: var(--icon-primary);
+  mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+.popupAction {
+  position: absolute;
+  right: 0;
+  color: var(--text-bt-default);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-weight: 600;
+}
+
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xl);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-s);
+
+  label {
+    color: var(--text-title);
+    text-align: left;
+  }
+
+  input, textarea {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--icon-primary);
+    background: transparent;
+    padding: 0 0 var(--space-elements-xs) 0;
+    outline: none;
+    color: var(--text-primary);
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  textarea {
+    display: block;
+    overflow-y: hidden;
+    resize: none;
+    line-height: 1.6;
+  }
+}
+
+.typeRow {
+  display: flex;
+  gap: var(--space-elements-m);
+}
+
+.typeBtn {
+  flex: 1;
+  height: var(--size-button-xs);
+  border-radius: var(--radius-comp1);
+  border: none;
+  background-color: var(--container-secondary);
+  color: var(--text-secondary);
+  cursor: pointer;
+
+  &.active {
+    background-color: var(--container-bt-weak-default);
+    color: var(--text-bt-default);
+  }
+}
+
+.saveBtn {
+  background: transparent;
+  border: none;
+  color: var(--text-bt-default);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.iconGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-elements-xs);
+  padding: 0;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.iconCell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--container-secondary);
+  border-radius: var(--radius-in-card);
+  cursor: pointer;
+  border: 1px solid transparent;
+
+  img {
+    object-fit: contain;
+  }
+
+  &.active {
+    border-color: var(--text-bt-default);
+    background-color: var(--container-bt-weak-default);
+  }
+}

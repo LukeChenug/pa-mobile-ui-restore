@@ -1,0 +1,151 @@
+// 黑色按钮样式
+.customButton {
+  // 公共样式
+  box-sizing: border-box;
+  cursor: pointer;
+  /* 覆盖 antd Button 默认圆角（否则易呈更大圆角，视觉上接近 16） */
+  border-radius: var(--radius-comp1) !important;
+  padding: 10px 22px;
+  overflow: hidden; // 防止波纹效果溢出
+
+  // 默认样式（黑色按钮）
+  border: none;
+  color: var(--text-inverse);
+  background-color: var(--text-primary);
+
+  // 覆盖 antd 默认的 hover/active 效果
+  &:hover {
+    background-color: var(--text-primary) !important;
+    color: var(--text-inverse) !important;
+    border-color: var(--text-primary) !important;
+  }
+
+  &:active {
+    background-color: var(--text-primary) !important;
+    color: var(--text-inverse) !important;
+    border-color: var(--text-primary) !important;
+  }
+
+  &:focus {
+    background-color: var(--text-primary) !important;
+    color: var(--text-inverse) !important;
+    border-color: var(--text-primary) !important;
+  }
+
+  // 禁用点击波纹效果
+  &::after {
+    display: none !important;
+  }
+
+  // 禁用 antd 的 wave 效果
+  :global {
+    .ant-wave,
+    .h5-omni-wave,
+    .ant-click-animating-node,
+    .h5-omni-click-animating-node {
+      display: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+// 次级灰底（导出数据等）：与 .customButton 组合，优先级高于单类 hover，避免被 antd 默认态盖掉
+.customButton.muted {
+  background-color: var(--text-secondary) !important;
+  border: none !important;
+  color: var(--text-inverse) !important;
+
+  &:hover {
+    background-color: var(--text-secondary) !important;
+    color: var(--text-inverse) !important;
+    border-color: transparent !important;
+  }
+
+  &:active {
+    background-color: var(--text-secondary) !important;
+    color: var(--text-inverse) !important;
+    border-color: transparent !important;
+  }
+
+  &:focus {
+    background-color: var(--text-secondary) !important;
+    color: var(--text-inverse) !important;
+    border-color: transparent !important;
+  }
+}
+
+// 白色按钮样式（描边按钮）
+.customButton.white {
+  background-color: transparent !important;
+  border: 1px solid var(--text-primary) !important;
+  color: var(--text-primary) !important;
+
+  &:hover {
+    background-color: transparent !important;
+    color: var(--text-primary) !important;
+    border-color: var(--text-primary) !important;
+  }
+
+  &:active {
+    background-color: transparent !important;
+    color: var(--text-primary) !important;
+    border-color: var(--text-primary) !important;
+  }
+
+  &:focus {
+    background-color: transparent !important;
+    color: var(--text-primary) !important;
+    border-color: var(--text-primary) !important;
+  }
+}
+
+// 禁用按钮样式（与订阅页 ctaBtnDisabled 等设计 token 一致）
+.customButton.disabled,
+.customButton.disabled:disabled,
+.customButton.disabled[disabled] {
+  background-color: var(--container-bs-default) !important;
+  color: var(--text-primary-disabled) !important;
+  border: none !important;
+  cursor: not-allowed !important;
+  opacity: 1 !important;
+
+  &:hover {
+    background-color: var(--container-bs-default) !important;
+    color: var(--text-primary-disabled) !important;
+    border-color: transparent !important;
+  }
+
+  &:active {
+    background-color: var(--container-bs-default) !important;
+    color: var(--text-primary-disabled) !important;
+    border-color: transparent !important;
+  }
+
+  &:focus {
+    background-color: var(--container-bs-default) !important;
+    color: var(--text-primary-disabled) !important;
+    border-color: transparent !important;
+  }
+}
+
+// 尺寸变体
+.small {
+  height: 28px;
+  padding: 5px 16px;
+  border-radius: var(--radius-comp1) !important;
+}
+
+.large {
+  height: 44px;
+  padding: 12px 24px;
+  border-radius: var(--radius-comp1) !important;
+}
+
+.xlarge {
+  height: var(--size-comph-m);
+  min-height: var(--size-comph-m);
+  padding: 0 var(--space-elements-l);
+  border-radius: var(--radius-comp1) !important;
+}
+
+// 按钮内容包装器（已废弃，保留注释）

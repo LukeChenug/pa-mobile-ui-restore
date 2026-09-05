@@ -1,0 +1,41 @@
+.container {
+  padding: var(--space-elements-l);
+  background: var(--container-primary);
+  min-height: 100vh;
+}
+
+.section {
+  margin-bottom: var(--space-elements-xl);
+
+  h2 {
+    margin-bottom: var(--space-elements-xs);
+    color: var(--text-title);
+  }
+}
+
+.description {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-elements-m);
+}
+
+.demoCard {
+  composes: previewCard from '../_shared/ui-component-doc.module.less';
+}
+
+.hint {
+  margin-top: var(--space-elements-s);
+  color: var(--text-secondary);
+}
+
+.tabContent {
+  padding: var(--space-elements-m);
+  color: var(--text-primary);
+  min-height: 80px;
+}
+
+.stickyDemo {
+  max-height: 240px;
+  overflow: auto;
+  border: 1px solid var(--container-secondary);
+  border-radius: var(--radius-comp0);
+}

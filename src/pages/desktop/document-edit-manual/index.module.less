@@ -1,0 +1,412 @@
+/* Figma 8158:2858 — 文档编辑-章节-手动编辑 */
+
+.pageRoot {
+  --doc-manual-canvas-bg: #e5e5e5;
+  --doc-manual-section-gap: 40px;
+  --doc-manual-toolbar-gap: 28px;
+  --doc-manual-rail-w: 58px;
+
+  min-height: 100%;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  box-sizing: border-box;
+  background: var(--doc-manual-canvas-bg);
+  color: var(--text-primary);
+  padding-bottom: calc(6px + var(--safe-area-inset-bottom, 0px));
+}
+
+.rail {
+  width: var(--doc-manual-rail-w);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 14px;
+  box-sizing: border-box;
+}
+
+.windowControls {
+  display: flex;
+  gap: var(--space-elements-xs);
+  margin-bottom: 28px;
+}
+
+.dot {
+  width: var(--space-elements-s);
+  height: var(--space-elements-s);
+  border-radius: 50%;
+
+  &.red {
+    background: #ff5f56;
+  }
+
+  &.yellow {
+    background: #ffbd2e;
+  }
+
+  &.green {
+    background: #34c759;
+  }
+}
+
+.railLogo {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  font-size: var(--size-icon-m);
+  display: inline-flex;
+  line-height: 0;
+  flex-shrink: 0;
+}
+
+.railNav {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-l);
+  align-items: center;
+}
+
+.railIconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-comph-xxs);
+  height: var(--size-comph-xxs);
+  line-height: 0;
+  flex-shrink: 0;
+}
+
+.railIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-comph-xxs);
+  height: var(--size-comph-xxs);
+  font-size: var(--size-comph-xxs);
+  line-height: 0;
+
+  :global(.anticon) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--size-comph-xxs);
+    height: var(--size-comph-xxs);
+    line-height: 0;
+  }
+}
+
+.railAvatar {
+  margin-top: auto;
+  margin-bottom: var(--space-elements-s);
+  width: var(--size-comph-xs);
+  height: var(--size-comph-xs);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.documentCard {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--doc-manual-section-gap);
+  padding: 20px 32px 40px;
+  border-radius: var(--radius-comp0);
+  background: var(--background);
+  box-sizing: border-box;
+}
+
+.docHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+}
+
+.docToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-m);
+}
+
+.docToolbarLeft,
+.historyGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-m);
+}
+
+.docToolbarRight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-s);
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-xxs);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.toolbarDivider {
+  display: block;
+  width: var(--border-width-default);
+  height: var(--space-elements-m);
+  background: var(--border-weak-default);
+  flex-shrink: 0;
+}
+
+.redoIcon {
+  transform: scaleX(-1);
+}
+
+.updatedAt {
+  display: inline-flex;
+  align-items: center;
+  height: 16px;
+  line-height: 16px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transform: translateY(2px);
+
+  &:global(.cnBodyS) {
+    line-height: 16px;
+  }
+}
+
+.outlineBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-elements-xxs);
+  height: 30px;
+  padding: 0 var(--space-elements-s);
+  border: var(--border-width-default) solid var(--border-weak-default);
+  border-radius: 20px;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-primary);
+  box-sizing: border-box;
+
+  .outlineBtnLabel:global(.cnBodyS) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--size-icon-xs);
+    line-height: var(--size-icon-xs);
+    box-sizing: border-box;
+  }
+}
+
+.outlineBtnIcon {
+  display: block;
+  flex-shrink: 0;
+  line-height: 0;
+  color: var(--icon-primary);
+}
+
+.toolbarIcon,
+.formatIcon,
+.headingMenuIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  flex-shrink: 0;
+  font-size: var(--size-icon-xs);
+  line-height: 0;
+  color: var(--icon-primary);
+
+  :global(.anticon) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+  }
+}
+
+.headerDivider {
+  width: 100%;
+  height: var(--border-width-default);
+  background: var(--border-weak-default);
+}
+
+.formatToolbarWrap {
+  position: relative;
+}
+
+.formatToolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--doc-manual-toolbar-gap);
+  min-height: var(--size-comph-xs);
+}
+
+.formatControlWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.formatControlActiveBg {
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  height: var(--space-elements-xl);
+  transform: translateY(-50%);
+  border-radius: var(--radius-comp2);
+  background: var(--container-primary);
+  pointer-events: none;
+}
+
+.formatControlActiveBgSingle {
+  width: calc(var(--size-icon-xs) + 8px);
+}
+
+.formatControlActiveBgHeading {
+  width: calc(var(--size-icon-xs) + 2px + 10px + 8px);
+}
+
+.headingControl {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.headingChevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+  font-size: 10px;
+  line-height: 0;
+
+  :global(.anticon) {
+    display: inline-flex;
+    line-height: 0;
+  }
+}
+
+.headingMenu {
+  position: absolute;
+  top: calc(100% + var(--space-elements-xs));
+  left: -4px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+  padding: var(--space-elements-m);
+  border: var(--border-width-default) solid var(--container-primary);
+  border-radius: var(--space-elements-s);
+  background: color-mix(in srgb, var(--container-primary) 90%, transparent);
+  backdrop-filter: blur(7.5px);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 10%);
+  box-sizing: border-box;
+}
+
+.headingMenuItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.headingMenuLabel {
+  margin: 0;
+}
+
+.formatIconBtn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.formatDivider {
+  display: block;
+  width: 0.5px;
+  height: var(--size-comph-xs);
+  background: var(--border-weak-default);
+  flex-shrink: 0;
+}
+
+.docBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--doc-manual-section-gap);
+}
+
+.docTitle {
+  margin: 0;
+  color: var(--text-title);
+}
+
+.docContent {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.docIntro,
+.sectionBody {
+  margin: 0;
+}
+
+.docSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+}
+
+.sectionTitle {
+  margin: 0;
+}
+
+.drivingBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xs);
+}
+
+.drivingTitle {
+  margin: 0;
+}
+
+.drivingList {
+  margin: 0;
+  padding-left: var(--space-elements-xl);
+
+  li + li {
+    margin-top: var(--space-elements-xs);
+  }
+}
+
+.dataSource {
+  margin: 0;
+  max-width: 362px;
+  color: var(--text-secondary);
+}

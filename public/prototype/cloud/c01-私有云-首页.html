@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>私有云 · 首页</title>
+  <!-- 设计规范：guideline/hojo-oversea-style-guide.html -->
+  <!-- 非工作台预览：项目根目录执行 npm run preview:html:cloud-home，浏览器打开 http://127.0.0.1:8899/src/pages/cloud/c01-私有云-首页.html -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    p, h1, h2, h3, h4, h5, h6 {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: var(--spaceElementsMin);
+      background: transparent;
+    }
+
+    :root {
+      --iconPrimary: #2B2D28;
+      --iconInverseVar: #FFFFFFE6;
+      --textPrimary: #2B2D28;
+      --textTitle: #2B2D28;
+      --textInverse: #FFFFFF;
+      --textSecondary: #2B2D2880;
+      --textInfoDefault: #7280D3;
+      --textBtDefault: #997B1B;
+      --containerPrimary: #FFFFFF;
+      --containerSecondary: #2B2D280D;
+      --containerBpDefault: #2B2D28;
+      --containerBsDefault: #0000001A;
+      --containerBtWeakDefault: #EDECE1;
+      --textPrimaryDisabled: #2B2D281A;
+      --Background: #F4F4F4;
+      --dividerList: #2B2D281A;
+      --borderWeakDefault: #2B2D281A;
+      --borderBtWeakDefault: #E6E5D9;
+      --radiusComp0: 8px;
+      --radiusComp1: 10px;
+      --radiusCard: 16px;
+      --spaceElementsMin: 0px;
+      --spaceElementXxs: 4px;
+      --spaceElementsXxxs: 2px;
+      --spaceElementsXs: 8px;
+      --spaceElementsS: 12px;
+      --spaceElementsM: 16px;
+      --spaceElementsL: 20px;
+      --spaceElementsXl: 24px;
+      --spaceCardPaddingUpdownS: 20px;
+      --spaceCardPaddingLeftRightS: 20px;
+      --spaceCardPaddingXms: 12px;
+      --sizeComphWXl: 88px;
+      --sizeIconXs: 16px;
+      --sizeIconM: 24px;
+      --sizeComphXs: 28px;
+      --sizeComphS: 44px;
+      --sizeAvatarS: 44px;
+    }
+
+    .cnHeadlineXsStrong { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMsStrong { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMStrong { font-size: 28px; font-weight: 600; line-height: 1.3; }
+    .cnBodyS { font-size: 12px; font-weight: 400; line-height: 1.3; }
+    .cnBodyM { font-size: 14px; font-weight: 400; line-height: 1.6; }
+    .cnBodyL { font-size: 16px; font-weight: 400; line-height: 1.6; }
+    .cnBodyMTight { font-size: 14px; font-weight: 400; line-height: 1.3; }
+    .cnAiHeadlineXxs {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.03em;
+    }
+
+    html, body {
+      width: 100vw;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: var(--spaceElementsL) 0;
+      background-color: var(--Background);
+      font-family: 'Montserrat', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--textPrimary);
+    }
+
+    .page-shell {
+      width: 402px;
+      min-height: 874px;
+      max-height: 874px;
+      background-color: var(--Background);
+      border: 1px solid var(--borderWeakDefault);
+      box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+      overflow-x: hidden;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* 悬浮头部：状态栏 + 标题栏（guideline/hojo-oversea-style-guide.html — floating-header） */
+    .floating-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      flex-shrink: 0;
+      background-color: var(--Background);
+    }
+
+    .floating-header::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--sizeAvatarS) * 2);
+      background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--Background) 85%, transparent) 0%,
+        color-mix(in srgb, var(--Background) 60%, transparent) 70%,
+        color-mix(in srgb, var(--Background) 20%, transparent) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .floating-header .status-bar {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 var(--spaceElementsL);
+      color: var(--textPrimary);
+    }
+
+    .status-bar-icons {
+      display: flex;
+      gap: var(--spaceElementXxs);
+      align-items: center;
+    }
+
+    .floating-header .nav-header {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 var(--spaceElementsL);
+    }
+
+    .floating-header .nav-back-link {
+      position: absolute;
+      left: var(--spaceElementsXl);
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .floating-header .nav-back-link img {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: block;
+    }
+
+    .floating-header .nav-title {
+      color: var(--textTitle);
+    }
+
+    .status-signal path {
+      fill: var(--iconPrimary);
+    }
+
+    .status-battery-outline {
+      stroke: var(--iconPrimary);
+      fill: none;
+    }
+
+    .status-battery-fill {
+      fill: var(--iconPrimary);
+    }
+
+    .page-main {
+      flex: 1;
+      width: 100%;
+      padding: var(--spaceElementsL) var(--spaceElementsL) var(--spaceElementsXl);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsL);
+    }
+
+    /*
+     * HojoMobileCard（fullWidth）+ personal-center .surfaceCard
+     * 对应 React：HojoMobileCard maxWidth="full" + className surfaceCard
+     */
+    .mobile-card {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      box-sizing: border-box;
+      border-radius: var(--radiusCard);
+      border: 1px solid var(--borderBtWeakDefault);
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      box-shadow: none;
+    }
+
+    .surface-card {
+      border-color: var(--borderWeakDefault);
+      background: color-mix(in srgb, var(--containerPrimary) 88%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .storage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .storage-left {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsXs);
+      min-width: 0;
+    }
+
+    .storage-icon-sq {
+      flex-shrink: 0;
+      width: var(--sizeComphXs);
+      height: var(--sizeComphXs);
+      border-radius: var(--radiusComp0);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .storage-icon-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .storage-titles {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsXs);
+      min-width: 0;
+      flex-wrap: nowrap;
+    }
+
+    .storage-title {
+      color: var(--textPrimary);
+      line-height: 1.3;
+    }
+
+    .storage-meta {
+      color: var(--textSecondary);
+      line-height: 1.3;
+      opacity: 0.85;
+    }
+
+    .storage-sync {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .storage-sync-icon {
+      display: block;
+      width: var(--sizeIconXs);
+      height: var(--sizeIconXs);
+      flex-shrink: 0;
+      background-color: var(--textBtDefault);
+      mask-image: url('../../assets/pa/icon/system/system-queue-loading.svg');
+      -webkit-mask-image: url('../../assets/pa/icon/system/system-queue-loading.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .storage-view {
+      color: var(--textPrimary);
+    }
+
+    .storage-bottom {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsS);
+      width: 100%;
+    }
+
+    .storage-stat-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .pct-block {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--spaceElementsXs);
+    }
+
+    .pct {
+      color: var(--textPrimary);
+      line-height: 1.3;
+    }
+
+    .used-label {
+      margin: 0 0 var(--spaceElementXxs);
+      color: var(--textSecondary);
+      line-height: 1.3;
+    }
+
+    .capacity {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--spaceElementsXs);
+      padding-bottom: var(--spaceElementXxs);
+    }
+
+    .capacity-used {
+      color: var(--textPrimary);
+      line-height: 1.3;
+    }
+
+    .capacity-total {
+      color: var(--textSecondary);
+      line-height: 1.3;
+    }
+
+    .progress {
+      position: relative;
+      width: 100%;
+      height: 4px;
+    }
+
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1px;
+      height: 1px;
+      background: var(--textSecondary);
+      opacity: 0.48;
+    }
+
+    .progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 4px;
+      background: var(--iconPrimary);
+      width: 58.25%;
+      max-width: 100%;
+    }
+
+    /* 按钮组件：guideline — .demo-btn + 小按钮(主要/次要) */
+    .demo-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      font: inherit;
+      text-decoration: none;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .demo-btn:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+    }
+
+    .btn-small-primary {
+      height: var(--sizeComphS);
+      min-width: var(--sizeComphWXl);
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingXms);
+      background-color: var(--containerBpDefault);
+      color: var(--textInverse);
+      border-radius: var(--radiusComp1);
+    }
+
+    .btn-small-secondary {
+      height: var(--sizeComphS);
+      min-width: var(--sizeComphWXl);
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingXms);
+      background-color: var(--containerBsDefault);
+      color: var(--textPrimary);
+      border-radius: var(--radiusComp1);
+    }
+
+    /* 上传：无底色，描边与文案同色 textPrimary */
+    .btn-small-outline {
+      height: var(--sizeComphS);
+      min-width: var(--sizeComphWXl);
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingXms);
+      box-sizing: border-box;
+      background-color: transparent;
+      color: var(--textPrimary);
+      border: 1px solid var(--textPrimary);
+      border-radius: var(--radiusComp1);
+    }
+
+    .storage-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spaceElementsS);
+      width: 100%;
+      margin-top: var(--spaceElementsXs);
+    }
+
+    .storage-actions .demo-btn {
+      flex: 1 1 0;
+      min-width: var(--sizeComphWXl);
+    }
+
+    /*
+     * 数据管理卡片：showcase-card + HojoMobileSettingsList 列表行（guideline）
+     * 图标路径与 iconLibrary 一致，相对 public/assets（本地预览不依赖工作台 /assets 挂载）
+     */
+    .data-mgmt-card {
+      background-color: var(--containerPrimary);
+      border-color: var(--borderWeakDefault);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .data-mgmt-title {
+      color: var(--textTitle);
+      margin-bottom: var(--spaceElementsS) !important;
+    }
+
+    .data-mgmt-list {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .data-mgmt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spaceElementsS);
+      width: 100%;
+      min-height: var(--sizeComphS);
+      padding: var(--spaceElementsM) var(--spaceElementsMin);
+      box-sizing: border-box;
+      text-decoration: none;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+      border-bottom: 0.5px solid var(--dividerList);
+    }
+
+    .data-mgmt-row:last-child {
+      border-bottom: none;
+      padding-bottom: var(--spaceElementsMin);
+    }
+
+    .data-mgmt-row:first-of-type {
+      padding-top: var(--spaceElementsMin);
+    }
+
+    .data-mgmt-row:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+      border-radius: var(--radiusComp0);
+    }
+
+    .data-mgmt-row-start {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsS);
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* 主图标：圆角矩形底（guide — sizeComphS 44 + containerBtWeakDefault + radiusComp0） */
+    .data-mgmt-icon {
+      flex-shrink: 0;
+      width: var(--sizeComphS);
+      height: var(--sizeComphS);
+      border-radius: var(--radiusComp0);
+      background-color: var(--containerBtWeakDefault);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .data-mgmt-icon img {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: block;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .data-mgmt-label {
+      color: var(--textPrimary);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .data-mgmt-row-end {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spaceElementsXs);
+      flex-shrink: 0;
+    }
+
+    .data-mgmt-value {
+      color: var(--textSecondary);
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .data-mgmt-chevron {
+      width: var(--sizeIconXs);
+      height: var(--sizeIconXs);
+      flex-shrink: 0;
+      display: block;
+      color: var(--textSecondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 悬浮头部：状态栏 + 标题栏 -->
+    <div class="floating-header">
+      <div class="status-bar">
+        <span class="cnHeadlineXsStrong nav-title">9:41</span>
+        <div class="status-bar-icons">
+          <svg class="status-signal" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 10H3V7H1V10ZM5 10H7V5H5V10ZM9 10H11V3H9V10ZM13 10H15V1H13V10Z"/></svg>
+          <svg class="status-battery" width="24" height="12" viewBox="0 0 24 12" aria-hidden="true">
+            <rect class="status-battery-outline" x="1" y="1" width="20" height="10" rx="2.5"/>
+            <rect class="status-battery-fill" x="3" y="3" width="16" height="6" rx="1"/>
+          </svg>
+        </div>
+      </div>
+      <div class="nav-header">
+        <a href="../knowledge/k01-知识库首页.html" class="nav-back-link" aria-label="返回">
+          <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-back.svg" alt="">
+        </a>
+        <h1 class="nav-title cnHeadlineMsStrong">私有云</h1>
+      </div>
+    </div>
+
+    <main class="page-main">
+      <!-- 个人中心 HojoMobileCard + surfaceCard 存储空间卡片 -->
+      <section class="mobile-card surface-card" aria-label="存储空间">
+        <div class="storage-top">
+          <div class="storage-left">
+            <div class="storage-icon-sq" aria-hidden="true">
+              <svg class="storage-icon-img" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="28" height="28" rx="8" fill="#2B2D28"/>
+                <g clip-path="url(#pcStorageCloudClip)">
+                  <path d="M17.4453 10.5546C15.0822 10.5546 13.0664 12.0416 12.2825 14.131L13.5732 14.6149C14.1611 13.0479 15.673 11.9327 17.4453 11.9327C17.9265 11.9327 18.3884 12.0149 18.8179 12.166C20.4265 12.732 21.5796 14.2648 21.5796 16.067C21.5796 18.3503 19.7286 20.2013 17.4453 20.2013H10.5549C8.27157 20.2013 6.42059 18.3503 6.42059 16.067C6.42059 14.2648 7.57368 12.732 9.18232 12.166C9.17864 12.0887 9.17678 12.0109 9.17678 11.9327C9.17678 9.26885 11.3363 7.10938 14.0001 7.10938C16.234 7.10938 18.1132 8.62803 18.6616 10.6892C18.2703 10.6011 17.8632 10.5546 17.4453 10.5546Z" fill="#F4F4F4"/>
+                  <path d="M17.4453 10.5546C15.0822 10.5546 13.0664 12.0416 12.2825 14.131L13.5732 14.6149C14.1611 13.0479 15.673 11.9327 17.4453 11.9327C17.9265 11.9327 18.3884 12.0149 18.8179 12.166C20.4265 12.732 21.5796 14.2648 21.5796 16.067C21.5796 18.3503 19.7286 20.2013 17.4453 20.2013H10.5549C8.27157 20.2013 6.42059 18.3503 6.42059 16.067C6.42059 14.2648 7.57368 12.732 9.18232 12.166C9.17864 12.0887 9.17678 12.0109 9.17678 11.9327C9.17678 9.26885 11.3363 7.10938 14.0001 7.10938C16.234 7.10938 18.1132 8.62803 18.6616 10.6892C18.2703 10.6011 17.8632 10.5546 17.4453 10.5546Z" fill="url(#pcStorageCloudGrad)"/>
+                </g>
+                <defs>
+                  <linearGradient id="pcStorageCloudGrad" x1="14.0001" y1="13.6553" x2="18.8581" y2="28.4696" gradientUnits="userSpaceOnUse">
+                    <stop stop-opacity="0"/>
+                    <stop offset="1"/>
+                  </linearGradient>
+                  <clipPath id="pcStorageCloudClip">
+                    <rect width="16.5371" height="16.5371" fill="white" transform="translate(5.73145 5.73145)"/>
+                  </clipPath>
+                </defs>
+              </svg>
+            </div>
+            <div class="storage-titles">
+              <p class="cnHeadlineXsStrong storage-title">储存空间</p>
+              <p class="cnBodyMTight storage-meta">74 Files</p>
+            </div>
+          </div>
+          <div class="storage-sync" role="status" aria-live="polite" aria-label="同步中">
+            <span class="storage-sync-icon" aria-hidden="true"></span>
+            <p class="cnBodyS storage-view">同步中</p>
+          </div>
+        </div>
+        <div class="storage-bottom">
+          <div class="storage-stat-row">
+            <div class="pct-block">
+              <p class="cnHeadlineMStrong pct">64%</p>
+              <p class="cnBodyMTight used-label">used</p>
+            </div>
+            <div class="capacity">
+              <p class="cnBodyMTight capacity-used">1.74TB</p>
+              <p class="cnBodyMTight capacity-total">/  2TB</p>
+            </div>
+          </div>
+          <div class="progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="已使用 64%">
+            <div class="progress-track"></div>
+            <div class="progress-fill"></div>
+          </div>
+          <div class="storage-actions">
+            <a href="c01-上传详情.html" class="demo-btn cnBodyM btn-small-outline">上传</a>
+            <a href="c01-私有云.html" class="demo-btn cnBodyM btn-small-primary">查看空间</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 数据管理：图标来自 iconLibrary（PaBizIcon* / PaIcon* 对应 ../../assets/pa/icon/…） -->
+      <section class="mobile-card data-mgmt-card" aria-label="数据管理">
+        <h2 class="cnHeadlineXsStrong data-mgmt-title">数据管理</h2>
+        <div class="data-mgmt-list">
+          <a href="#" class="data-mgmt-row" aria-label="知识库，2.6 GB">
+            <span class="data-mgmt-row-start">
+              <span class="data-mgmt-icon" aria-hidden="true">
+                <img src="../../assets/pa/icon/business/business-related-knowledge.svg" alt="" width="24" height="24" decoding="async">
+              </span>
+              <span class="cnBodyL data-mgmt-label">知识库</span>
+            </span>
+            <span class="data-mgmt-row-end">
+              <span class="cnBodyS data-mgmt-value">2.6 GB</span>
+              <svg class="data-mgmt-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" d="M6 3.5l4 4.5-4 4.5"/>
+              </svg>
+            </span>
+          </a>
+          <a href="c01-会议数据管理.html" class="data-mgmt-row" aria-label="会议，8.4 GB">
+            <span class="data-mgmt-row-start">
+              <span class="data-mgmt-icon" aria-hidden="true">
+                <img src="../../assets/pa/icon/business/business-related-materials.svg" alt="" width="24" height="24" decoding="async">
+              </span>
+              <span class="cnBodyL data-mgmt-label">会议</span>
+            </span>
+            <span class="data-mgmt-row-end">
+              <span class="cnBodyS data-mgmt-value">8.4 GB</span>
+              <svg class="data-mgmt-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" d="M6 3.5l4 4.5-4 4.5"/>
+              </svg>
+            </span>
+          </a>
+          <a href="#" class="data-mgmt-row" aria-label="翻译，1.1 GB">
+            <span class="data-mgmt-row-start">
+              <span class="data-mgmt-icon" aria-hidden="true">
+                <img src="../../assets/pa/icon/business/business-translation.svg" alt="" width="24" height="24" decoding="async">
+              </span>
+              <span class="cnBodyL data-mgmt-label">翻译</span>
+            </span>
+            <span class="data-mgmt-row-end">
+              <span class="cnBodyS data-mgmt-value">1.1 GB</span>
+              <svg class="data-mgmt-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" d="M6 3.5l4 4.5-4 4.5"/>
+              </svg>
+            </span>
+          </a>
+          <a href="#" class="data-mgmt-row" aria-label="深度研究，4.8 GB">
+            <span class="data-mgmt-row-start">
+              <span class="data-mgmt-icon" aria-hidden="true">
+                <img src="../../assets/pa/icon/business/business-knowledge.svg" alt="" width="24" height="24" decoding="async">
+              </span>
+              <span class="cnBodyL data-mgmt-label">深度研究</span>
+            </span>
+            <span class="data-mgmt-row-end">
+              <span class="cnBodyS data-mgmt-value">4.8 GB</span>
+              <svg class="data-mgmt-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" d="M6 3.5l4 4.5-4 4.5"/>
+              </svg>
+            </span>
+          </a>
+          <a href="#" class="data-mgmt-row" aria-label="日程，920 MB">
+            <span class="data-mgmt-row-start">
+              <span class="data-mgmt-icon" aria-hidden="true">
+                <img src="../../assets/pa/icon/business/business-tab-focus-active.svg" alt="" width="24" height="24" decoding="async">
+              </span>
+              <span class="cnBodyL data-mgmt-label">日程</span>
+            </span>
+            <span class="data-mgmt-row-end">
+              <span class="cnBodyS data-mgmt-value">920 MB</span>
+              <svg class="data-mgmt-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" d="M6 3.5l4 4.5-4 4.5"/>
+              </svg>
+            </span>
+          </a>
+          <a href="#" class="data-mgmt-row" aria-label="对话，5.8 GB">
+            <span class="data-mgmt-row-start">
+              <span class="data-mgmt-icon" aria-hidden="true">
+                <img src="../../assets/pa/icon/business/business-meeting.svg" alt="" width="24" height="24" decoding="async">
+              </span>
+              <span class="cnBodyL data-mgmt-label">对话</span>
+            </span>
+            <span class="data-mgmt-row-end">
+              <span class="cnBodyS data-mgmt-value">5.8 GB</span>
+              <svg class="data-mgmt-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" d="M6 3.5l4 4.5-4 4.5"/>
+              </svg>
+            </span>
+          </a>
+          <a href="#" class="data-mgmt-row" aria-label="记忆，830 MB">
+            <span class="data-mgmt-row-start">
+              <span class="data-mgmt-icon" aria-hidden="true">
+                <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-business-thinking.svg" alt="" width="24" height="24" decoding="async">
+              </span>
+              <span class="cnBodyL data-mgmt-label">记忆</span>
+            </span>
+            <span class="data-mgmt-row-end">
+              <span class="cnBodyS data-mgmt-value">830 MB</span>
+              <svg class="data-mgmt-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" d="M6 3.5l4 4.5-4 4.5"/>
+              </svg>
+            </span>
+          </a>
+          <a href="#" class="data-mgmt-row" aria-label="文件，6.1 GB">
+            <span class="data-mgmt-row-start">
+              <span class="data-mgmt-icon" aria-hidden="true">
+                <img src="../../assets/pa/icon/business/business-chapter-alt.svg" alt="" width="24" height="24" decoding="async">
+              </span>
+              <span class="cnBodyL data-mgmt-label">文件</span>
+            </span>
+            <span class="data-mgmt-row-end">
+              <span class="cnBodyS data-mgmt-value">6.1 GB</span>
+              <svg class="data-mgmt-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" d="M6 3.5l4 4.5-4 4.5"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

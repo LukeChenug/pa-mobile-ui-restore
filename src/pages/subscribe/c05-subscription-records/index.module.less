@@ -1,0 +1,359 @@
+/* c05 订阅记录 — HTML 转页面；Token kebab-case；状态栏由 MobilePreview 承接 */
+
+@project-font-stack: var(--font-montserrat-name), var(--font-notosanssc-name), 'Montserrat', 'Noto Sans SC', sans-serif;
+@oss-icon-pa: 'https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons';
+
+.pageRoot {
+  width: 100%;
+  max-width: 402px;
+  margin: 0 auto;
+  position: relative;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background-color: var(--background);
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  border: 1px solid var(--border-weak-default);
+  overflow-x: clip;
+  box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+  font-family: @project-font-stack;
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+  }
+
+  :global(::-webkit-scrollbar) {
+    width: var(--space-elements-min);
+    background: transparent;
+  }
+
+  :global(#hojo-header) {
+    flex-shrink: 0;
+  }
+}
+
+.scrollContent {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: clip;
+  padding: var(--space-elements-m) var(--space-elements-l);
+  padding-bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-l);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.proCard {
+  background-color: var(--container-primary);
+  border: 1px solid var(--border-weak-default);
+  border-radius: var(--radius-card);
+  padding: var(--space-card-padding-left-right-xs);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.proMainRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-s);
+  width: 100%;
+}
+
+.proBrand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-s);
+  min-width: 0;
+  flex: 1;
+}
+
+.proLogo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.proTitle {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.proTag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-comph-xxs);
+  padding: var(--space-elements-min) var(--space-card-padding-left-right-xxs);
+  border-radius: var(--radius-comp2);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: auto;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.proExpire {
+  color: var(--text-secondary);
+}
+
+.proAction {
+  height: var(--size-button-xs);
+  padding: var(--space-elements-min) var(--space-card-padding-left-right-xxs);
+  border: none;
+  border-radius: var(--radius-comp0);
+  background-color: var(--container-bp-default);
+  color: var(--text-inverse);
+  flex-shrink: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.proActionSecondary {
+  border: 1px solid var(--text-primary);
+  background-color: transparent;
+  color: var(--text-primary);
+}
+
+.sectionTitle {
+  color: var(--text-title);
+  margin-bottom: var(--space-elements-s) !important;
+}
+
+.billList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-s);
+}
+
+.billCard {
+  background-color: var(--container-primary);
+  border: 1px solid var(--border-weak-default);
+  border-radius: var(--radius-card);
+  padding: var(--space-card-padding-left-right-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xs);
+}
+
+.billRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-elements-m);
+}
+
+.billName {
+  color: var(--text-primary);
+  min-width: 0;
+}
+
+.billAmount {
+  color: var(--text-primary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.billTime {
+  color: var(--text-secondary);
+  min-width: 0;
+}
+
+.billStatus {
+  color: var(--text-secondary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.billActions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--space-elements-xs);
+  border-top: 0.5px solid var(--divider-list);
+}
+
+.billActionBtn {
+  height: var(--size-button-xs);
+  padding: var(--space-elements-min) var(--space-card-padding-left-right-xxs);
+  border: 1px solid var(--text-primary);
+  border-radius: var(--radius-comp0);
+  background-color: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.billStatusPaid {
+  color: var(--text-success-default);
+}
+
+.billStatusPending {
+  color: var(--text-bt-default);
+}
+
+.billStatusRefunded {
+  color: var(--text-secondary);
+}
+
+.billStatusFailed {
+  color: var(--text-error-default);
+}
+
+.contactWrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  padding: var(--space-elements-s) var(--space-elements-l) var(--space-elements-l);
+  background: var(--background);
+  text-align: center;
+}
+
+.contactLink {
+  color: var(--text-primary);
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text-bt-default);
+    outline-offset: 2px;
+    border-radius: var(--radius-comp2);
+  }
+}
+
+/* —— HojoPopup 内部弹层（与 c04 / c06 同源）—— */
+
+.uploadSheetHojoPopupBody {
+  :global {
+    div[class*='customerPopupContainer'] > div:first-child {
+      padding: 20px 20px 0;
+      box-sizing: border-box;
+      height: 56px;
+      min-height: 56px;
+    }
+
+    div[class*='fullWidth']:not([class*='fitContainer'])
+      div[class*='customerPopupContainer']
+      > div[class*='contentWrapper'] {
+      max-height: calc(95vh - var(--safe-area-inset-bottom) - 56px);
+    }
+  }
+
+  .closeBtnSurface {
+    background: var(--container-secondary);
+  }
+}
+
+.sheetPopupBody {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+}
+
+.renewCancelBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-l);
+  color: var(--text-primary);
+
+  p {
+    margin: 0;
+  }
+}
+
+.renewCancelBlockTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-s);
+  color: var(--text-title);
+  margin: 0 0 var(--space-elements-s) 0;
+}
+
+.renewCancelBlockTitleIcon {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: var(--size-icon-m);
+    height: var(--size-icon-m);
+    object-fit: contain;
+    display: block;
+  }
+}
+
+.renewCancelDivider {
+  border: none;
+  border-top: 0.5px solid var(--divider-list);
+  margin: 0;
+}
+
+.btnFull {
+  width: 100%;
+}
+
+.btnSmallPrimary {
+  height: var(--size-comph-s);
+  min-width: var(--size-comph-w-xl);
+  padding: var(--space-elements-min) var(--space-card-padding-xms);
+  background-color: var(--container-bp-default);
+  color: var(--text-inverse);
+  border-radius: var(--radius-comp1);
+}
+
+.sheetSubmit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--space-elements-l);
+  border: none;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+
+  &:active:not(:disabled) {
+    opacity: 0.85;
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://internal/iconrc.schema.json",
+  "figma": {
+    "fileKey": "YnzeGoynWLJLkKxnjBPFGE",
+    "tokenEnv": "FIGMA_TOKEN"
+  },
+  "categories": [
+    {
+      "name": "system",
+      "prefix": "system-",
+      "out": "public/assets/pa/icon/system",
+      "registry": "src/pages/ui-component/iconLibrary/registry/system-entries.ts",
+      "registryArrayName": "PA_SYSTEM_ICON_LIBRARY_ENTRIES",
+      "twoToneRegistry": "src/pages/ui-component/iconLibrary/registry/system-two-tone-entries.ts",
+      "twoToneRegistryArrayName": "PA_SYSTEM_TWO_TONE_ICON_LIBRARY_ENTRIES",
+      "twoToneManifest": ".tmp/two-tone-icon-manifest.json",
+      "format": "svg",
+      "allowColor": true,
+      "componentNamePrefix": "PaIcon"
+    },
+    {
+      "name": "business",
+      "prefix": "business-",
+      "out": "public/assets/pa/icon/business",
+      "registry": "src/pages/ui-component/iconLibrary/registry/business-entries.ts",
+      "registryArrayName": "PA_BUSINESS_ICON_LIBRARY_ENTRIES",
+      "format": "svg",
+      "allowColor": false,
+      "postProcess": ["unify-noise-filter"],
+      "componentNamePrefix": "PaBizIcon"
+    },
+    {
+      "name": "illust",
+      "prefix": "illust-",
+      "out": "public/assets/pa/icon/illust",
+      "registry": null,
+      "format": "svg",
+      "allowColor": false,
+      "postProcess": ["unify-noise-filter"],
+      "noiseFrequency": "15 15",
+      "defaultSize": 80
+    },
+    {
+      "name": "logo",
+      "prefix": "business-logo-",
+      "out": "public/assets/pa/icon/business",
+      "registry": "src/pages/ui-component/iconLibrary/registry/logo-entries.ts",
+      "registryArrayName": "PA_BUSINESS_LOGO_ICON_LIBRARY_ENTRIES",
+      "format": "svg",
+      "allowColor": false
+    },
+    {
+      "name": "motion",
+      "prefix": "motion-",
+      "out": "public/assets/pa/motion",
+      "registry": null,
+      "format": "json",
+      "allowColor": false
+    }
+  ],
+  "wrapper": {
+    "component": "HojoRemoteSvgIcon",
+    "importPath": "@/components/ui/HojoRemoteSvgIcon"
+  }
+}

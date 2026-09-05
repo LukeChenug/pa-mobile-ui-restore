@@ -1,0 +1,55 @@
+/* HojoCardMorePopover 组件演示页 */
+
+.usage {
+  margin-bottom: var(--space-elements-xl);
+}
+
+.usageTitle {
+  margin-bottom: var(--space-elements-m);
+}
+
+.usageList {
+  margin: 0;
+  padding-left: 1.25em;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xs);
+}
+
+.section {
+  margin-bottom: var(--space-elements-xl);
+}
+
+.sectionTitle {
+  margin-bottom: var(--space-elements-m);
+}
+
+.previewCard {
+  composes: previewCard from '../../ui-component/_shared/ui-component-doc.module.less';
+}
+
+.demoRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-m);
+}
+
+.demoRowMain {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xxs);
+}
+
+.demoRowTitle {
+  color: var(--text-title);
+}
+
+.demoRowMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-elements-xs);
+  color: var(--text-secondary);
+}

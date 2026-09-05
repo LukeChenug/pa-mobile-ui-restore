@@ -1,0 +1,9 @@
+<svg width="37" height="47" viewBox="0 0 37 47" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path opacity="0.5" d="M0 11.75L11.7727 0H37V47H0V23.5V11.75Z" fill="url(#workspace-audio-doc-gradient)"/>
+  <defs>
+    <linearGradient id="workspace-audio-doc-gradient" x1="18.5" y1="0" x2="18.5" y2="47" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#CDCDCD"/>
+      <stop offset="1" stop-color="#F7F7F7"/>
+    </linearGradient>
+  </defs>
+</svg>

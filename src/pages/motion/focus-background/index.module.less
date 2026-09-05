@@ -1,0 +1,422 @@
+.container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.backgroundGradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(177.818deg, rgb(230, 230, 230) 0.91995%, rgb(230, 234, 224) 36.371%);
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 背景动画图形 */
+.blobShape {
+  position: absolute;
+  filter: blur(60px);
+  opacity: 1;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.blobShape svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 测试用：纯色圆形 */
+.blobShape {
+  border-radius: 50%;
+}
+
+/* 图形1 - 左上区域 */
+.blob1 {
+  width: 280px;
+  height: 280px;
+  top: -60px;
+  left: -80px;
+  z-index: 1;
+  animation: blobAnimation1 4s infinite ease-in-out;
+}
+
+/* 图形2 - 右上区域 */
+.blob2 {
+  width: 260px;
+  height: 260px;
+  top: -40px;
+  right: -60px;
+  z-index: 2;
+  animation: blobAnimation2 3.5s infinite ease-in-out;
+}
+
+/* 图形3 - 中左 */
+.blob3 {
+  width: 300px;
+  height: 280px;
+  top: 120px;
+  left: -50px;
+  z-index: 3;
+  animation: blobAnimation3 5s infinite ease-in-out;
+}
+
+/* 图形4 - 中右 */
+.blob4 {
+  width: 240px;
+  height: 240px;
+  top: 180px;
+  right: -40px;
+  z-index: 4;
+  animation: blobAnimation4 3s infinite ease-in-out;
+}
+
+@keyframes blobAnimation1 {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  15% {
+    transform: translate(80px, 30px) scale(1.25) rotate(5deg);
+  }
+  30% {
+    transform: translate(50px, 90px) scale(0.85) rotate(-3deg);
+  }
+  45% {
+    transform: translate(120px, 60px) scale(1.15) rotate(8deg);
+  }
+  60% {
+    transform: translate(70px, 110px) scale(0.9) rotate(-5deg);
+  }
+  75% {
+    transform: translate(100px, 40px) scale(1.3) rotate(3deg);
+  }
+  90% {
+    transform: translate(30px, 70px) scale(0.95) rotate(-2deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes blobAnimation2 {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  20% {
+    transform: translate(-60px, 70px) scale(1.2) rotate(-6deg);
+  }
+  40% {
+    transform: translate(-100px, 40px) scale(0.8) rotate(4deg);
+  }
+  60% {
+    transform: translate(-50px, 100px) scale(1.25) rotate(-3deg);
+  }
+  80% {
+    transform: translate(-90px, 60px) scale(0.9) rotate(5deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes blobAnimation3 {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  16% {
+    transform: translate(70px, -30px) scale(1.2) rotate(4deg);
+  }
+  33% {
+    transform: translate(110px, 20px) scale(0.85) rotate(-6deg);
+  }
+  50% {
+    transform: translate(60px, 50px) scale(1.15) rotate(3deg);
+  }
+  66% {
+    transform: translate(100px, -20px) scale(0.9) rotate(-4deg);
+  }
+  83% {
+    transform: translate(40px, 30px) scale(1.25) rotate(5deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes blobAnimation4 {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translate(-50px, -60px) scale(1.3) rotate(-5deg);
+  }
+  50% {
+    transform: translate(-90px, -30px) scale(0.8) rotate(6deg);
+  }
+  75% {
+    transform: translate(-40px, -80px) scale(1.2) rotate(-4deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+}
+
+.statusBarWrapper {
+  position: relative;
+  z-index: 10;
+  padding-top: 21px;
+  padding-left: 16px;
+  padding-right: 16px;
+  display: none; /* 隐藏状态栏 */
+}
+
+.dateHeader {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 19.14px;
+  margin-top: 10px;
+  padding-top: 0;
+}
+
+.monthText {
+  color: var(--text-primary);
+}
+
+.dropdownIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  transform: rotate(270deg);
+  color: var(--text-primary);
+}
+
+.calendarWeek {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 37px;
+  margin-top: var(--space-elements-l);
+  margin-left: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 34px;
+  width: fit-content;
+}
+
+.calendarDay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 20px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: opacity 0.2s;
+
+  &:active {
+    opacity: 0.7;
+  }
+}
+
+.calendarDayActive {
+  color: var(--text-bt-default);
+}
+
+.dayLabel {
+  color: var(--text-secondary);
+  width: 100%;
+}
+
+.calendarDayActive .dayLabel {
+  color: var(--text-bt-default);
+}
+
+.dayDate {
+  color: var(--text-primary);
+  text-align: center;
+  width: 100%;
+}
+
+.calendarDayActive .dayDate {
+  color: var(--text-bt-default);
+}
+
+.subtitle {
+  position: relative;
+  z-index: 10;
+  margin-left: 18.71px;
+  margin-top: 30px;
+  width: 154px;
+  color: var(--text-bt-default);
+}
+
+.contentFadeIn {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.subtitle.contentFadeIn {
+  animation-delay: 0s;
+}
+
+.mainTitle.contentFadeIn {
+  animation-delay: 0.1s;
+  opacity: 0;
+}
+
+.taskCard.contentFadeIn {
+  animation: scaleInOut 0.6s ease-out 0.4s forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleInOut {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.mainTitle {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-left: 18.71px;
+  margin-top: var(--space-elements-xs);
+  width: auto;
+  max-width: 100%;
+  transform: none;
+}
+
+.titleLine {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.titlePrimary {
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.titleSecondary {
+  color: var(--text-secondary);
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0.75;
+}
+
+.titleIcon {
+  width: 28px;
+  height: 28px;
+  margin: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.taskCard {
+  position: relative;
+  z-index: 10;
+  margin-top: var(--space-elements-l);
+  margin-left: auto;
+  margin-right: auto;
+  width: 362px;
+  height: 67px;
+  border: 1px solid #f8f8f8;
+  border-radius: 12px;
+  background: linear-gradient(25.5217deg, rgba(255, 255, 255, 0.2) 36.738%, rgba(248, 248, 248, 0.14) 99.705%);
+}
+
+.taskContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15.5px var(--space-elements-m);
+  height: 100%;
+  padding-right: var(--space-elements-m);
+}
+
+.taskText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-elements-xxs);
+  margin-left: 0;
+  height: 100%;
+}
+
+.taskTitle {
+  color: var(--text-primary);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.taskTime {
+  color: var(--text-primary);
+  line-height: 1.5;
+  opacity: 0.8;
+  margin: 0;
+}
+
+.taskIcon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 0;
+}
+
+.bottomBlur {
+  position: relative;
+  left: 0;
+  width: 100%;
+  height: 998.837px;
+  background: #f7f7f7;
+  opacity: 0.8;
+  backdrop-filter: blur(10px);
+  border-top-left-radius: var(--radius-sheet);
+  border-top-right-radius: var(--radius-sheet);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  z-index: 5;
+  transition: margin-top 0.5s ease-out 0.5s;
+}

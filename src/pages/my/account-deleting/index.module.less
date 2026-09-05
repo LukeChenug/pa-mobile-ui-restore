@@ -1,0 +1,78 @@
+.container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  overflow: hidden;
+}
+
+/* Figma 3079:17304 + 3548:2017：单张 402×402 底图 */
+.decorBottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 402px;
+  margin-left: auto;
+  margin-right: auto;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.decorBottomImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  vertical-align: top;
+}
+
+.main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* 稿：状态区约 52px 后图标顶 204px → safe + 152px */
+  padding-top: calc(var(--safe-area-inset-top) + 152px);
+  padding-left: var(--space-elements-l);
+  padding-right: var(--space-elements-l);
+  padding-bottom: var(--space-elements-xl);
+  box-sizing: border-box;
+}
+
+.headline {
+  margin: 18px 0 10px;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  margin: 0 0 62px;
+  text-align: center;
+  color: var(--text-primary);
+  max-width: 320px;
+  line-height: 1.4;
+}
+
+.primaryBtn {
+  width: 100%;
+  max-width: 322px;
+  height: 52px !important;
+  min-height: 52px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  background-color: var(--icon-primary) !important;
+  border: none !important;
+
+  &:hover,
+  &:active,
+  &:focus {
+    background-color: var(--icon-primary) !important;
+    opacity: 0.92;
+  }
+}

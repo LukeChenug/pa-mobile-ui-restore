@@ -1,0 +1,121 @@
+/** UI 组件库文档页统一壳层（对齐 iconLibrary） */
+.container {
+  width: 100%;
+  min-height: 100%;
+  background: #fafafc;
+  box-sizing: border-box;
+
+  @media (max-width: 768px) {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-elements-xl);
+  padding-top: 40px;
+  padding-bottom: 80px;
+  box-sizing: border-box;
+  color: var(--text-primary);
+
+  @media (max-width: 768px) {
+    padding-bottom: 60px;
+  }
+}
+
+.docHeader {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: var(--border-width-default) solid var(--border-weak-default);
+}
+
+.heroRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-elements-l);
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.heroText {
+  flex: 1;
+  min-width: 0;
+}
+
+.heroTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.heroDesc {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+}
+
+.headerActions {
+  flex-shrink: 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/** 文档区块间距（对齐 CalendarKit section） */
+.docSection {
+  margin-bottom: 30px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.docSectionHeader {
+  margin-bottom: 16px;
+}
+
+.docSectionDesc {
+  margin: var(--space-elements-xs) 0 0;
+  color: var(--text-secondary);
+}
+
+/** 模块标题（对齐 CalendarKit：cnHeadlineMsStrong + 20px） */
+.sectionTitle {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 20px;
+}
+
+/** 演示内容容器：白底 + 描边 + 圆角（对齐 CalendarKit .card） */
+.previewCard {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--space-elements-xl);
+  border-radius: var(--radius-card);
+  background: var(--container-primary);
+  border: var(--border-width-default) solid var(--border-weak-default);
+}
+
+.previewCardCentered {
+  composes: previewCard;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 350px;
+}
+
+.previewCardFlush {
+  composes: previewCard;
+  display: block;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}

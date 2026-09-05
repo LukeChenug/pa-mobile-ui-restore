@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>会议数据管理</title>
+  <!-- 设计规范：guideline/hojo-oversea-style-guide.html -->
+  <!-- 非工作台预览：项目根目录 python3 -m http.server 8899 → http://127.0.0.1:8899/src/pages/cloud/c01-会议数据管理.html -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    p, h1, h2, h3, h4, h5, h6 {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: var(--spaceElementsMin);
+      background: transparent;
+    }
+
+    :root {
+      --iconPrimary: #2B2D28;
+      --textPrimary: #2B2D28;
+      --textTitle: #2B2D28;
+      --textInverse: #FFFFFF;
+      --textSecondary: #2B2D2880;
+      --textInfoDefault: #7280D3;
+      --textErrorDefault: #EF2727;
+      --containerPrimary: #FFFFFF;
+      --containerSecondary: #2B2D280D;
+      --containerBtWeakDefault: #EDECE1;
+      --containerBsDefault: #0000001A;
+      --containerSwitchOffDisabled: #FFFFFF66;
+      --Background: #F4F4F4;
+      --borderWeakDefault: #2B2D281A;
+      --borderBtWeakDefault: #E6E5D9;
+      --dividerList: #2B2D281A;
+      --radiusCard: 16px;
+      --radiusComp0: 8px;
+      --radiusComp2: 4px;
+      --spaceElementsMin: 0px;
+      --spaceElementXxs: 4px;
+      --spaceElementsXs: 8px;
+      --spaceElementsS: 12px;
+      --spaceElementsM: 16px;
+      --spaceElementsL: 20px;
+      --spaceElementsXl: 24px;
+      --spaceCardPaddingUpdownS: 20px;
+      --spaceCardPaddingLeftRightS: 20px;
+      --spaceCardPaddingLeftRightXxs: 8px;
+      --sizeIconXs: 16px;
+      --sizeIconM: 24px;
+      --sizeMeetingIcon: 32px;
+      --sizeMeetingIconPlate: 60px;
+      --sizeComphS: 44px;
+      --sizeComphXxs: 20px;
+      --sizeAvatarS: 44px;
+    }
+
+    .cnHeadlineXsStrong { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMsStrong { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMs { font-size: 16px; font-weight: 400; line-height: 1.3; }
+    .cnDisplayXxsStrong { font-size: 20px; font-weight: 600; line-height: 1.3; }
+    .cnBodyS { font-size: 12px; font-weight: 400; line-height: 1.3; }
+    .cnBodyM { font-size: 14px; font-weight: 400; line-height: 1.6; }
+    .cnBodyL { font-size: 16px; font-weight: 400; line-height: 1.6; }
+    .cnBodyMTight { font-size: 14px; font-weight: 400; line-height: 1.3; }
+
+    html, body {
+      width: 100vw;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: var(--spaceElementsL) 0;
+      background-color: var(--Background);
+      font-family: 'Montserrat', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--textPrimary);
+    }
+
+    .page-shell {
+      width: 402px;
+      min-height: 874px;
+      max-height: 874px;
+      background-color: var(--Background);
+      border: 1px solid var(--borderWeakDefault);
+      box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .floating-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      flex-shrink: 0;
+      background-color: var(--Background);
+    }
+
+    .floating-header::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--sizeAvatarS) * 2);
+      background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--Background) 85%, transparent) 0%,
+        color-mix(in srgb, var(--Background) 60%, transparent) 70%,
+        color-mix(in srgb, var(--Background) 20%, transparent) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .floating-header .status-bar {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 var(--spaceElementsL);
+      color: var(--textPrimary);
+    }
+
+    .status-bar-icons {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .floating-header .nav-header {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 var(--spaceElementsL);
+    }
+
+    .floating-header .nav-back-link {
+      position: absolute;
+      left: var(--spaceElementsXl);
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .floating-header .nav-back-link img {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: block;
+    }
+
+    .floating-header .nav-title {
+      color: var(--textTitle);
+    }
+
+    .status-signal path {
+      fill: var(--iconPrimary);
+    }
+
+    .status-battery-outline {
+      stroke: var(--iconPrimary);
+      fill: none;
+    }
+
+    .status-battery-fill {
+      fill: var(--iconPrimary);
+    }
+
+    .page-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-main {
+      flex: 1;
+      width: 100%;
+      min-height: 100%;
+      padding: var(--spaceElementsXl) var(--spaceElementsL) var(--spaceElementsL);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsL);
+    }
+
+    /* HojoMobileCard + surfaceCard / showcase-card（guideline） */
+    .mobile-card {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      box-sizing: border-box;
+      border-radius: var(--radiusCard);
+      border: 1px solid var(--borderBtWeakDefault);
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      box-shadow: none;
+    }
+
+    .surface-card {
+      border-color: var(--borderWeakDefault);
+      background: color-mix(in srgb, var(--containerPrimary) 88%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .meeting-solid-card {
+      background-color: var(--containerPrimary);
+      border-color: var(--borderWeakDefault);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .meeting-card-head {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--spaceElementsS);
+    }
+
+    /* 与 c01-私有云-首页 会议行 data-mgmt-icon 一致 */
+    .meeting-brand-icon {
+      flex-shrink: 0;
+      width: var(--sizeComphS);
+      height: var(--sizeComphS);
+      border-radius: var(--radiusComp0);
+      background-color: var(--containerBtWeakDefault);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .meeting-brand-icon img {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: block;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .meeting-card-title {
+      color: var(--textPrimary);
+    }
+
+    .meeting-card-desc {
+      color: var(--textSecondary);
+      width: 100%;
+    }
+
+    /* 列表行：HojoMobileSettingsList 链接行 */
+    .storage-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spaceElementsS);
+      width: 100%;
+      padding: var(--spaceElementsMin);
+      box-sizing: border-box;
+      text-decoration: none;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .storage-link-row:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+      border-radius: var(--radiusComp0);
+    }
+
+    .storage-link-label {
+      color: var(--textPrimary);
+      line-height: 1.3;
+    }
+
+    .storage-link-end {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spaceElementsXs);
+      flex-shrink: 0;
+    }
+
+    .storage-link-value {
+      color: var(--textSecondary);
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .storage-link-chevron {
+      width: var(--sizeIconXs);
+      height: var(--sizeIconXs);
+      flex-shrink: 0;
+      display: block;
+      color: var(--textSecondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="floating-header">
+      <div class="status-bar">
+        <span class="cnHeadlineXsStrong nav-title">9:41</span>
+        <div class="status-bar-icons">
+          <svg class="status-signal" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 10H3V7H1V10ZM5 10H7V5H5V10ZM9 10H11V3H9V10ZM13 10H15V1H13V10Z"/></svg>
+          <svg class="status-battery" width="24" height="12" viewBox="0 0 24 12" aria-hidden="true">
+            <rect class="status-battery-outline" x="1" y="1" width="20" height="10" rx="2.5"/>
+            <rect class="status-battery-fill" x="3" y="3" width="16" height="6" rx="1"/>
+          </svg>
+        </div>
+      </div>
+      <div class="nav-header">
+        <a href="c01-私有云-首页.html" class="nav-back-link" aria-label="返回">
+          <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-back.svg" alt="">
+        </a>
+        <h1 class="nav-title cnHeadlineMsStrong">会议数据管理</h1>
+      </div>
+    </div>
+
+    <div class="page-scroll">
+      <main class="page-main">
+        <section class="mobile-card meeting-solid-card" aria-label="会议同步说明">
+          <div class="meeting-card-head">
+            <span class="meeting-brand-icon" aria-hidden="true">
+              <img src="../../assets/pa/icon/business/business-related-materials.svg" alt="" width="24" height="24" decoding="async">
+            </span>
+            <h2 class="cnDisplayXxsStrong meeting-card-title">会议</h2>
+            <p class="cnBodyM meeting-card-desc">会议录音、转写文本及 AI 总结纪要，将存储在私有云中，供 AI 调用与分析。</p>
+          </div>
+        </section>
+
+        <section class="mobile-card meeting-solid-card" aria-label="存储内容">
+          <a href="#" class="storage-link-row" aria-label="查看存储内容，0.8 GB">
+            <span class="cnHeadlineMs storage-link-label">查看存储内容</span>
+            <span class="storage-link-end">
+              <span class="cnBodyS storage-link-value">0.8 GB</span>
+              <svg class="storage-link-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" d="M6 3.5l4 4.5-4 4.5"/>
+              </svg>
+            </span>
+          </a>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

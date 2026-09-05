@@ -1,0 +1,113 @@
+/* 列表行「更多」磨砂气泡菜单 — 对齐 c01-私有云.html / k06 卡片气泡 */
+
+/* 不设 align-self，继承父级 align-items，与改版前列表/卡片内位置一致 */
+.wrap {
+  flex-shrink: 0;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius-comp2);
+  color: var(--icon-primary);
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    background-color: transparent;
+  }
+
+  &:active {
+    background-color: transparent;
+  }
+}
+
+/* 无 triggerClassName 时补默认内边距；有则由页面类控制（如 k06 .cardPopoverTrigger padding:0） */
+.triggerPadding {
+  padding: var(--space-elements-min);
+}
+
+.triggerMoreIcon {
+  opacity: 0.5;
+  color: var(--text-secondary);
+}
+
+/* Portal 到 body + fixed，避免落在带 backdrop-filter 的 header 内导致毛玻璃失效 */
+.menu {
+  position: fixed;
+  width: max-content;
+  max-width: 240px;
+  background-color: color-mix(in srgb, var(--container-primary) 50%, transparent);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border-radius: var(--radius-in-card);
+  padding: var(--space-elements-xs) 0;
+  box-shadow: 0 4px 12px rgba(43, 45, 40, 0.12);
+  z-index: 10050;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.menuItem {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-elements-xxs);
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-elements-xs) var(--space-card-padding-left-right-xs) var(--space-elements-xs)
+    var(--space-card-padding-xms);
+  margin: 0 var(--space-elements-xs);
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-comp0);
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-primary);
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    background-color: transparent;
+  }
+}
+
+.menuItemLabel {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.menuItemDanger {
+  color: var(--text-error-default);
+
+  &:active {
+    background-color: transparent;
+  }
+}
+
+.menuItemIcon {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+
+  img {
+    display: block;
+    width: var(--size-icon-xs);
+    height: var(--size-icon-xs);
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+}

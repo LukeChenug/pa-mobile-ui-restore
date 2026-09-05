@@ -1,0 +1,388 @@
+/* 与 global.less body、k04 知识页一致 */
+@project-font-stack: var(--font-montserrat-name), var(--font-notosanssc-name), 'Montserrat', 'Noto Sans SC', sans-serif;
+@oss-system-icons: 'https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons';
+@oss-icon-pa: 'https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons';
+
+.pageRoot {
+  width: 100%;
+  position: relative;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background-color: var(--background);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+  font-family: @project-font-stack;
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+  }
+
+  :global(#hojo-header) {
+    flex-shrink: 0;
+  }
+}
+
+/** HojoPopup 可能挂到 workbench 等非 body 链路上 */
+.knowledgePopupFont {
+  font-family: @project-font-stack;
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+  }
+}
+
+/**
+ * 归档弹窗：仅标题、无副标题时压缩标题栏（与 k04-merge `.mergePrefHojoPopupBody` / k04-detail `.detailSheetHojoPopupBody` 同源）
+ */
+/**
+ * 归档弹窗隐藏滚动条：须挂全局类名 `k06-archive-sheet-popup`（见 index.tsx className）。
+ * 原因：CSS Modules 生成类名未必含 `customerPopupContainer` 子串，属性选择器会失效；
+ * sheetNaturalHeight + fitContainer 时滚动在 customerPopupContainer，非工作台时在 contentWrapper。
+ */
+:global {
+  .adm-popup-body.k06-archive-sheet-popup,
+  .adm-popup-body.k06-archive-sheet-popup > div,
+  .adm-popup-body.k06-archive-sheet-popup > div > div:last-child {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+
+    &::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  }
+}
+
+.archiveSheetHojoPopupBody {
+  :global {
+    div[class*='customerPopupContainer'] > div:first-child {
+      padding: 20px 20px 0;
+      box-sizing: border-box;
+      height: 56px;
+      min-height: 56px;
+      position: relative;
+      justify-content: space-between;
+    }
+
+    /* 标题相对整栏水平居中（左右侧按钮宽度不同也不偏移视觉中心） */
+    div[class*='customerPopupContainer'] > div:first-child > div:nth-child(2) {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 20px;
+      height: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: auto;
+      pointer-events: none;
+    }
+
+    div[class*='customerPopupContainer'] > div:first-child > div:nth-child(2) :global(.cnDisplayXxxsStrong) {
+      max-width: calc(100% - 180px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    div[class*='customerPopupContainer'] > div:first-child > div:first-child,
+    div[class*='customerPopupContainer'] > div:first-child > div:nth-child(3) {
+      position: relative;
+      z-index: 1;
+    }
+  }
+}
+
+/** HojoPopup 头部右侧：全选 / 取消全选，与 merge `.mergePrefPopupNext` 一致（非 absolute） */
+.archiveSheetHeaderAction {
+  color: var(--text-bt-default);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font-weight: 600;
+}
+
+.headerMoreWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.scrollContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  overflow-y: auto;
+  min-height: 0;
+  padding-bottom: var(--space-elements-xl);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.hubCards {
+  padding: 0 var(--space-elements-l) var(--space-elements-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+}
+
+.knowledgeCard {
+  background-color: var(--container-primary);
+  border: 1px solid var(--border-weak-default);
+  border-radius: var(--radius-in-card);
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-s);
+  position: relative;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-elements-xs);
+}
+
+.cardHeaderMain {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xs);
+  min-width: 0;
+}
+
+.cardTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-elements-xs);
+}
+
+.cardTag {
+  display: inline-flex;
+  align-items: center;
+  height: var(--size-comph-xs);
+  padding: 0 var(--space-card-padding-left-right-xxs);
+  border-radius: var(--radius-comp2);
+  background-color: var(--container-secondary);
+  color: var(--text-secondary);
+}
+
+.cardTagType {
+  border: 1px solid var(--border-bt-weak-default);
+  background-color: var(--container-bt-weak-default);
+  color: var(--text-bt-default);
+}
+
+.cardHeaderTitle {
+  flex: 1;
+  word-wrap: break-word;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.cardMeta {
+  color: var(--text-secondary);
+}
+
+.cardPopoverWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.cardPopoverTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius-comp2);
+  color: var(--icon-primary);
+}
+
+.cardMoreIconSm {
+  opacity: 0.5;
+  color: var(--text-secondary);
+}
+
+/* 与 k06-碎片站.html `.popover-icon--system-list` 同源 */
+.popoverSystemListIcon {
+  display: block;
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  background-color: var(--icon-primary);
+  mask-image: url('@{oss-system-icons}/system-list.svg');
+  -webkit-mask-image: url('@{oss-system-icons}/system-list.svg');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+/* 与 k06-碎片站.html `.popover-icon-glyph--move` 同源 */
+.popoverMoveIcon {
+  display: block;
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  background-color: var(--icon-primary);
+  mask-image: url('@{oss-icon-pa}/icon-pa-move.svg');
+  -webkit-mask-image: url('@{oss-icon-pa}/icon-pa-move.svg');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+/* 与 k06-碎片站.html `.popover-divider` 同源（空状态卡片菜单） */
+.popoverDivider {
+  height: 1px;
+  background-color: var(--divider-list);
+  margin: var(--space-elements-min) var(--space-elements-xs);
+}
+
+.archiveSheet {
+  display: flex;
+  flex-direction: column;
+  /* 带框预览：80cqh 相对 MobilePreview .deviceContent（手机框内容区）；无容器时回退 dvh */
+  max-height: 80dvh;
+  max-height: 80cqh;
+  box-sizing: border-box;
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+}
+
+.actionPopupBody {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+  /* 与 HojoPopup .hideScrollbar 一致：避免卡片区在无溢出或仅子像素溢出时出现常驻纵向滚动条 */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+.actionPopupFooter {
+  padding-top: var(--space-elements-m);
+  flex-shrink: 0;
+}
+
+.archiveCard {
+  background-color: var(--background);
+  border-radius: var(--radius-in-card);
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xs);
+  position: relative;
+}
+
+.archiveCardLocationRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-xs);
+  padding-bottom: var(--space-elements-s);
+  margin-bottom: var(--space-elements-xs);
+  border-bottom: 0.5px solid var(--divider-list);
+}
+
+.archiveCardLocation {
+  flex: 1;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.archiveCardCheck {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--border-weak-default);
+  background-color: var(--container-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.archiveCardCheckOn {
+  background-color: var(--container-bp-default);
+  border-color: var(--container-bp-default);
+
+  &::after {
+    content: '';
+    width: 8px;
+    height: 5px;
+    border-left: 2px solid var(--text-inverse);
+    border-bottom: 2px solid var(--text-inverse);
+    transform: rotate(-45deg);
+    margin-bottom: 3px;
+  }
+}
+
+.archiveCardBody {
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.btnConfirm {
+  width: 100%;
+  height: var(--size-comph-s);
+  min-width: var(--size-comph-w-xl);
+  padding: 0 var(--space-card-padding-xms);
+  background-color: var(--container-bp-default);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: var(--radius-comp1);
+  cursor: pointer;
+
+  &:disabled {
+    background-color: var(--container-bs-default);
+    color: var(--text-primary-disabled);
+    cursor: not-allowed;
+  }
+}

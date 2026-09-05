@@ -1,0 +1,423 @@
+.page {
+  position: relative;
+  width: 100%;
+  max-width: 402px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 12px 20px 120px;
+  background: linear-gradient(144deg, #fcfcfc 2%, #f1f1f1 89%);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+.tokenCnHeadlineHero {
+  font-family: MyCustomFontMontserrat, MyCustomFontNotoSansSC, 'Montserrat', 'Noto Sans SC', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tokenCnHeadlineCustom {
+  font-family: MyCustomFontMontserrat, MyCustomFontNotoSansSC, 'Montserrat', 'Noto Sans SC', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tokenCnHeadlineMsStrong {
+  font-family: MyCustomFontMontserrat, MyCustomFontNotoSansSC, 'Montserrat', 'Noto Sans SC', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tokenCnHeadlineXsStrong {
+  font-family: MyCustomFontMontserrat, MyCustomFontNotoSansSC, 'Montserrat', 'Noto Sans SC', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tokenCnBodyM {
+  font-family: MyCustomFontMontserrat, MyCustomFontNotoSansSC, 'Montserrat', 'Noto Sans SC', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.tokenCnBodyS {
+  font-family: MyCustomFontMontserrat, MyCustomFontNotoSansSC, 'Montserrat', 'Noto Sans SC', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.tokenCnBodyXs {
+  font-family: MyCustomFontMontserrat, MyCustomFontNotoSansSC, 'Montserrat', 'Noto Sans SC', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.tokenJetbrains14 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.42px;
+}
+
+.tokenJetbrains12 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.statusBar {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.statusTime {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.statusIndicators {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navbar {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.iconBtn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brandLogo {
+  width: 28px;
+  height: 28px;
+}
+
+.brandLogo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero {
+  margin-top: 44px;
+}
+
+.heroTitle {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.heroLine {
+  display: block;
+}
+
+.searchBar {
+  margin-top: 24px;
+  height: 50px;
+  border-radius: 16px;
+  border: 1px solid var(--container-bt-weak-default);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  padding: 0 8px 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.searchPlaceholder {
+  color: var(--text-secondary);
+}
+
+.searchButton {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.quickActions {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 116px 69px;
+  gap: 5px;
+}
+
+.quickCard {
+  position: relative;
+  border: 1.2px solid #fff;
+  border-radius: var(--radius-comp1);
+  text-align: left;
+  padding: 0 14px 9px;
+  overflow: hidden;
+}
+
+.quickTitle {
+  position: relative;
+  z-index: 1;
+  margin: 11px 0 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  display: block;
+  font-family: MyCustomFontMontserrat, MyCustomFontNotoSansSC, 'Montserrat', 'Noto Sans SC', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.quickDesc {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  opacity: 0.72;
+  max-width: 140px;
+}
+
+.recordCard {
+  grid-row: 1 / span 2;
+  padding-bottom: 86px;
+  background-color: #e8e8e8;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.recordCard .quickTitle {
+  max-width: 74px;
+  line-height: 1.25;
+}
+
+.recordCard .quickDesc {
+  margin-top: 4px;
+}
+
+.thinkCard {
+  background-color: #d7d7d7;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.uploadCard {
+  color: #fff;
+  background-color: #4a4a4a;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.uploadCard .quickDesc {
+  opacity: 0.55;
+}
+
+.suggestion {
+  margin-top: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.suggestionTitle {
+  margin: 0 0 8px;
+}
+
+.suggestionCard {
+  border-radius: var(--radius-chat);
+  border: 1px solid var(--container-bs-default);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  padding: 10px 10px 12px;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-bt-default);
+}
+
+.moreBtn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeRow {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-bt-default);
+}
+
+.timeRow strong {
+  font-weight: 600;
+  margin-left: 0px;
+  margin-right: 0px;
+}
+
+.tzBadge {
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 4px;
+  border: 0.5px solid #f8f8f8;
+  background: rgba(153, 123, 27, 0.6);
+  line-height: 20px;
+  color: var(--text-inverse);
+}
+
+.cardTitle {
+  margin: 8px 0 0;
+}
+
+.cardDesc {
+  margin: 6px 0 0;
+  opacity: 0.8;
+}
+
+.pillList {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filePill {
+  min-height: 36px;
+  border-radius: 10px;
+  background: #f2f2f2;
+  padding: 8px 10px;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 6px;
+}
+
+.fileText {
+  display: block;
+  text-align: left;
+}
+
+.previewPanel {
+  margin-top: 10px;
+  min-height: 155px;
+  border-radius: 8px;
+  background: #efefef;
+  padding: 16px 15px 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.previewPanelMeetingNote {
+  background-color: #ececec;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.previewPanelResearch {
+  background-color: #ececec;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.applyBtn {
+  margin-top: 14px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: var(--icon-primary);
+  color: var(--text-inverse);
+  padding: 0 17px;
+  position: relative;
+  z-index: 1;
+}
+
+.bottomDock {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 24px;
+  width: 302px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.dockItem {
+  pointer-events: auto;
+  width: 50px;
+  height: 50px;
+  border: 1px solid #fff;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.5);
+  color: #909090;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.active {
+  color: var(--text-bt-default);
+}
+
+.profileBtn {
+  pointer-events: auto;
+  width: 50px;
+  height: 50px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}

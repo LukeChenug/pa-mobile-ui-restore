@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PA AI 知识库 · AI-Native Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ai-purple: #6366F1;
+      --ai-purple-light: #EEF2FF;
+      --bg-main: #F9FAFB;
+      --bg-white: #FFFFFF;
+      --text-main: #111827;
+      --text-muted: #6B7280;
+      --border-color: #E5E7EB;
+      --radius-full: 9999px;
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --sidebar-w: 260px;
+      --titlebar-h: 44px;
+    }
+
+    * { box-sizing: border-box; }
+    body, html { margin: 0; padding: 0; height: 100%; font-family: 'Inter', system-ui, sans-serif; background: var(--bg-main); color: var(--text-main); overflow: hidden; }
+
+    /* 模拟桌面软件标题栏 */
+    .titlebar {
+      height: var(--titlebar-h);
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1rem;
+      -webkit-app-region: drag;
+    }
+    .window-controls { display: flex; gap: 8px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.red { background: #FF5F56; }
+    .dot.yellow { background: #FFBD2E; }
+    .dot.green { background: #27C93F; }
+    .app-title { font-size: 0.875rem; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+    .app-title svg { width: 16px; height: 16px; stroke: var(--ai-purple); stroke-width: 2.5; fill: none; }
+
+    .app-container {
+      display: flex;
+      height: calc(100% - var(--titlebar-h));
+    }
+
+    /* 侧边栏：极简 */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-white);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem;
+    }
+    .new-chat-btn {
+      background: var(--ai-purple-light);
+      color: var(--ai-purple);
+      border: 1px dashed var(--ai-purple);
+      border-radius: var(--radius-lg);
+      padding: 0.75rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      margin-bottom: 2rem;
+      transition: all 0.2s;
+    }
+    .new-chat-btn:hover { background: #E0E7FF; transform: translateY(-1px); }
+    
+    .nav-section { margin-bottom: 2rem; }
+    .nav-label { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; display: block; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 2px;
+      transition: background 0.2s;
+    }
+    .nav-item:hover { background: #F3F4F6; }
+    .nav-item.active { background: var(--ai-purple-light); color: var(--ai-purple); }
+    .nav-item svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    /* 主内容区：对话式 */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-white);
+      position: relative;
+    }
+
+    .chat-history {
+      flex: 1;
+      padding: 2rem 4rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .welcome-hero {
+      text-align: center;
+      margin-top: 4rem;
+      margin-bottom: 4rem;
+    }
+    .welcome-hero h1 { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 0.5rem; }
+    .welcome-hero p { color: var(--text-muted); font-size: 1.1rem; }
+
+    .ai-bubble-container { display: flex; gap: 1rem; max-width: 800px; margin: 0 auto; width: 100%; }
+    .user-bubble-container { display: flex; flex-direction: row-reverse; gap: 1rem; max-width: 800px; margin: 0 auto; width: 100%; }
+
+    .avatar { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .avatar.ai { background: var(--ai-purple); }
+    .avatar.user { background: #E5E7EB; }
+    .avatar svg { width: 18px; height: 18px; stroke: white; fill: none; stroke-width: 2; }
+    .avatar.user svg { stroke: var(--text-muted); }
+
+    .bubble {
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-lg);
+      font-size: 1rem;
+      line-height: 1.6;
+      max-width: 100%;
+    }
+    .ai-bubble { background: var(--ai-purple-light); border: 1px solid #DDE4FF; }
+    .user-bubble { background: #F3F4F6; border: 1px solid var(--border-color); }
+
+    /* 流式文本预览 */
+    .streaming-text::after {
+      content: '▋';
+      color: var(--ai-purple);
+      animation: blink 1s infinite;
+      margin-left: 2px;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* 底部输入框：悬浮、AI 原生 */
+    .input-container {
+      padding: 2rem 4rem;
+      background: linear-gradient(to top, var(--bg-white) 80%, transparent);
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+    }
+    .input-box {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: flex-end;
+      gap: 1rem;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input-box:focus-within { border-color: var(--ai-purple); box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.1); }
+    
+    .input-actions { display: flex; gap: 0.5rem; margin-bottom: 0.25rem; }
+    .action-btn { background: transparent; border: none; padding: 6px; border-radius: 8px; cursor: pointer; color: var(--text-muted); display: flex; align-items: center; justify-content: center; }
+    .action-btn:hover { background: #F3F4F6; color: var(--ai-purple); }
+    .action-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    .input-box textarea {
+      flex: 1;
+      border: none;
+      outline: none;
+      resize: none;
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 0.5rem 0;
+      max-height: 200px;
+      line-height: 1.5;
+    }
+
+    .send-btn {
+      background: var(--ai-purple);
+      color: white;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-bottom: 0.25rem;
+      transition: opacity 0.2s;
+    }
+    .send-btn:hover { opacity: 0.9; }
+    .send-btn svg { width: 20px; height: 20px; stroke: white; fill: none; stroke-width: 2.5; }
+
+    .input-hint {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+    }
+
+    /* 快捷选项 */
+    .quick-prompts {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .prompt-chip {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .prompt-chip:hover { border-color: var(--ai-purple); color: var(--ai-purple); background: var(--ai-purple-light); }
+  </style>
+</head>
+<body>
+  <div class="titlebar">
+    <div class="window-controls">
+      <div class="dot red"></div>
+      <div class="dot yellow"></div>
+      <div class="dot green"></div>
+    </div>
+    <div class="app-title">
+      <svg viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+      PA AI Knowledge Base
+    </div>
+    <div style="width: 52px;"></div> <!-- Spacer for symmetry -->
+  </div>
+
+  <div class="app-container">
+    <aside class="sidebar">
+      <button class="new-chat-btn">
+        <svg viewBox="0 0 24 24" style="width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2.5;"><path d="M12 5v14M5 12h14"/></svg>
+        开启新会话
+      </button>
+
+      <div class="nav-section">
+        <span class="nav-label">核心功能</span>
+        <a href="#" class="nav-item active">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          智能问答
+        </a>
+        <a href="#" class="nav-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10H12V2Z"/><path d="M12 2a10 10 0 0 1 10 10h-7.5a2.5 2.5 0 0 1-2.5-2.5V2Z"/></svg>
+          逻辑推理
+        </a>
+        <a href="#" class="nav-item">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          项目知识
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-label">最近会话</span>
+        <a href="#" class="nav-item"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>如何优化 API 响应时间?</a>
+        <a href="#" class="nav-item"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>React 性能分析报告</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chat-history">
+        <div class="welcome-hero">
+          <h1>今天我能帮您什么？</h1>
+          <p>PA 知识库已就绪，您可以询问有关项目文档、代码逻辑或任何技术问题。</p>
+        </div>
+
+        <div class="user-bubble-container">
+          <div class="avatar user"><svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <div class="bubble user-bubble">总结一下 PA 项目的最近两次提交内容。</div>
+        </div>
+
+        <div class="ai-bubble-container">
+          <div class="avatar ai"><svg viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg></div>
+          <div class="bubble ai-bubble streaming-text">
+            正在分析提交历史... <br><br>
+            1. <strong>commit #f2a8c3:</strong> 引入了 ui-ux-pro-max-skill 系统，支持多风格设计规范生成。<br>
+            2. <strong>commit #e1d4b9:</strong> 优化了 Glassmorphism 风格的背景模糊渲染性能，减少了 CPU 占用。
+          </div>
+        </div>
+      </div>
+
+      <div class="input-container">
+        <div class="quick-prompts">
+          <div class="prompt-chip">✨ 总结项目优势</div>
+          <div class="prompt-chip">🔍 查找 API 定义</div>
+          <div class="prompt-chip">🏗️ 架构设计建议</div>
+        </div>
+        <div class="input-box">
+          <div class="input-actions">
+            <button class="action-btn" title="上传文件"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+            <button class="action-btn" title="语音输入"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
+          </div>
+          <textarea placeholder="询问任何关于项目的问题..." rows="1"></textarea>
+          <button class="send-btn"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polyline points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+        </div>
+        <div class="input-hint">PA AI 可能偶尔会产生错误，请核实重要信息。</div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

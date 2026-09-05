@@ -1,0 +1,100 @@
+.container {
+  position: relative;
+  overflow: visible;
+}
+
+.inner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+}
+
+.floatingWrapper {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 100; // 金色球始终在最上层
+}
+
+.goldBall {
+  position: absolute;
+  left: 3.89px;
+  top: 3.97px;
+  width: 12.222px;
+  height: 12.222px;
+  z-index: 20;
+}
+
+.goldBallSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.shadowOverlay {
+  position: absolute;
+  top: -4.55%;
+  left: 44.47%;
+  right: -4.55%;
+  bottom: 28.57%;
+  pointer-events: none;
+  z-index: 21;
+}
+
+.shadowSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.decorativeArc {
+  position: absolute;
+  left: 1.71px;
+  top: 1.83px;
+  width: 16.583px;
+  height: 16.583px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 25;
+}
+
+.arcRotate {
+  flex: none;
+  transform: rotate(150deg);
+}
+
+.arcInner {
+  position: relative;
+  width: 12.14px;
+  height: 12.14px;
+}
+
+.arcSvg {
+  position: absolute;
+  top: 17.73%;
+  left: 86.31%;
+  width: 1.9px;
+  height: 2.27px;
+  overflow: visible;
+}
+
+.satellite {
+  position: absolute;
+  width: 2.778px;
+  height: 2.778px;
+}
+
+.satelliteSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}

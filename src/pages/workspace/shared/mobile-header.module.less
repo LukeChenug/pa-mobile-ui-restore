@@ -1,0 +1,64 @@
+/* 移动端 Workspace 顶栏：对齐 Figma px 20 / py 13、24×24 图标 */
+.header {
+  box-sizing: border-box;
+  height: calc(50px + var(--safe-area-inset-top, 0px));
+  padding: calc(var(--safe-area-inset-top, 0px) + 13px) 20px 13px;
+
+  :global {
+    button[class*='backButton'] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      margin: 0;
+      border-radius: 0;
+      flex-shrink: 0;
+    }
+
+    div[class*='rightContent'] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 24px;
+      width: 24px;
+      height: 24px;
+    }
+
+    div[class*='placeholder'] {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    h1[class*='title'] {
+      max-width: calc(100% - 88px);
+    }
+  }
+}
+
+.headerCloseIcon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.headerIconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.headerAddIcon {
+  display: block;
+  width: 19.43px;
+  height: 20px;
+}

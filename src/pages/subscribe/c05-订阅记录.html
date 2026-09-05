@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>订阅&账单</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --iconPrimary: #2B2D28;
+      --textPrimary: #2B2D28;
+      --textTitle: #2B2D28;
+      --textSecondary: #2B2D2880;
+      --textErrorDefault: #EF2727;
+      --textInverse: #FFFFFF;
+      --textSuccessDefault: #2A8A5A;
+      --textBtDefault: #997B1B;
+      --containerPrimary: #FFFFFF;
+      --containerSecondary: #2B2D280D;
+      --containerBpDefault: #2B2D28;
+      --Background: #F4F4F4;
+      --borderWeakDefault: #2B2D281A;
+      --dividerList: #2B2D281A;
+      --radiusCard: 16px;
+      --radiusSheet: 20px;
+      --radiusComp0: 8px;
+      --radiusComp1: 10px;
+      --radiusComp2: 4px;
+      --spaceElementsMin: 0px;
+      --spaceElementXxs: 4px;
+      --spaceElementsXs: 8px;
+      --spaceElementsS: 12px;
+      --spaceElementsM: 16px;
+      --spaceElementsL: 20px;
+      --spaceElementsXl: 24px;
+      --spaceCardPaddingLeftRightXs: 16px;
+      --spaceCardPaddingLeftRightXxs: 8px;
+      --spaceCardPaddingUpdownS: 20px;
+      --spaceCardPaddingLeftRightS: 20px;
+      --sizeIconM: 24px;
+      --sizeIconXl: 36px;
+      --sizeComphS: 44px;
+      --sizeAvatarS: 44px;
+      --sizeComphXxs: 20px;
+      --sizeButtonXs: 34px;
+    }
+
+    .cnHeadlineXsStrong { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMsStrong { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMs { font-size: 16px; font-weight: 400; line-height: 1.3; }
+    .cnBodyS { font-size: 12px; font-weight: 400; line-height: 1.3; }
+    .cnBodyM { font-size: 14px; font-weight: 400; line-height: 1.6; }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--Background);
+      font-family: 'Montserrat', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--textPrimary);
+    }
+
+    .card-container {
+      width: 402px;
+      height: 874px;
+      max-height: 874px;
+      background-color: var(--Background);
+      border: 1px solid var(--borderWeakDefault);
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+    }
+
+    .floating-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: var(--Background);
+    }
+
+    .floating-header::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--sizeAvatarS) * 2);
+      background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--containerPrimary) 92%, transparent) 0%,
+        color-mix(in srgb, var(--containerPrimary) 65%, transparent) 70%,
+        color-mix(in srgb, var(--containerPrimary) 15%, transparent) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .floating-header .status-bar {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 var(--spaceElementsL);
+      color: var(--textPrimary);
+    }
+
+    .status-bar-icons {
+      display: flex;
+      gap: var(--spaceElementXxs);
+      margin-bottom: 0;
+    }
+
+    .status-signal path {
+      fill: var(--iconPrimary);
+    }
+
+    .status-battery-outline {
+      stroke: var(--iconPrimary);
+      fill: none;
+    }
+
+    .status-battery-fill {
+      fill: var(--iconPrimary);
+    }
+
+    .floating-header .nav-header {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 var(--spaceElementsL);
+    }
+
+    .floating-header .nav-back-link {
+      position: absolute;
+      left: var(--spaceElementsXl);
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .floating-header .nav-title {
+      color: var(--textTitle);
+    }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: var(--spaceElementsM) var(--spaceElementsL);
+      padding-bottom: 80px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsL);
+    }
+
+    .pro-card {
+      background-color: var(--containerPrimary);
+      border: 1px solid var(--borderWeakDefault);
+      border-radius: var(--radiusCard);
+      padding: var(--spaceCardPaddingLeftRightXs);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .pro-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spaceElementsS);
+      width: 100%;
+    }
+
+    .pro-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsS);
+      min-width: 0;
+      flex: 1;
+    }
+
+    .pro-logo {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .pro-title {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .pro-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: var(--sizeComphXxs);
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingLeftRightXxs);
+      border-radius: var(--radiusComp2);
+      background-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-plan-bg.svg');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: auto;
+      color: var(--textPrimary);
+      white-space: nowrap;
+    }
+
+    .pro-expire {
+      color: var(--textSecondary);
+    }
+
+    .pro-action {
+      height: var(--sizeButtonXs);
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingLeftRightXxs);
+      border: none;
+      border-radius: var(--radiusComp0);
+      background-color: var(--containerBpDefault);
+      color: var(--textInverse);
+      flex-shrink: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pro-action--secondary {
+      border: 1px solid var(--textPrimary);
+      background-color: transparent;
+      color: var(--textPrimary);
+    }
+
+    .section-title {
+      color: var(--textTitle);
+      margin-bottom: var(--spaceElementsS) !important;
+    }
+
+    .bill-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsS);
+    }
+
+    .bill-card {
+      background-color: var(--containerPrimary);
+      border: 1px solid var(--borderWeakDefault);
+      border-radius: var(--radiusCard);
+      padding: var(--spaceCardPaddingLeftRightXs);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsXs);
+    }
+
+    .bill-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spaceElementsM);
+    }
+
+    .bill-name {
+      color: var(--textPrimary);
+      min-width: 0;
+    }
+
+    .bill-amount {
+      color: var(--textPrimary);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .bill-time {
+      color: var(--textSecondary);
+      min-width: 0;
+    }
+
+    .bill-status {
+      color: var(--textSecondary);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .bill-actions {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: var(--spaceElementsXs);
+      border-top: 0.5px solid var(--dividerList);
+    }
+
+    .bill-action-btn {
+      height: var(--sizeButtonXs);
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingLeftRightXxs);
+      border: 1px solid var(--textPrimary);
+      border-radius: var(--radiusComp0);
+      background-color: transparent;
+      color: var(--textPrimary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bill-status-value--paid {
+      color: var(--textSuccessDefault);
+    }
+
+    .bill-status-value--pending {
+      color: var(--textBtDefault);
+    }
+
+    .bill-status-value--refunded {
+      color: var(--textSecondary);
+    }
+
+    .bill-status-value--failed {
+      color: var(--textErrorDefault);
+    }
+
+    .floating-contact-link-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 6;
+      padding: var(--spaceElementsS) var(--spaceElementsL) var(--spaceElementsL);
+      background: var(--Background);
+      text-align: center;
+    }
+
+    .floating-contact-link {
+      color: var(--textPrimary);
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .floating-contact-link:focus {
+      outline: none;
+    }
+
+    .floating-contact-link:focus-visible {
+      outline: 2px solid var(--textBtDefault);
+      outline-offset: 2px;
+      border-radius: var(--radiusComp2);
+    }
+
+    /* 上传弹窗：与 guideline/hojo-oversea-style-guide.html — Upload Popup 一致，限定在 card-container 内 */
+    .card-container > .upload-popup-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(43, 45, 40, 0.4);
+      z-index: 201;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .card-container > .upload-popup-overlay.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .card-container > .upload-popup-overlay .upload-popup-sheet {
+      width: 100%;
+      background-color: var(--containerPrimary);
+      border-radius: var(--radiusSheet) var(--radiusSheet) 0 0;
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      box-shadow: 0 -4px 20px rgba(43, 45, 40, 0.08);
+      transform: translateY(100%);
+      transition: transform 0.25s ease;
+      max-height: 85%;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-container > .upload-popup-overlay.is-visible .upload-popup-sheet {
+      transform: translateY(0);
+    }
+
+    .upload-popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: var(--sizeIconXl);
+      margin-bottom: var(--spaceElementsL);
+      flex-shrink: 0;
+    }
+
+    .upload-popup-title {
+      color: var(--textTitle);
+    }
+
+    .upload-popup-close {
+      position: absolute;
+      right: 0;
+      width: var(--sizeIconXl);
+      height: var(--sizeIconXl);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: var(--containerSecondary);
+      border: none;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      appearance: none;
+      -webkit-appearance: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .upload-popup-close::before {
+      content: '';
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      background-color: var(--iconPrimary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .renew-cancel-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsL);
+      color: var(--textPrimary);
+    }
+
+    .renew-cancel-body p {
+      margin: 0;
+    }
+
+    /* 区块标题前置支付图标：与 guideline 支付方式列表 — pay-method-icon / spaceElementsS 一致 */
+    .renew-cancel-block-title {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsS);
+      color: var(--textTitle);
+      margin: 0 0 var(--spaceElementsS) 0;
+    }
+
+    .renew-cancel-block-title-icon {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .renew-cancel-block-title-icon img {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      object-fit: contain;
+      display: block;
+    }
+
+    .renew-cancel-divider {
+      border: none;
+      border-top: 0.5px solid var(--dividerList);
+      margin: 0;
+    }
+
+    .renew-cancel-confirm {
+      margin-top: var(--spaceElementsL);
+      width: 100%;
+      height: var(--sizeComphS);
+      border: none;
+      border-radius: var(--radiusComp1);
+      background-color: var(--containerBpDefault);
+      color: var(--textInverse);
+      cursor: pointer;
+      flex-shrink: 0;
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <div class="card-container">
+    <div class="floating-header">
+      <div class="status-bar">
+        <span class="cnHeadlineXsStrong nav-title">9:41</span>
+        <div class="status-bar-icons">
+          <svg class="status-signal" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 10H3V7H1V10ZM5 10H7V5H5V10ZM9 10H11V3H9V10ZM13 10H15V1H13V10Z"/></svg>
+          <svg class="status-battery" width="24" height="12" viewBox="0 0 24 12" aria-hidden="true"><rect class="status-battery-outline" x="1" y="1" width="20" height="10" rx="2.5"/><rect class="status-battery-fill" x="3" y="3" width="16" height="6" rx="1"/></svg>
+        </div>
+      </div>
+      <div class="nav-header">
+        <a href="c02-选择订阅方案.html?view=pro-active" class="nav-back-link" aria-label="返回">
+          <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-back.svg" alt="">
+        </a>
+        <h1 class="nav-title cnHeadlineMsStrong">订阅&账单</h1>
+      </div>
+    </div>
+
+    <main class="content">
+      <section class="pro-card" aria-label="当前订阅卡片">
+        <div class="pro-main-row">
+          <div class="pro-brand">
+            <img class="pro-logo" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-logo.png" alt="">
+            <div class="pro-title">
+              <span class="cnHeadlineMsStrong">Cripy</span>
+              <span id="planTag" class="pro-tag cnHeadlineXsStrong">Pro</span>
+            </div>
+          </div>
+          <button id="planAction" class="pro-action cnBodyS" type="button">管理订阅</button>
+        </div>
+        <p id="planSubtitle" class="pro-expire cnBodyM">自动续费已开启，下次续费&nbsp;&nbsp;2026-05-17</p>
+      </section>
+
+      <section aria-label="账单">
+        <h2 class="section-title cnHeadlineMsStrong">账单</h2>
+        <div class="bill-list">
+          <article class="bill-card">
+            <div class="bill-row">
+              <span class="bill-name cnBodyM">PRO版 - 连续包月</span>
+              <span class="bill-amount cnBodyM">$19.90</span>
+            </div>
+            <div class="bill-row">
+              <span class="bill-time cnBodyM">2026-04-21</span>
+              <span class="bill-status cnBodyM">已支付</span>
+            </div>
+            <div class="bill-actions">
+              <button id="invoiceEntryBtn" class="bill-action-btn cnBodyS" type="button">开发票</button>
+            </div>
+          </article>
+          <article class="bill-card">
+            <div class="bill-row">
+              <span class="bill-name cnBodyM">PRO版 - 连续包月</span>
+              <span class="bill-amount cnBodyM">$19.90</span>
+            </div>
+            <div class="bill-row">
+              <span class="bill-time cnBodyM">2026-05-05 14:32</span>
+              <span class="bill-status cnBodyM bill-status-value--pending">处理中</span>
+            </div>
+          </article>
+          <article class="bill-card">
+            <div class="bill-row">
+              <span class="bill-name cnBodyM">PRO版 - 连续包月</span>
+              <span class="bill-amount cnBodyM">$19.90</span>
+            </div>
+            <div class="bill-row">
+              <span class="bill-time cnBodyM">2026-04-10 09:18</span>
+              <span class="bill-status cnBodyM bill-status-value--refunded">已退款</span>
+            </div>
+          </article>
+          <article class="bill-card">
+            <div class="bill-row">
+              <span class="bill-name cnBodyM">PRO版 - 连续包月</span>
+              <span class="bill-amount cnBodyM">$19.90</span>
+            </div>
+            <div class="bill-row">
+              <span class="bill-time cnBodyM">2026-05-01 08:01</span>
+              <span class="bill-status cnBodyM bill-status-value--failed">扣款失败</span>
+            </div>
+          </article>
+          <article class="bill-card">
+            <div class="bill-row">
+              <span class="bill-name cnBodyM">PRO版 - 新上架30天特惠</span>
+              <span class="bill-amount cnBodyM">$0</span>
+            </div>
+            <div class="bill-row">
+              <span class="bill-time cnBodyM">2026-04-21</span>
+              <span class="bill-status cnBodyM">已支付</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="floating-contact-link-wrap">
+      <button class="floating-contact-link cnBodyS" type="button">如有问题，请联系我们</button>
+    </div>
+
+    <div class="upload-popup-overlay" id="renewCancelPopupOverlay" aria-hidden="true">
+      <div class="upload-popup-sheet" role="dialog" aria-modal="true" aria-labelledby="renewCancelPopupTitle">
+        <header class="upload-popup-header">
+          <h2 class="upload-popup-title cnHeadlineMsStrong" id="renewCancelPopupTitle">如何取消自动续费</h2>
+          <button type="button" class="upload-popup-close" id="renewCancelPopupClose" aria-label="关闭"></button>
+        </header>
+        <div class="renew-cancel-body">
+          <div>
+            <h3 class="renew-cancel-block-title cnHeadlineMsStrong">
+              <span class="renew-cancel-block-title-icon" aria-hidden="true">
+                <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pay-wepay.svg" alt="">
+              </span>
+              微信取消自动续费
+            </h3>
+            <p class="cnBodyM">打开微信 -&gt; 我 -&gt; 服务 -&gt; 钱包 -&gt; 支付设置 -&gt; 免密支付/自动扣款 -&gt; 选择「Crspy」-&gt; 关闭服务</p>
+          </div>
+          <hr class="renew-cancel-divider" aria-hidden="true">
+          <div>
+            <h3 class="renew-cancel-block-title cnHeadlineMsStrong">
+              <span class="renew-cancel-block-title-icon" aria-hidden="true">
+                <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pay-alipay.svg" alt="">
+              </span>
+              支付宝取消自动续费
+            </h3>
+            <p class="cnBodyM">打开支付宝 -&gt; 我的 -&gt; 右上角设置 -&gt; 支付设置 -&gt; 免密支付/自动扣款 -&gt; 选择「Crspy」-&gt; 关闭服务。</p>
+          </div>
+        </div>
+        <button type="button" class="renew-cancel-confirm cnHeadlineMs" id="renewCancelPopupConfirm">我知道了</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var planTag = document.getElementById('planTag');
+      var planSubtitle = document.getElementById('planSubtitle');
+      var planAction = document.getElementById('planAction');
+      var invoiceEntryBtn = document.getElementById('invoiceEntryBtn');
+      if (!planTag || !planSubtitle || !planAction) return;
+
+      var baseIconUrl = 'https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/';
+      var states = {
+        'pro-active': {
+          tagText: 'Pro',
+          tagBg: baseIconUrl + 'pa-plan-bg.svg',
+          subtitle: '自动续费已开启，下次续费\u00a0\u00a02026-05-17',
+          buttonText: '管理订阅'
+        },
+        'pro-expired': {
+          tagText: 'Pro',
+          tagBg: baseIconUrl + 'pa-plan-bg-disable.svg',
+          subtitle: '已于 2026-06-17 失效',
+          buttonText: '重新订阅'
+        },
+        free: {
+          tagText: 'Free',
+          tagBg: baseIconUrl + 'pa-plan-bg-free.svg',
+          subtitle: '升级解锁更多空间',
+          buttonText: '升级Pro'
+        }
+      };
+
+      var view = new URLSearchParams(window.location.search).get('view') || 'pro-active';
+      var current = states[view] || states['pro-active'];
+
+      planTag.textContent = current.tagText;
+      planTag.style.backgroundImage = 'url("' + current.tagBg + '")';
+      planSubtitle.textContent = current.subtitle;
+      planAction.textContent = current.buttonText;
+      planAction.classList.toggle('pro-action--secondary', view === 'pro-active');
+      if (invoiceEntryBtn) {
+        invoiceEntryBtn.addEventListener('click', function () {
+          window.location.href = 'c06-开票.html';
+        });
+      }
+
+      var renewOverlay = document.getElementById('renewCancelPopupOverlay');
+      var renewClose = document.getElementById('renewCancelPopupClose');
+      var renewConfirm = document.getElementById('renewCancelPopupConfirm');
+
+      function closeRenewCancelPopup() {
+        if (!renewOverlay) return;
+        renewOverlay.classList.remove('is-visible');
+        renewOverlay.setAttribute('aria-hidden', 'true');
+      }
+
+      function openRenewCancelPopup() {
+        if (!renewOverlay) return;
+        renewOverlay.classList.add('is-visible');
+        renewOverlay.setAttribute('aria-hidden', 'false');
+      }
+
+      if (view === 'pro-active' && planAction && renewOverlay) {
+        planAction.addEventListener('click', function () {
+          openRenewCancelPopup();
+        });
+      }
+
+      if (renewClose) renewClose.addEventListener('click', closeRenewCancelPopup);
+      if (renewConfirm) renewConfirm.addEventListener('click', closeRenewCancelPopup);
+      if (renewOverlay) {
+        renewOverlay.addEventListener('click', function (e) {
+          if (e.target === renewOverlay) closeRenewCancelPopup();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

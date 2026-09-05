@@ -1,0 +1,44 @@
+.container {
+  padding: var(--space-elements-l);
+  background: var(--container-primary);
+  min-height: 100vh;
+}
+
+.section {
+  margin-bottom: var(--space-elements-xl);
+
+  h2 {
+    margin-bottom: var(--space-elements-xs);
+    color: var(--text-title);
+  }
+}
+
+.description {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-elements-m);
+}
+
+.demoCard {
+  composes: previewCard from '../_shared/ui-component-doc.module.less';
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-l);
+}
+
+.demoItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-elements-s);
+  width: 100%;
+
+  span {
+    color: var(--text-secondary);
+  }
+}
+
+.darkBg {
+  padding: var(--space-elements-m);
+  background: var(--container-bp-default);
+  border-radius: var(--radius-comp0);
+}

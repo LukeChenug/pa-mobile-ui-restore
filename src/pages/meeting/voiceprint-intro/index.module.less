@@ -1,0 +1,467 @@
+.pageRoot {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, rgba(244, 244, 244, 0.94) 38%, #f4f4f4 100%);
+}
+
+.pageBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.voiceprintPopup {
+  /* bodyClassName 锚点，便于与 CustomPopup 全局样式对齐 */
+}
+
+.heroSection {
+  position: relative;
+  height: 364px;
+}
+
+.heroBackground {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 364px;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.navActionButton {
+  width: 28px;
+  height: 28px;
+  border: none;
+  padding: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.moreIcon {
+  display: block;
+  flex-shrink: 0;
+  color: var(--text-primary);
+}
+
+.titleRow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 22px 20px 0;
+}
+
+.titleIcon {
+  width: 32px;
+  height: 32px;
+}
+
+.pageTitle {
+  margin: 0;
+  color: #2b2d28;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.actionRow {
+  position: absolute;
+  z-index: 1;
+  left: 20px;
+  right: 20px;
+  top: 280px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.actionCard {
+  width: 171px;
+  min-height: 64px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 24px;
+}
+
+.actionIcon {
+  width: 32px;
+  height: 32px;
+}
+
+.actionLabel {
+  color: #2b2d28;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.listSection {
+  padding: 20px 20px 0;
+}
+
+.voiceprintTip {
+  position: relative;
+  min-height: 40px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 20px;
+  margin-bottom: 16px;
+}
+
+.tipBackground {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.voiceprintTipText {
+  position: relative;
+  z-index: 1;
+  color: rgba(244, 244, 244, 0.92);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.voiceprintTipAction {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.voiceprintTipActionText {
+  color: rgba(244, 244, 244, 0.8);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.tipArrowIcon {
+  width: 7px;
+  height: 10px;
+  flex-shrink: 0;
+  color: #c4c4c4;
+}
+
+.recordList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.recordCard {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(43, 45, 40, 0.1);
+  padding: 20px;
+}
+
+.recordContent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recordTitle {
+  margin: 0;
+  color: #2b2d28;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.recordDescription {
+  margin: 0;
+  color: #2b2d28;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.recordMeta {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.recordTime {
+  color: #2b2d28;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.durationBadge {
+  min-width: 44px;
+  height: 18px;
+  border-radius: 4px;
+  background: rgba(43, 45, 40, 0.05);
+  color: rgba(43, 45, 40, 0.5);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 5;
+}
+
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 447px;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  background: #f4f4f4;
+  z-index: 6;
+  overflow: hidden;
+}
+
+.closeButton {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+
+.closeIcon {
+  width: 24px;
+  height: 24px;
+  display: block;
+  filter: brightness(0) saturate(100%);
+}
+
+.sheetContent {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  /* Figma 2215:6940：上区与协议+按钮区间距 40px */
+  gap: 40px;
+  padding: 74px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Figma 2215:6898：标题区与注意事项卡片间距 30px */
+.sheetTop {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+}
+
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sheetTitle {
+  margin: 0;
+  color: #2b2d28;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.sheetTitleLarge {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sheetDesc {
+  margin: 0;
+  color: rgba(43, 45, 40, 0.5);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+/* 录音注意事项卡片：底层纯色（主色 5%）+ 右侧装饰层（Figma 2215:6895 底上的 2215:6894） */
+.quoteCard {
+  position: relative;
+  min-height: 160px;
+  border-radius: var(--radius-comp1, 10px);
+  padding: 0;
+  overflow: hidden;
+}
+
+.quoteCardFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(43, 45, 40, 0.05);
+  background: color-mix(in srgb, var(--text-primary, #2b2d28) 5%, transparent);
+  pointer-events: none;
+}
+
+.quoteCardDecor {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+/* 整张 SVG：viewBox 含向上延伸的装饰，固定宽高避免 max-height:100% 算成 0 导致看不见 */
+.quoteCardDecorImg {
+  display: block;
+  width: 216px;
+  height: 161px;
+  object-fit: cover;
+  object-position: right bottom;
+  flex-shrink: 0;
+}
+
+.quoteCardInner {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  /* Figma 2215:6896：标题与列表间距 16px */
+  gap: 16px;
+}
+
+.noticeTitle {
+  margin: 0;
+  color: #2b2d28;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.noticeList {
+  margin: 0;
+  padding-left: 22px;
+  color: #2b2d28;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.sampleText {
+  margin: 0;
+  color: #2b2d28;
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.agreementRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  width: 100%;
+}
+
+.checkIcon {
+  width: 16px;
+  height: 16px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.agreementText {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 1;
+  color: rgba(43, 45, 40, 0.5);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.agreementPrefix {
+  color: inherit;
+}
+
+.agreementLink {
+  color: #2b2d28;
+}
+
+/* 通栏与内容区布局；高度 44px、圆角 10px（--radius-comp1）、主/禁用色由 CustomButton + 设计 token */
+.primaryButton {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.primaryInner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.primaryMic {
+  width: 14px;
+  height: 18px;
+  display: block;
+}
+
+.primaryMicWhite {
+  width: 14px;
+  height: 18px;
+  display: block;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.statusDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.statusDotGray {
+  background: rgba(43, 45, 40, 0.4);
+}
+
+.statusDotRed {
+  background: #ef2727;
+}

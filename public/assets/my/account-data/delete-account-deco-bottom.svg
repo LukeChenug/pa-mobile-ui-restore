@@ -1,0 +1,29 @@
+<svg width="402" height="402" viewBox="0 0 402 402" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Figma 3526:2005；装饰 Group 与 defs 同坐标系 translate(-22,200) -->
+  <g transform="translate(-22 200)">
+    <defs>
+      <linearGradient id="paint0_linear_delete_account_deco" x1="-1.12807" y1="111.181" x2="158.325" y2="-41.2447" gradientUnits="userSpaceOnUse">
+        <stop stop-color="white" stop-opacity="0"/>
+        <stop offset="1" stop-opacity="0.4"/>
+      </linearGradient>
+      <linearGradient id="paint1_linear_delete_account_deco" x1="16.0626" y1="101.417" x2="137.247" y2="-14.426" gradientUnits="userSpaceOnUse">
+        <stop stop-color="white" stop-opacity="0"/>
+        <stop offset="1" stop-opacity="0.4"/>
+      </linearGradient>
+      <linearGradient id="paint2_linear_delete_account_deco" x1="139.872" y1="111.181" x2="299.325" y2="-41.2447" gradientUnits="userSpaceOnUse">
+        <stop stop-color="white" stop-opacity="0"/>
+        <stop offset="1" stop-opacity="0.4"/>
+      </linearGradient>
+      <linearGradient id="paint3_linear_delete_account_deco" x1="393.181" y1="142.128" x2="240.755" y2="-17.3249" gradientUnits="userSpaceOnUse">
+        <stop stop-color="white" stop-opacity="0"/>
+        <stop offset="1" stop-opacity="0.4"/>
+      </linearGradient>
+    </defs>
+    <g id="delete-account-deco-bottom">
+      <path opacity="0.4" d="M2.46532e-05 0C77.8721 1.36156e-05 141 63.1278 141 141L86.856 141C38.8867 141 6.79917e-06 102.113 1.51864e-05 54.144L2.46532e-05 0Z" fill="url(#paint0_linear_delete_account_deco)"/>
+      <path opacity="0.4" d="M16.9199 16.9199C76.1027 16.9199 124.08 64.8971 124.08 124.08L103.776 124.08C55.8067 124.08 16.9199 85.1931 16.9199 37.2239L16.9199 16.9199Z" fill="url(#paint1_linear_delete_account_deco)"/>
+      <path opacity="0.4" d="M141 0C218.872 1.36156e-05 282 63.1278 282 141L227.856 141C179.887 141 141 102.113 141 54.144L141 0Z" fill="url(#paint2_linear_delete_account_deco)"/>
+      <path opacity="0.4" d="M282 141C282 63.1279 345.128 1.66446e-05 423 1.32407e-05L423 54.144C423 102.113 384.113 141 336.144 141L282 141Z" fill="url(#paint3_linear_delete_account_deco)"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,330 @@
+/**
+ * The global.css defines the style of the entire project,
+ * ice.js will globally import this file by default.
+ */
+:root {
+  --safe-area-inset-top: var(--safe-top, 0px);
+  --safe-area-inset-bottom: var(--safe-bottom, 0px);
+  --safe-area-inset-left: var(--safe-left, 0px);
+  --safe-area-inset-right: var(--safe-right, 0px);
+  --global-min-height: 100vh;
+  --global-max-width: 600px;
+  --global-min-width: 300px;
+  --global-tab-height: calc(88px + var(--safe-area-inset-bottom));
+  --global-header-height: calc(40px + var(--safe-area-inset-top));
+  --global-popup-max-height: calc(80vh - var(--safe-area-inset-top) - var(--safe-area-inset-bottom));
+  --color-primary: #fff;
+  --safe-keyboard-height: var(--safe-keyboard, 0px);
+  --font-montserrat-name: 'MyCustomFontMontserrat';
+  --font-notosanssc-name: 'MyCustomFontNotoSansSC';
+  --font-jetbrainsmono-name: 'MyCustomFontJetBrainsMono';
+}
+@import './components/design/theme-token.dark.less';
+@import './components/design/theme-token.light.less';
+
+/* Web 使用 https；PA 内由 document.tsx 运行时注入 hojoai:// 字体并切换 --font-*-name */
+@font-face {
+  font-family: 'MyCustomFontMontserrat';
+  src: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-static/assets/font/Montserrat-VariableFont_wght.ttf')
+    format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MyCustomFontNotoSansSC';
+  src: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-static/assets/font/NotoSansSC-VariableFont_wght.ttf')
+    format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MyCustomFontJetBrainsMono';
+  src: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-static/assets/font/JetBrainsMono-Medium.ttf')
+    format('truetype');
+  font-display: swap;
+}
+
+/* PA 内 hojoai:// 字体由 document.tsx 在运行时注入，避免构建阶段 url() 触发 rspack panic */
+
+#app {
+  min-width: var(--global-min-width);
+  max-width: var(--global-max-width);
+  margin: 0 auto;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-montserrat-name), var(--font-notosanssc-name), 'Montserrat', 'Noto Sans SC', sans-serif !important;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  -webkit-tap-highlight-color: transparent;
+  word-break: break-word;
+}
+
+// *::-webkit-scrollbar {
+//   width: 2px;
+//   height: 2px;
+// }
+
+// *::-webkit-scrollbar-track {
+//   background: #f5f5f5;
+//   border-radius: 2px;
+// }
+
+// *::-webkit-scrollbar-thumb {
+//   background: #d9d9d9;
+//   border-radius: 2px;
+// }
+
+// *::-webkit-scrollbar-thumb:hover {
+//   background: #bfbfbf;
+// }
+
+*::-webkit-scrollbar {
+  width: 2px;
+  height: 2px;
+}
+
+*::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 2px;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.5);
+  }
+}
+
+.icon {
+  width: 60px;
+  height: 60px;
+  vertical-align: -0.15em;
+  fill: currentcolor;
+  overflow: hidden;
+}
+
+.gradientBorder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 1px;
+  background: linear-gradient(90deg, #f8f8f8 0%, #f9f9f9 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 0;
+}
+
+.gradientBorder > * {
+  position: relative;
+  z-index: 1;
+}
+
+/** antd */
+.ant-message {
+  width: 80%;
+}
+.@{prefix}image-mask {
+  border-radius: var(--radius-image-s) !important;
+}
+
+.@{prefix}image-preview-mask {
+  background-color: var(--text-secondary) !important;
+}
+
+.@{prefix}image-preview-close {
+  top: calc(var(--safe-area-inset-top) + 32px);
+}
+
+.@{prefix}image-preview-footer {
+  bottom: calc(32px + var(--safe-area-inset-bottom)) !important;
+}
+
+.customMessageWrapper .ant-message-notice-content {
+  background-color: #000 !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+  padding: 12px 20px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  border: none !important;
+  font-size: 14px !important;
+  font-family: MyCustomFont, sans-serif;
+}
+
+.customMessage {
+  color: #fff;
+}
+
+.customMessage .ant-icon {
+  color: #fff !important;
+}
+
+.adm-action-sheet-popup > .adm-popup-body {
+  border-top-left-radius: 16px !important;
+  border-top-right-radius: 16px !important;
+}
+
+.hojo-action-sheet {
+  .adm-action-sheet-extra,
+  .adm-action-sheet-button-item-wrapper,
+  .adm-action-sheet-button-list {
+    border-bottom: none;
+  }
+
+  // 设置 danger 按钮的颜色（确认退登）
+  .adm-action-sheet-button-item-danger .adm-action-sheet-button-item-name {
+    color: var(--text-error-default) !important;
+  }
+
+  // 设置普通按钮的颜色（取消）
+  .adm-action-sheet-button-item-name {
+    color: var(--text-primary) !important;
+  }
+}
+
+.adm-toast-mask .adm-toast-main {
+  background-color: #000 !important;
+  border-radius: 10px !important;
+}
+
+/* Figma 2215:3068：四周边距 20px；标题↔摘要 8px；摘要↔按钮 20px；按钮间距 10、125×44 */
+.dialog .adm-center-popup-wrap {
+  border-radius: var(--radius-chat) !important;
+  overflow: hidden !important;
+  min-width: 300px;
+}
+
+.dialog .adm-center-popup-body {
+  border-radius: var(--radius-chat) !important;
+  overflow: hidden !important;
+}
+
+.dialog .adm-dialog {
+  border-radius: var(--radius-chat) !important;
+}
+
+.dialog .adm-dialog-footer {
+  display: flex;
+  flex-direction: row;
+  margin: 0 auto;
+  width: 100%;
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  /* 左右 20px、底 20px */
+  padding: 0 20px 20px;
+  box-sizing: border-box;
+  gap: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog .adm-dialog-body > .adm-dialog-content {
+  flex: unset;
+}
+
+.dialog .adm-dialog-title {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 0 20px;
+  text-align: center;
+  /* 标题 ↔ 摘要（正文）8px */
+  margin-bottom: 8px;
+}
+
+.dialog .adm-auto-center-content {
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 400;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.dialog .adm-dialog-footer .adm-dialog-action-row > .adm-dialog-button {
+  width: 125px;
+  height: var(--size-comph-s);
+  border-radius: var(--radius-comp1) !important;
+  font-size: 16px;
+  line-height: 0;
+}
+
+.dialog .adm-dialog-footer .adm-dialog-action-row:nth-of-type(1) .adm-dialog-button {
+  background: transparent !important;
+  border: 1px solid var(--text-primary) !important;
+  color: var(--text-primary) !important;
+  font-weight: 400;
+  padding: 8px !important;
+}
+
+.dialog .adm-dialog-footer .adm-dialog-action-row:nth-of-type(2) .adm-dialog-button {
+  background: var(--text-primary) !important;
+  color: var(--text-inverse) !important;
+  font-weight: 600;
+  border: none !important;
+  padding: 10px 22px !important;
+}
+
+.dialog .adm-dialog-footer .adm-dialog-action-row:only-of-type .adm-dialog-button {
+  background: var(--text-primary) !important;
+  color: var(--text-inverse) !important;
+  font-weight: 600;
+  border: none !important;
+  padding: 10px 22px !important;
+}
+
+/* 单行内仅一个按钮时：通栏，左右由 footer 已设 padding 0 20px 限定 */
+.dialog .adm-dialog-footer .adm-dialog-action-row > .adm-dialog-button:only-child {
+  width: 100% !important;
+  flex: 1 1 auto;
+  max-width: 100%;
+}
+
+/* 使用 content 自绘底部（如 CustomButton）且 actions 为空时，隐藏 antd-mobile 空 footer */
+.dialog .adm-dialog-footer:empty {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.dialog .adm-dialog-body:not(.adm-dialog-with-image) {
+  /* 标题到弹窗顶边固定 20px（与底边 20px 对齐） */
+  padding-top: 20px !important;
+}
+
+.dialog .adm-dialog-content {
+  padding: 0 20px;
+  /* 摘要区到底部按钮：20px（与 actions 页脚之间）；自绘按钮时兼作按钮距底 20px，勿在子级再叠 margin/padding-bottom */
+  margin-bottom: 20px;
+}
+
+.hojo-toast-top {
+  margin-top: -10%;
+}
+
+.adm-dialog-footer .adm-dialog-action-row {
+  border-top: none !important;
+  height: 84px;
+  align-items: center !important;
+}
+
+.dialog .adm-dialog-footer .adm-dialog-action-row {
+  height: auto !important;
+  min-height: 0;
+  justify-content: center;
+  gap: 10px;
+}

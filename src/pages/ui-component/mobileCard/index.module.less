@@ -1,0 +1,73 @@
+.container {
+  padding: var(--space-elements-l);
+  background: var(--container-primary);
+  min-height: 100vh;
+}
+
+.section {
+  margin-bottom: var(--space-elements-xl);
+
+  h2 {
+    margin-bottom: var(--space-elements-xs);
+    color: var(--text-title);
+  }
+}
+
+.description {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-elements-m);
+}
+
+.demoCard {
+  composes: previewCard from '../_shared/ui-component-doc.module.less';
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-l);
+}
+
+.demoItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-s);
+  width: 100%;
+
+  span {
+    color: var(--text-secondary);
+  }
+}
+
+.narrowShell {
+  max-width: 402px;
+  margin: 0 auto;
+}
+
+.fullShell {
+  width: 100%;
+  max-width: 362px;
+  padding: var(--space-elements-s);
+  border: 1px dashed var(--divider-list);
+  border-radius: var(--radius-comp0);
+  box-sizing: border-box;
+}
+
+.demoRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.demoAvatar {
+  width: var(--size-avatar-xs);
+  height: var(--size-avatar-xs);
+  border-radius: 50%;
+  background: var(--container-tertiary);
+  flex-shrink: 0;
+}
+
+.demoMeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xxxs);
+  align-items: flex-start;
+}

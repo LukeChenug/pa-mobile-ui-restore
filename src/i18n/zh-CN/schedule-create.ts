@@ -1,0 +1,71 @@
+const translation = {
+  pageTitle: '添加日程',
+  actions: {
+    close: '关闭',
+    done: '完成',
+    addAttachment: '添加附件',
+  },
+  common: {
+    enterPlaceholder: '请输入',
+  },
+  dateFormats: {
+    short: 'M月d日',
+    full: 'yyyy年M月d日',
+  },
+  defaults: {
+    trainingDuration: '1小时',
+  },
+  scheduleTypes: {
+    normal: { name: '常规', titlePlaceholder: '日程标题' },
+    sports: { name: '运动', titlePlaceholder: '添加运动' },
+    meeting: { name: '会议', titlePlaceholder: '添加会议' },
+    movie: { name: '电影', titlePlaceholder: '添加电影' },
+    flight: { name: '航班', titlePlaceholder: '添加航班' },
+    train: { name: '火车', titlePlaceholder: '添加火车' },
+  },
+  repeat: {
+    none: '不重复',
+    daily: '每日',
+    weekly: '每周',
+    monthly: '每月',
+    yearly: '每年',
+  },
+  remind: {
+    none: '不提醒',
+    '5min': '5分钟前',
+    '15min': '15分钟前',
+    '30min': '30分钟前',
+    '1hour': '1小时前',
+    '1day': '1天前',
+  },
+  fields: {
+    scheduleType: '日程类型',
+    scheduleTypePicker: '选择日程类型',
+    meetingMinutes: { label: '会议纪要', placeholder: '请关联' },
+    meetingLink: { label: '会议链接', placeholder: '会议URL' },
+    cinemaInfo: { label: '影院信息', placeholder: '请输入影院信息' },
+    movieSeatNumber: { label: '座位号', placeholder: '请添加座位号' },
+    flightNumber: { label: '航班号', placeholder: '请输入航班号' },
+    flightDepartureDate: { label: '出发日期' },
+    flightSeatNumber: { label: '座位号', placeholder: '请添加座位号' },
+    gateNumber: { label: '登机口' },
+    trainingDuration: { label: '训练时长' },
+    heartRateRange: { label: '运动心率', placeholder: '请输入心率区间' },
+    trainNumber: { label: '车次' },
+    departureStation: { label: '出发站' },
+    arrivalStation: { label: '到达站' },
+    startTime: '开始时间',
+    endTime: '结束时间',
+    repeat: '重复',
+    remind: '提醒',
+    participants: { label: '参与人' },
+    location: { label: '位置信息' },
+    note: { placeholder: '今天想偷懒吗?' },
+  },
+  aiSuggestion: {
+    title: 'AI 动态建议',
+    description: '开启后，会根据每天的日程动态更新建议',
+  },
+};
+
+export default translation;

@@ -1,0 +1,520 @@
+.container {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  position: relative;
+  background: #000;
+  overflow: hidden;
+}
+
+// ============ 卡片容器 ============
+.card {
+  position: absolute;
+  backdrop-filter: blur(3.5px);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid white;
+  height: 650px;
+  left: 50%;
+  border-radius: 2.5rem;
+  bottom: 10px;
+  transform: translateX(-50%);
+  width: 386.586px;
+}
+
+.cardHeader {
+  position: absolute;
+  top: 20px;
+  left: -1px;
+  width: calc(100% + 2px);
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 20;
+}
+
+.closeIcon {
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+
+  :global(.anticon) {
+    font-size: 24px;
+  }
+}
+
+.editText {
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.5;
+  font-size: 16px;
+}
+
+// ============ 标题和时间区域 ============
+.titleSection {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  top: 76px;
+  z-index: 10;
+}
+
+.titleIcon {
+  position: relative;
+  margin-bottom: var(--space-elements-xs);
+  width: 60px;
+  height: 60px;
+}
+
+.iconImage {
+  width: 100%;
+  height: 100%;
+}
+
+.title {
+  color: var(--text-primary);
+  line-height: 1.4;
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: var(--space-elements-xs);
+}
+
+.time {
+  color: var(--text-primary);
+  line-height: 24px;
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: var(--space-elements-m);
+}
+
+// ============ 内部卡片（黄色内容） ============
+.innerCard {
+  position: absolute;
+  height: 150px;
+  left: 50%;
+  top: 30px;
+  overflow: hidden;
+  border-radius: 30px;
+  transform: translateX(-50%);
+  width: 348px;
+}
+
+// ============ 实现方式说明 ============
+.documentation {
+  position: absolute;
+  left: 50%;
+  top: 200px;
+  transform: translateX(-50%);
+  width: 348px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  max-height: calc(650px - 210px);
+  overflow-y: scroll;
+  overflow-x: hidden;
+  
+  // 隐藏滚动条但保留滚动功能
+  scrollbar-width: none; // Firefox
+  -ms-overflow-style: none; // IE/Edge
+  
+  &::-webkit-scrollbar {
+    display: none; // Chrome/Safari
+  }
+}
+
+.docTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 16px 0;
+}
+
+.docSection {
+  margin-bottom: 16px;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.docSubtitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+}
+
+.docText {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 0 0 8px 0;
+  line-height: 1.5;
+}
+
+.docList {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  
+  li {
+    margin-bottom: 4px;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.docOrderedList {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  
+  li {
+    margin-bottom: 4px;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.docCode {
+  background: #f5f5f5;
+  border-radius: 4px;
+  padding: 12px;
+  font-size: 11px;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+  color: #333;
+  margin: 8px 0;
+  overflow-x: auto;
+  line-height: 1.5;
+  white-space: pre;
+}
+
+.docNote {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-style: italic;
+  margin: 0;
+  padding: 8px;
+  background: #f9f9f9;
+  border-radius: 4px;
+  border-left: 3px solid #997B1B;
+}
+
+.ellipse1 {
+  position: absolute;
+  display: flex;
+  height: 576.812px;
+  align-items: center;
+  justify-content: center;
+  left: 15.89px;
+  top: -731.18px;
+  width: 506.835px;
+  transform: rotate(336.249deg);
+}
+
+.ellipse2 {
+  position: absolute;
+  display: flex;
+  height: 530.442px;
+  align-items: center;
+  justify-content: center;
+  left: 13.61px;
+  top: 140.69px;
+  width: 485.819px;
+  transform: rotate(0.73deg);
+}
+
+.ellipseImage {
+  width: 100%;
+  height: 100%;
+  opacity: 0.3;
+}
+
+.backgroundImage {
+  position: absolute;
+  height: 293.208px;
+  left: calc(50% + 27.59px);
+  mix-blend-mode: lighten;
+  opacity: 0.1;
+  top: -497.18px;
+  transform: translateX(-50%);
+  width: 393.32px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bgImage {
+  position: absolute;
+  height: 100.61%;
+  left: 0;
+  max-width: none;
+  top: -0.48%;
+  width: 100%;
+}
+
+.contentText {
+  position: absolute;
+  font-weight: 700;
+  line-height: 1.4;
+  left: 24px;
+  color: var(--text-primary);
+  font-size: 16px;
+  top: 42px;
+  width: 306px;
+}
+
+.contentTitle {
+  margin-bottom: 0;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// ============ 列表项 ============
+.listItem {
+  position: absolute;
+  font-weight: 400;
+  line-height: 1.5;
+  left: 24px;
+  opacity: 0.8;
+  color: var(--text-primary);
+  top: 106px;
+  width: 316px;
+}
+
+.listItem2 {
+  position: absolute;
+  font-weight: 400;
+  line-height: 1.5;
+  left: 24px;
+  opacity: 0.8;
+  color: var(--text-primary);
+  top: 190px;
+  width: 316px;
+}
+
+.listItemHeader {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.listItemNumber {
+  font-weight: 700;
+  font-size: 12px;
+  min-width: 14px;
+}
+
+.listItemTitle {
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.listItemContent {
+  font-size: 12px;
+  padding-left: 18px;
+}
+
+// ============ AI 建议标签 ============
+.aiTag {
+  position: absolute;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  left: 20px;
+  top: 20px;
+}
+
+.aiIcon {
+  position: relative;
+  width: 14px;
+  height: 14px;
+}
+
+.aiTagText {
+  color: var(--gold-base);
+  line-height: 1.4;
+  font-size: 12px;
+}
+
+// ============ AI Loading 动画 ============
+.aiLoadingContainer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  z-index: 10;
+}
+
+.aiLoadingIcon {
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+
+.goldBallWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  z-index: 5;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.goldBallSvg {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+// 扫描光效层
+.scanEffect {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      transparent 100%
+    );
+    animation: scan 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes scan {
+  0% {
+    left: -50%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+
+// 卫星小球1 - 黑色，椭圆轨道环绕动画
+.satellite1 {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #333;
+  border-radius: 50%;
+  animation: orbitEllipse 2s linear infinite;
+  top: 50%;
+  left: 50%;
+  margin-top: -3px;
+  margin-left: -3px;
+}
+
+// 卫星小球2 - 黑色，相位差180度
+.satellite2 {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #333;
+  border-radius: 50%;
+  animation: orbitEllipse 2s linear infinite;
+  animation-delay: -1s; // 相位差180度
+  top: 50%;
+  left: 50%;
+  margin-top: -3px;
+  margin-left: -3px;
+}
+
+.aiLoadingText {
+  font-weight: 500; // 覆盖 cnBodyM 的 font-weight 400
+  color: #997B1B;
+  animation: textPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes textPulse {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+// 椭圆轨道环绕动画 - 模拟3D Z轴环绕
+@keyframes orbitEllipse {
+  0% {
+    // 顶部 - 在后面（小球变小，z-index 低）
+    transform: translateX(0) translateY(-14px) scale(0.7);
+    z-index: 1;
+  }
+  25% {
+    // 右侧 - 过渡
+    transform: translateX(18px) translateY(0) scale(1);
+    z-index: 10;
+  }
+  50% {
+    // 底部 - 在前面（小球正常大小，z-index 高）
+    transform: translateX(0) translateY(14px) scale(1.1);
+    z-index: 10;
+  }
+  75% {
+    // 左侧 - 过渡
+    transform: translateX(-18px) translateY(0) scale(1);
+    z-index: 10;
+  }
+  100% {
+    // 回到顶部 - 在后面
+    transform: translateX(0) translateY(-14px) scale(0.7);
+    z-index: 1;
+  }
+}
+
+// 金色球呼吸效果
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+// 文字闪烁
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}

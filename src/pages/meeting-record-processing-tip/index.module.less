@@ -1,0 +1,273 @@
+.container {
+  min-height: 100vh;
+  width: 100%;
+  max-width: 402px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--background);
+}
+
+.heroSection {
+  position: relative;
+  height: 364px;
+}
+
+.heroBackground {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 364px;
+  object-fit: cover;
+  object-position: top center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.navActionButton {
+  width: var(--size-comph-xs);
+  height: var(--size-comph-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.moreIcon {
+  display: block;
+  flex-shrink: 0;
+  color: var(--text-primary);
+}
+
+.titleRow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  padding: 22px var(--space-elements-l) 0;
+}
+
+.titleIcon {
+  width: var(--size-avatar-xs);
+  height: var(--size-avatar-xs);
+  display: block;
+  flex-shrink: 0;
+}
+
+.pageTitle {
+  margin: 0;
+  color: var(--text-title);
+}
+
+.actionRow {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  left: var(--space-elements-l);
+  right: var(--space-elements-l);
+  top: 280px;
+}
+
+.actionCard {
+  width: 171px;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-elements-xs);
+  padding: var(--space-elements-m) 32px;
+  border: none;
+  border-radius: var(--radius-comp1);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: none;
+  filter: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.actionIcon {
+  width: 32px;
+  height: 32px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.actionLabel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  color: var(--text-title);
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.actionLabelMultiline {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 32px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.listSection {
+  padding: var(--space-elements-l) var(--space-elements-l) var(--space-elements-l);
+}
+
+.processingTip {
+  position: relative;
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 20px;
+  margin-bottom: var(--space-elements-m);
+  border: none;
+  border-radius: var(--radius-comp1);
+  overflow: hidden;
+  background: transparent;
+  box-shadow: none;
+  isolation: isolate;
+  transform: translateZ(0);
+}
+
+.tipBackground {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  border-radius: var(--radius-comp1);
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  clip-path: inset(0 round var(--radius-comp1));
+  -webkit-clip-path: inset(0 round var(--radius-comp1));
+}
+
+.processingLead {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.processingIcon {
+  width: 16px;
+  height: 16px;
+  display: block;
+  flex-shrink: 0;
+  color: #cfcfcf;
+}
+
+.processingText {
+  color: rgba(244, 244, 244, 0.9);
+  white-space: nowrap;
+}
+
+.processingAction {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.processingActionText {
+  color: rgba(244, 244, 244, 0.8);
+}
+
+.tipArrowIcon {
+  width: 7px;
+  height: 10px;
+  display: block;
+  flex-shrink: 0;
+  color: #c4c4c4;
+}
+
+.recordList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+}
+
+.recordContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xs);
+}
+
+.recordTitle {
+  margin: 0;
+  color: var(--text-title);
+}
+
+.recordDescription {
+  margin: 0;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.recordMeta {
+  margin-top: var(--space-elements-l);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.recordTime {
+  color: var(--text-title);
+}
+
+.highlightedTime {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.highlightDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c9aa56;
+  flex-shrink: 0;
+}
+
+.highlightedTimeText {
+  color: var(--text-title);
+}
+
+.durationBadge {
+  min-width: 44px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 7px;
+  border-radius: var(--radius-comp2);
+  background: var(--container-bt-weak-default);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 450px) {
+  .container {
+    max-width: 100vw;
+  }
+}

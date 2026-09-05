@@ -1,0 +1,27 @@
+const translation = {
+  pageTitle: 'Crspy Now',
+  menuTitle: '01.Crspy Now',
+  pageAria: 'Crspy Now 主對話頁面',
+  chatAreaAria: '主對話區',
+  nowPanelToggleAria: '打開 Now 面板',
+  heroPrefix: 'Hello，我是 ',
+  heroBrand: 'Crspy',
+  heroSubtitle: '有什麼我可以幫你的嗎？',
+  nowPanelAria: 'Now 關注面板',
+  nowPanelTitle: '你可能需要關注這些',
+  nowPanelCloseAria: '關閉 Now 面板',
+  nowTabListAria: 'Now 分類標籤',
+  nowTabSchedule: '日程',
+  nowTabScheduleCount: '5',
+  nowTabTask: '任務',
+  nowTabTaskCount: '3',
+  nowTabUsability: '易用性',
+  nowTabUsabilityCount: '4',
+  nowTabContacts: '聯絡人',
+  nowTabContactsCount: '5',
+  nowTabGoals: '目標',
+  nowTabGoalsCount: '0',
+  nowEmptyTitle: '暫無需要關注的內容',
+};
+
+export default translation;

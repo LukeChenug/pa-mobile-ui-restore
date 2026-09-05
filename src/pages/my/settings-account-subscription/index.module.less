@@ -1,0 +1,81 @@
+.container {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.list {
+  padding-top: 0;
+}
+
+/* 与隐私&数据页列表一致：分隔线 + 行内边距 */
+.listRow {
+  padding: var(--space-elements-l);
+}
+
+.deleteCard {
+  margin: var(--space-elements-xl) var(--space-elements-l) var(--space-elements-l);
+  padding: var(--space-elements-m);
+  width: auto;
+  border: none;
+  border-radius: var(--radius-card);
+  background: var(--container-secondary);
+  text-align: left;
+  color: inherit;
+}
+
+.deleteTitleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+}
+
+.warningIcon {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-error-default);
+  color: var(--text-inverse);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.deleteTitle {
+  color: var(--text-error-default);
+  font-weight: 700;
+}
+
+.deleteTail {
+  margin-top: var(--space-elements-xs);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-elements-s);
+}
+
+.deleteDesc {
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.chevron {
+  color: var(--text-secondary);
+  font-size: 20px;
+  line-height: 1;
+  margin-top: -2px;
+}

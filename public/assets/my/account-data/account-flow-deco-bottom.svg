@@ -1,0 +1,24 @@
+<svg width="402" height="402" viewBox="0 0 402 402" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Figma 3548:2017 / 3548:2016：402 底框，内层 398×232 @ left -18 top 109（Group 2147209691） -->
+  <g transform="translate(-18 109)">
+    <defs>
+      <linearGradient id="paint0_account_flow_deco" x1="248.817" y1="116.7" x2="416.186" y2="-43.2922" gradientUnits="userSpaceOnUse">
+        <stop stop-color="white" stop-opacity="0"/>
+        <stop offset="1" stop-opacity="0.4"/>
+      </linearGradient>
+      <linearGradient id="paint1_account_flow_deco" x1="166.737" y1="198.586" x2="345.415" y2="27.7826" gradientUnits="userSpaceOnUse">
+        <stop stop-color="white" stop-opacity="0"/>
+        <stop offset="1" stop-opacity="0.4"/>
+      </linearGradient>
+      <linearGradient id="paint2_account_flow_deco" x1="-1.26408" y1="198.586" x2="177.414" y2="27.7826" gradientUnits="userSpaceOnUse">
+        <stop stop-color="white" stop-opacity="0"/>
+        <stop offset="1" stop-opacity="0.4"/>
+      </linearGradient>
+    </defs>
+    <g id="account-flow-deco-bottom">
+      <circle opacity="0.4" cx="324.001" cy="74" r="74" transform="rotate(-180 324.001 74)" fill="url(#paint0_account_flow_deco)"/>
+      <rect opacity="0.4" x="168.001" y="74" width="158" height="158" fill="url(#paint1_account_flow_deco)"/>
+      <path opacity="0.4" d="M2.76256e-05 74C87.261 74 158 144.739 158 232L77 232C34.4741 232 6.02764e-06 197.526 1.34631e-05 155L2.76256e-05 74Z" fill="url(#paint2_account_flow_deco)"/>
+    </g>
+  </g>
+</svg>

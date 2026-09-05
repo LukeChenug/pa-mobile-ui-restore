@@ -1,0 +1,32 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 16.25 16.25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 2147209976">
+<g id="Ellipse 24264" filter="url(#filter0_n_0_32)">
+<circle cx="8.125" cy="8.125" r="8.125" fill="url(#paint0_linear_0_32)"/>
+</g>
+<path id="Vector 4403" d="M12.1491 10.4495L4.10742 5.80664" stroke="var(--stroke-0, white)" stroke-width="1.32256"/>
+<path id="Vector 4405" d="M12.144 5.80724L1.09277 12.1875" stroke="var(--stroke-0, white)" stroke-width="1.32256"/>
+<path id="Vector 4404" d="M8.13281 12.7759L8.13281 3.49023" stroke="var(--stroke-0, white)" stroke-width="1.32256"/>
+</g>
+<defs>
+<filter id="filter0_n_0_32" x="0" y="0" width="16.25" height="16.25" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="10 10" stitchTiles="stitch" numOctaves="3" result="noise" seed="5386" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(0, 0, 0, 0.13)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_0_32">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_0_32" x1="0.580357" y1="16.25" x2="17.3862" y2="15.3156" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EFCB58"/>
+<stop offset="1" stop-color="#FFF1C7"/>
+</linearGradient>
+</defs>
+</svg>

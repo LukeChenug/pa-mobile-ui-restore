@@ -1,0 +1,119 @@
+.page {
+  min-height: 100%;
+  width: 100%;
+  background: var(--background);
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+.container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding-top: calc(var(--safe-area-inset-top, 0px) + var(--space-elements-xl));
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+  box-sizing: border-box;
+  min-height: calc(100vh - 48px);
+}
+
+.card {
+  width: 362px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--container-bs-default);
+  background: var(--container-primary);
+  box-sizing: border-box;
+}
+
+.content {
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.topBlock {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.scheduleIcon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.titleBlock {
+  width: 294px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.time {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.attendees {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.meetingLink {
+  margin: 0;
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.divider {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.footer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.leftInfo {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.leftInfoIcon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.leftInfoText {
+  color: var(--text-bt-default);
+}
+
+.actionButton {
+  width: 100px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 4px 17px !important;
+  border-radius: var(--radius-comp0) !important;
+}

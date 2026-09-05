@@ -1,0 +1,464 @@
+.pageRoot {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mainPanel {
+  overflow: hidden;
+  background: var(--background);
+}
+
+.smartEditPage {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  overflow: hidden;
+}
+
+.pageHeader {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 var(--space-elements-l) 6px;
+  overflow: hidden;
+}
+
+.tabBar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 40px;
+  padding: 0 var(--space-elements-l);
+}
+
+.pageTitle {
+  margin: 0;
+  color: var(--text-primary);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.headerDivider {
+  height: 1px;
+  background: var(--border-weak-default);
+  flex-shrink: 0;
+}
+
+.tabBtn {
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.tabBtnActive {
+  color: var(--text-primary);
+}
+
+.tabBtnInactive {
+  color: var(--text-secondary);
+}
+
+.workspaceBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  background: var(--background);
+}
+
+.docColumn {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  padding: 20px 32px var(--space-elements-l);
+  box-sizing: border-box;
+}
+
+.docHeader {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-m);
+  min-height: 30px;
+}
+
+.docHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-m);
+  min-width: 0;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-xxs);
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+
+.backIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+.headerDividerVertical {
+  width: 1px;
+  height: 16px;
+  background: var(--border-weak-default);
+  flex-shrink: 0;
+}
+
+.historyGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-m);
+}
+
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--icon-primary);
+  cursor: pointer;
+}
+
+.redoIcon {
+  transform: rotate(180deg) scaleY(-1);
+}
+
+.docHeaderActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.actionBtn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-elements-xxs);
+  min-height: 30px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-weak-default);
+  border-radius: var(--radius-sheet);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.docScroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: clip;
+  margin-top: 40px;
+}
+
+.docContent {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  max-width: 741px;
+}
+
+.docTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.docBody {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.docSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.docSectionTitle {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.docParagraph {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.docBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.docSubTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.docBulletList {
+  margin: 0;
+  padding-left: 24px;
+  color: var(--text-primary);
+
+  li + li {
+    margin-top: 8px;
+  }
+}
+
+.chartGenerateBtn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 282px;
+  min-height: 44px;
+  padding: 9px 20px;
+  border: none;
+  border-radius: var(--radius-comp1);
+  background: var(--container-bp-default, var(--icon-primary));
+  color: var(--text-inverse);
+  cursor: pointer;
+  font-family: inherit;
+  white-space: pre;
+  flex-shrink: 0;
+}
+
+.docSource {
+  margin: 0;
+  max-width: 362px;
+  color: var(--text-secondary);
+}
+
+.smartEditColumn {
+  box-sizing: border-box;
+  width: 354px;
+  flex-shrink: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px var(--space-elements-l) var(--space-elements-l);
+  border-left: 1px solid var(--border-weak-default);
+  background: var(--background);
+  overflow: hidden;
+}
+
+.smartEditHeader {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.smartEditTitle {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.smartTabBar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.smartTabBtn {
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.smartTabBtnActive {
+  color: var(--text-primary);
+}
+
+.smartTabBtnInactive {
+  color: var(--text-secondary);
+}
+
+.smartEditHeaderDivider {
+  height: 1px;
+  background: var(--border-weak-default);
+}
+
+.chapterListScroll {
+  flex: 1;
+  min-height: 0;
+  margin-top: 20px;
+  overflow-y: auto;
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chapterCard {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-m);
+  padding: var(--space-elements-m);
+  border-radius: var(--radius-comp1);
+  background: var(--container-primary);
+  flex-shrink: 0;
+}
+
+.chapterCardExpanded {
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.chapterCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-m);
+  width: 100%;
+}
+
+.chapterTitle {
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.chapterToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-xxs);
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+
+.chapterToggleLabel {
+  color: var(--text-secondary);
+}
+
+.chapterToggleLabelMuted {
+  color: var(--text-secondary);
+}
+
+.chapterChevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.expandChevron {
+  transform: rotate(90deg);
+}
+
+.chapterCardActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.updateDocBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-xxs);
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.updateDocLabel {
+  color: var(--text-primary);
+}
+
+.chapterActionDivider {
+  width: 1px;
+  height: 12px;
+  background: var(--border-weak-default);
+  flex-shrink: 0;
+}
+
+.chapterFields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fieldLabel {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.fieldBox {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 20px;
+  border: 1px solid var(--border-weak-default);
+  border-radius: var(--radius-comp1);
+  background: var(--container-primary);
+  overflow: hidden;
+}
+
+.fieldBoxTall {
+  min-height: 100px;
+}
+
+.fieldBoxMax {
+  height: 150px;
+}
+
+.fieldBoxShort {
+  min-height: 70px;
+}
+
+.fieldContent {
+  margin: 0;
+  color: var(--text-primary);
+}

@@ -1,0 +1,210 @@
+.outContainer {
+  background-color: transparent !important;
+  padding: 0;
+  margin-bottom: 0;
+}
+
+.hojoInnerPopup {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 1000 !important;
+  :global(.adm-popup-body) {
+    position: absolute !important;
+  }
+  :global(.adm-mask) {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 1000 !important;
+  }
+}
+
+.customerPopupContainer {
+  border-radius: 20px 20px 0 0;
+  border-width: 0;
+  background: var(--container-primary);
+  position: relative;
+  /* 默认 hidden；sheetNaturalHeight 下见下方覆盖，避免内容略高时被裁切 */
+  overflow: hidden;
+
+  &.dark {
+    background: var(--container-primary);
+    border-radius: 20px 20px 0 0;
+    border: none;
+    &::before {
+      display: none;
+    }
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  height: 75px;
+  padding: 20px 20px 0;
+  position: relative;
+  z-index: 10;
+}
+
+.leftPlaceholder {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.closeBtn {
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 1);
+  width: 36px;
+  height: 36px;
+  // border-radius: 0;
+  // background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  /* RemoteSvgIcon / anticon 走 currentColor，父级若继承浅色会导致「黑关闭」在浅灰 sheet 上变白看不见 */
+  color: var(--text-primary, #2b2d28);
+
+  :global(.anticon) {
+    color: inherit;
+  }
+
+  .closeBtnImg {
+    width: 36px;
+    height: 36px;
+    display: block;
+    flex-shrink: 0;
+    object-fit: contain;
+    object-position: center;
+    pointer-events: none;
+    /** PaIconCloseSheet36：叉与父级 `color` 一致，圆底用 token；主题由业务控 */
+    color: inherit;
+  }
+
+  .closeIcon {
+    fill: var(--text-primary);
+    width: 12px;
+    height: 12px;
+  }
+  .backIcon {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.titleBox {
+  flex: 1;
+  display: flex;
+  text-align: center;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  color: var(--text-primary);
+}
+
+.customerPopupContainer.dark {
+  .title,
+  .subtitle {
+    color: var(--text-primary);
+  }
+}
+
+.rightActions {
+  min-width: 36px;
+  height: 36px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.contentWrapper {
+  max-height: var(--global-popup-max-height);
+  overflow-y: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.hideScrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.absPostion {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 20;
+}
+
+.absPostionLeft {
+  right: auto;
+  left: 20px;
+}
+
+.fullWidth {
+  padding: 0;
+  margin-bottom: 0;
+  .customerPopupContainer {
+    border-radius: 20px 20px 0 0;
+    background-color: var(--container-primary);
+    padding-bottom: var(--safe-area-inset-bottom, 0px);
+  }
+  .contentWrapper {
+    max-height: calc(95vh - var(--safe-area-inset-bottom) - 75px);
+    padding-bottom: var(--safe-keyboard-height);
+  }
+}
+
+/* 局部挂载 + fullWidth：去掉 vh，sheet 内区域可 flex 撑满并可滚动 */
+.fullWidth.fitContainer .customerPopupContainer {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.fullWidth.fitContainer .contentWrapper {
+  max-height: none;
+  flex: 1;
+  min-height: 0;
+}
+
+/* 挂到局部容器时：不在外壳再叠 safe-area padding，避免与业务区 padding 双重挤压导致底部裁切 */
+.fullWidth.fitContainer .customerPopupContainer {
+  padding-bottom: 0;
+}
+
+/* 内容自适应高度，禁用 contentWrapper 内部滚动（声纹引导等） */
+.fullWidth.fitContainer.sheetNaturalHeight .customerPopupContainer {
+  height: auto !important;
+  max-height: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fullWidth.fitContainer.sheetNaturalHeight .contentWrapper {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow-x: hidden;
+  overflow-y: visible;
+}

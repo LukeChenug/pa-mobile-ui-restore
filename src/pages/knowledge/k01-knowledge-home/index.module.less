@@ -1,0 +1,720 @@
+/* k01 知识库首页 — HTML 转页面；Token kebab-case；无内嵌状态栏（由 MobilePreview 承接） */
+
+/* 与 global.less body、k04 知识页一致；预览/局部挂载时未必继承 body，需显式栈；表单控件默认常为系统字体，需 inherit */
+@project-font-stack: var(--font-montserrat-name), var(--font-notosanssc-name), 'Montserrat', 'Noto Sans SC', sans-serif;
+
+/* overflow-x: hidden 会使子树内 position:sticky 失效（WebKit/Chromium）；clip 可裁切横向溢出且一般不影响 sticky */
+.cardContainer {
+  width: 100%;
+  max-width: 402px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  flex: 1 1 auto !important;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background);
+  border: 1px solid var(--border-weak-default);
+  position: relative;
+  box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+  font-family: @project-font-stack;
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+  }
+
+  :global(::-webkit-scrollbar) {
+    width: var(--space-elements-min);
+    background: transparent;
+  }
+
+  :global(#hojo-header) {
+    flex-shrink: 0;
+
+    /* 无返回键时标题左对齐，与 HojoHeader 默认绝对居中区分 */
+    h1 {
+      position: static;
+      left: auto;
+      transform: none;
+      max-width: none;
+      flex: 1 1 auto;
+      min-width: 0;
+      margin: 0 var(--space-elements-s) 0 0;
+      pointer-events: auto;
+      text-align: left;
+    }
+  }
+}
+
+/** HojoPopup 可能挂到 workbench 等非 body 链路上，单独套一层字体栈（与 k04-merge `.mergeFragmentsPopupFont` 同源） */
+.knowledgeHomePopupFont {
+  font-family: @project-font-stack;
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+  }
+}
+
+.navUpload {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.navUploadIcon {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  flex-shrink: 0;
+  background-color: var(--icon-primary);
+  mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-upload.svg');
+  -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-upload.svg');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+.navUploadBadge {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  min-width: var(--size-comph-xxs);
+  height: var(--size-comph-xxs);
+  padding: 0 var(--space-elements-xxs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--text-bt-default);
+  color: var(--text-inverse);
+  border-radius: var(--size-comph-xxs);
+  border: 2px solid var(--background);
+  cursor: pointer;
+  margin: 0;
+  font: inherit;
+}
+
+.headerSection {
+  background-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/knowledge/kg-background.png');
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  height: 364px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--space-elements-l);
+  margin-top: calc(-1 * (40px + var(--safe-area-inset-top, 0px)));
+  position: relative;
+  z-index: 1;
+}
+
+.topActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-elements-m);
+  padding: 0 var(--space-elements-l);
+  margin-top: auto;
+}
+
+.actionCard {
+  color: var(--text-primary);
+  background: var(--container-primary);
+  border-radius: var(--radius-comp1);
+  padding: var(--space-elements-l);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.actionIconBox {
+  width: var(--size-comph-wm);
+  height: var(--size-comph-wm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-elements-xs);
+
+  img {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.actionCardTitle {
+  margin-bottom: var(--space-elements-xxs);
+}
+
+.textSecondary {
+  color: var(--text-secondary);
+}
+
+.scrollContent {
+  padding: var(--space-elements-l);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+  flex-shrink: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: -8px;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-s);
+  color: var(--text-primary);
+}
+
+.filterToggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xxs);
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.filterToggleChevron {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.feedList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+}
+
+.contentCard {
+  background: var(--container-primary);
+  border-radius: var(--radius-comp1);
+  padding: var(--space-elements-l);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-s);
+  border: 1px solid var(--border-weak-default);
+}
+
+.cardTags {
+  display: flex;
+  gap: var(--space-elements-xs);
+  align-items: center;
+}
+
+.cardTag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-comph-xxs);
+  padding: var(--space-elements-min) var(--space-card-padding-left-right-xxs);
+  border-radius: var(--radius-comp2);
+  white-space: nowrap;
+}
+
+.tagType {
+  border: 1px solid var(--border-bt-weak-default);
+  background-color: var(--container-bt-weak-default);
+  color: var(--text-bt-default);
+}
+
+.tagProcessing {
+  background-color: var(--container-secondary);
+  color: var(--text-bt-default);
+}
+
+.tagStopped {
+  background-color: var(--container-secondary);
+  color: var(--text-secondary);
+}
+
+.cardStats {
+  display: flex;
+  gap: var(--space-elements-m);
+  margin-top: var(--space-elements-xxs);
+}
+
+.statItem {
+  flex: 1 1 0;
+  min-width: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xxxs);
+  align-items: flex-start;
+}
+
+.statLabel {
+  color: var(--text-secondary);
+}
+
+.statValue {
+  color: var(--text-primary);
+}
+
+.cardFooter {
+  margin-top: var(--space-elements-xxs);
+  border-top: 0.5px solid var(--divider-list);
+  padding-top: var(--space-elements-s);
+}
+
+.cardText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xxxs);
+  color: var(--text-primary);
+}
+
+.viewMoreAction {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-elements-min) 0;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font: inherit;
+  width: 100%;
+
+  &:hover span {
+    color: var(--text-bt-default);
+  }
+}
+
+.spacerL {
+  height: var(--space-elements-l);
+}
+
+/* —— 弹层：工作台内通过 portal 挂到 devicePopupMount，相对预览可视区；否则相对 cardContainer —— */
+.overlayPortalRoot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.uploadPopupOverlay,
+.webLinkPopupOverlay,
+.bottomSheetOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease;
+}
+
+.uploadPopupOverlay,
+.webLinkPopupOverlay {
+  background-color: rgba(43, 45, 40, 0.4);
+}
+
+.overlayVisible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.uploadPopupSheet,
+.webLinkPopupSheet {
+  width: 100%;
+  background-color: var(--container-primary);
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+}
+
+.uploadPopupGrid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+}
+
+.uploadPopupCard {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-elements-s);
+  padding: var(--space-elements-l);
+  background-color: var(--container-secondary);
+  border-radius: var(--radius-in-card);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border: none;
+  font: inherit;
+  text-align: left;
+  width: 100%;
+
+  &:hover {
+    background-color: var(--container-bt-weak-default);
+  }
+}
+
+.uploadPopupCardIcon {
+  width: var(--size-comph-wm);
+  height: var(--size-comph-wm);
+  padding: var(--space-elements-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--container-primary);
+  border-radius: var(--radius-in-card);
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.uploadPopupCardText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xxs);
+}
+
+.uploadPopupCardTitle {
+  color: var(--text-title);
+}
+
+.uploadPopupCardDesc {
+  color: var(--text-secondary);
+}
+
+.webLinkInputWrap {
+  margin-bottom: 40px;
+}
+
+.webLinkInput {
+  width: 100%;
+  padding: var(--space-elements-s) 0;
+  border: none;
+  border-bottom: 1px solid var(--text-primary);
+  background: transparent;
+  outline: none;
+  color: var(--text-primary);
+
+  &::placeholder {
+    color: var(--text-secondary);
+  }
+}
+
+.btnFull {
+  width: 100%;
+}
+
+.btnSmallPrimary {
+  height: var(--size-comph-s);
+  min-width: var(--size-comph-wxl);
+  padding: var(--space-elements-min) var(--space-card-padding-xms);
+  background-color: var(--container-bp-default);
+  color: var(--text-inverse);
+  border-radius: var(--radius-comp1);
+}
+
+.btnSmallDisabled {
+  height: var(--size-comph-s);
+  min-width: var(--size-comph-wxl);
+  padding: var(--space-elements-min) var(--space-card-padding-xms);
+  background-color: var(--container-secondary);
+  color: var(--text-primary-disabled);
+  border-radius: var(--radius-comp1);
+  cursor: not-allowed;
+}
+
+.webLinkSubmit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+
+  &:active:not(:disabled) {
+    opacity: 0.85;
+  }
+}
+
+.bottomSheetOverlay {
+  z-index: 201;
+}
+
+/**
+ * 与 k04-merge `.mergePrefHojoPopupBody` / k04-detail `.detailSheetHojoPopupBody` 同源：
+ * 上传 / 网页链接弹窗：仅标题、无副标题时压缩标题栏（内容行 36px），保留 HojoPopup 默认 padding 20px 20px 0，总高约 56px。
+ */
+.uploadSheetHojoPopupBody {
+  :global {
+    div[class*='customerPopupContainer'] > div:first-child {
+      padding: 20px 20px 0;
+      box-sizing: border-box;
+      height: 56px;
+      min-height: 56px;
+    }
+    /* 与 HojoPopup `.fullWidth .contentWrapper` 中 -75px 对齐为 -56px（仅未 fitContainer 时） */
+    div[class*='fullWidth']:not([class*='fitContainer']) div[class*='customerPopupContainer'] > div[class*='contentWrapper'] {
+      max-height: calc(95vh - var(--safe-area-inset-bottom) - 56px);
+    }
+  }
+}
+
+.bottomSheet {
+  width: 100%;
+  background-color: var(--container-primary);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+  box-shadow: 0 -4px 20px rgba(43, 45, 40, 0.08);
+  transform: translateY(100%);
+  transition: transform 0.25s ease;
+}
+
+.bottomSheetOverlay.overlayVisible .bottomSheet {
+  transform: translateY(0);
+}
+
+.bottomSheetRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-m);
+}
+
+.bottomSheetHeader {
+  cursor: pointer;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+
+.bottomSheetIconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-elements-xs);
+  background-color: var(--container-secondary);
+  border-radius: var(--radius-in-card);
+  flex-shrink: 0;
+}
+
+.bottomSheetIcon {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.bottomSheetText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xxs);
+}
+
+.bottomSheetTitle {
+  color: var(--text-title);
+}
+
+.bottomSheetSubtitle {
+  color: var(--text-secondary);
+}
+
+.bottomSheetSubtitleError {
+  color: var(--text-error-default);
+}
+
+.bottomSheetChevron {
+  flex-shrink: 0;
+  color: var(--icon-primary);
+  transform: rotate(-90deg);
+  transition: transform 0.25s ease;
+}
+
+.bottomSheetExpanded .bottomSheetChevron {
+  transform: rotate(90deg);
+}
+
+.bottomSheetDetail {
+  max-height: 0;
+  margin-top: 0;
+  padding-top: 0;
+  overflow: hidden;
+  border-top: 1px solid transparent;
+  transition:
+    max-height 0.25s ease,
+    margin-top 0.25s ease,
+    padding-top 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.bottomSheetExpanded .bottomSheetDetail {
+  max-height: 480px;
+  margin-top: var(--space-elements-l);
+  padding-top: var(--space-elements-l);
+  border-top-color: var(--divider-list);
+}
+
+.bottomSheetStepper {
+  display: flex;
+  flex-direction: column;
+  padding-left: 8px;
+}
+
+.bottomSheetStep {
+  display: flex;
+  gap: var(--space-elements-l);
+  padding: var(--space-elements-xs) 0;
+}
+
+.bottomSheetStepIndicator {
+  flex-shrink: 0;
+  width: var(--space-elements-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  top: 6px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    bottom: calc(-1 * var(--space-elements-m));
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    background-color: var(--container-bt-weak-default);
+  }
+}
+
+.bottomSheetStep:last-child .bottomSheetStepIndicator::before {
+  display: none;
+}
+
+.bottomSheetStepDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--text-bt-default);
+  position: relative;
+  z-index: 1;
+}
+
+.bottomSheetStepDotPendingGray {
+  background-color: var(--text-secondary);
+}
+
+.bottomSheetStepDotActive {
+  width: var(--size-comph-xxs);
+  height: var(--size-comph-xxs);
+  background-color: var(--text-error-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stepWarningIcon {
+  display: block;
+  width: 12px;
+  height: 12px;
+  background-color: var(--text-inverse);
+  mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-warning.svg');
+  -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-warning.svg');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+.bottomSheetStepContent {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xxs);
+}
+
+.bottomSheetStepTitle {
+  color: var(--text-primary);
+}
+
+.bottomSheetStepSubtitle {
+  color: var(--text-secondary);
+}
+
+.bottomSheetStepActive .bottomSheetStepTitle {
+  color: var(--text-primary);
+}
+
+.bottomSheetStepActive .bottomSheetStepSubtitle {
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+.bottomSheetStepPending .bottomSheetStepTitle,
+.bottomSheetStepPending .bottomSheetStepSubtitle {
+  color: var(--text-secondary);
+}
+
+/* 底部进度条：贴齐浮层下沿，未完成轨道 + 已完成填充（对齐 k01 知识库首页 HTML） */
+.bottomSheetProgress {
+  height: 2px;
+  margin-top: var(--space-elements-l);
+  margin-left: calc(-1 * var(--space-card-padding-left-right-s));
+  margin-right: calc(-1 * var(--space-card-padding-left-right-s));
+  margin-bottom: calc(-1 * var(--space-card-padding-updown-s));
+  width: calc(100% + 2 * var(--space-card-padding-left-right-s));
+  background-color: var(--container-bt-weak-default);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.bottomSheetProgressFill {
+  height: 100%;
+  width: var(--bottom-sheet-progress-pct, 62.5%);
+  background-color: var(--text-bt-default);
+  transition: width 0.35s ease;
+}

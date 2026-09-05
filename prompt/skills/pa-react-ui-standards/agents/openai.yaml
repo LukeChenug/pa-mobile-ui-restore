@@ -1,0 +1,4 @@
+interface:
+  display_name: "PA 前端规范助手"
+  short_description: "按 PA Omni UI 规范生成与改造 React 页面"
+  default_prompt: "请按 PA Omni UI 规范实现或重构 React TypeScript 页面，确保命名、路由、Token、API 与 i18n 一致。"

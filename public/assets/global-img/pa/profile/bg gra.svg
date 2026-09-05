@@ -1,0 +1,59 @@
+<svg width="362" height="778" viewBox="0 0 362 778" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_8013_11351)">
+<g filter="url(#filter0_fn_8013_11351)">
+<path d="M380.232 -81.6653C423.344 48.898 454.938 -28.1907 338.206 10.3543C221.473 48.8993 60.0528 96.1571 16.9409 -34.4062C-26.171 -164.969 33.5103 -302.059 150.243 -340.604C266.975 -379.149 337.12 -212.229 380.232 -81.6653Z" fill="url(#paint0_linear_8013_11351)"/>
+</g>
+<g filter="url(#filter1_fn_8013_11351)">
+<path d="M-169.276 1202.47C-40.5526 1316.38 -144.689 1314.66 -42.8427 1199.57C59.0039 1084.48 192.898 922.356 64.1746 808.443C-64.5486 694.529 -251.462 695.48 -353.309 810.568C-455.156 925.655 -297.999 1088.55 -169.276 1202.47Z" fill="url(#paint1_linear_8013_11351)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_fn_8013_11351" x="-200.559" y="-549.729" width="823.268" height="804.606" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="101.742" result="effect1_foregroundBlur_8013_11351"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.9657576084136963 1.9657576084136963" stitchTiles="stitch" numOctaves="3" result="noise" seed="5386" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="effect1_foregroundBlur_8013_11351" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(118, 114, 89, 0.1)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect2_noise_8013_11351">
+<feMergeNode in="effect1_foregroundBlur_8013_11351" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<filter id="filter1_fn_8013_11351" x="-589.478" y="520.142" width="910.06" height="970.244" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="101.742" result="effect1_foregroundBlur_8013_11351"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.9657576084136963 1.9657576084136963" stitchTiles="stitch" numOctaves="3" result="noise" seed="5386" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="effect1_foregroundBlur_8013_11351" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(118, 114, 89, 0.1)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect2_noise_8013_11351">
+<feMergeNode in="effect1_foregroundBlur_8013_11351" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_8013_11351" x1="142.983" y1="-343.85" x2="312.507" y2="136.936" gradientUnits="userSpaceOnUse">
+<stop offset="0.0336538" stop-color="white"/>
+<stop offset="0.526314" stop-color="#D9D2A7"/>
+<stop offset="1" stop-color="#E5E8DD"/>
+</linearGradient>
+<linearGradient id="paint1_linear_8013_11351" x1="-353.458" y1="800.627" x2="115.242" y2="1232.47" gradientUnits="userSpaceOnUse">
+<stop offset="0.0336538" stop-color="white"/>
+<stop offset="0.526314" stop-color="#D9D2A7"/>
+<stop offset="1" stop-color="#E5E8DD"/>
+</linearGradient>
+<clipPath id="clip0_8013_11351">
+<rect width="362" height="778" rx="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>

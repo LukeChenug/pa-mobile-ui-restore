@@ -1,0 +1,60 @@
+.toastWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.customToast {
+  position: absolute;
+  left: 50%;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%) translateY(20px);
+  transition:
+    opacity 0.3s ease-in-out,
+    transform 0.3s ease-in-out;
+}
+
+// 显示状态
+.customToast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+// 从下面弹出的样式（默认）
+.customToast.bottomPosition {
+  transform: translateX(-50%) translateY(20px);
+}
+
+.customToast.bottomPosition.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+// 从上面弹出的样式
+.customToast.topPosition {
+  transform: translateX(-50%) translateY(-20px);
+}
+
+.customToast.topPosition.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.customToastMain {
+  background-color: #000;
+  border-radius: 12px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  color: #ffffff; // Toast 文字颜色为白色
+  width: fit-content; // 宽度自适应内容
+  min-width: auto; // 移除最小宽度限制
+}

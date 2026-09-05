@@ -1,0 +1,30 @@
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_n_1539_2197)">
+<circle cx="40.0424" cy="39.645" r="25.7778" fill="url(#paint0_linear_1539_2197)"/>
+</g>
+<path d="M60.4914 39.6437C60.4914 42.3285 59.9626 44.987 58.9352 47.4674C57.9078 49.9478 56.4018 52.2016 54.5034 54.1001C52.6049 55.9985 50.3512 57.5044 47.8707 58.5319C45.3903 59.5593 42.7318 60.0881 40.047 60.0881" stroke="#2B2D28" stroke-width="2"/>
+<circle cx="40.0404" cy="39.6439" r="5.33333" fill="#FDFDFD" stroke="#2B2D28" stroke-width="2"/>
+<path d="M14.5146 16.9785L22.5385 46.9338C22.6605 47.3893 22.9585 47.7777 23.3668 48.0135L30.7082 52.252" stroke="#2B2D28" stroke-width="2"/>
+<defs>
+<filter id="filter0_n_1539_2197" x="14.2646" y="13.8672" width="51.5557" height="51.5555" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="15 15" stitchTiles="stitch" numOctaves="3" result="noise" seed="5386" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(0,0,0,0.10)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_1539_2197">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_1539_2197" x1="12.7916" y1="65.4228" x2="85.6974" y2="66.3539" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CFCFCF"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+</defs>
+</svg>

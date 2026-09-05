@@ -1,0 +1,274 @@
+.previewContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0; // 移除内边距，由父容器控制
+  background: transparent; // 背景由父容器提供
+  box-sizing: border-box;
+  position: relative;
+  flex-shrink: 0; // 防止压缩
+  width: 100%;
+  max-width: 100%;
+}
+
+/** 手机浏览器全屏预览：撑满父级，不保留设备框装饰尺寸 */
+.previewContainerFullscreen {
+  align-items: stretch;
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: none;
+}
+
+.deviceFrameFullscreen {
+  flex: 0 0 auto;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: visible !important;
+  border-radius: 0;
+  background: transparent;
+}
+
+.deviceContentFullscreen {
+  overflow: visible !important;
+  flex: 0 0 auto;
+  min-height: auto;
+}
+
+/** 真机全屏：由 window/document 滚动，避免 iOS 嵌套滚动失效 */
+.devicePageMountFullscreenDoc {
+  overflow: visible !important;
+  flex: 0 0 auto;
+  min-height: auto;
+  touch-action: auto;
+}
+
+// 设备框架 - 参考 pa-mobile-ui 的实现（全屏文档滚动模式见 .deviceFrameFullscreen）
+.deviceFrame {
+  width: 402px; // 默认宽度，可通过 style 覆盖
+  height: 874px; // 使用 874px，与参考项目一致
+  background: rgb(251, 251, 251);
+  border-radius: 0;
+  box-shadow: none;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+// 内容区域：外层固定可视矩形；内层滚动，弹层挂在并列的 devicePopupMount 避免被 overflow 裁切
+.deviceContent {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+
+  :global {
+    /*
+     * 弹层 portal 在 devicePopupMount 内，选择器写在本层以命中子树。
+     * z-index 低于 StatusBar(9999)。
+     */
+    .adm-popup {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      z-index: 1000 !important;
+    }
+
+    .adm-popup-body {
+      position: absolute !important;
+    }
+
+    .adm-mask {
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
+  }
+}
+
+/*
+ * 仅带固定高度的设备框：为子树提供容器查询高度（cqh），使业务可用「预览框高度」比例而非整页 vh。
+ * 全屏模式 deviceContent 高度随内容伸长，不设 size 容器，避免 cqh 失真。
+ */
+.deviceFrame:not(.deviceFrameFullscreen) > .deviceContent {
+  container-type: size;
+}
+
+.devicePageMount {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  /* hidden 会破坏后代 position:sticky；clip 裁切横向溢出且一般不阻断 sticky */
+  overflow-x: clip;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  :global {
+    /**
+     * 必须用「高度随内容长高」，由本层 overflow-y 承担滚动。
+     * 若子项 flex-grow: 1，子项会被锢在视口高度内，长页面溢出不触发外层滚动（手机端表现像无法滑动）。
+     */
+    > * {
+      width: 100%;
+      min-height: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 auto;
+    }
+
+    .container {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      min-height: 100% !important;
+      height: auto !important;
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 auto;
+    }
+
+    .commonHeader {
+      display: none !important;
+    }
+
+    [class*='statusBar_'],
+    [class*='homeIndicator_'] {
+      display: none !important;
+    }
+
+    .content {
+      padding-top: var(--space-elements-m) !important;
+    }
+  }
+}
+
+.devicePageMountScroll {
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+
+/** UI 组件库 1440×900：固定框高，框内滚动（保留滚动条便于发现可滚区域） */
+.devicePageMountDesktopFixedScroll {
+  overflow-y: auto;
+  overflow-x: clip;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(43, 45, 40, 0.35) transparent;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(43, 45, 40, 0.25);
+    border-radius: 4px;
+  }
+}
+
+.devicePageMountNoScroll {
+  overflow-y: hidden;
+}
+
+/** 桌面端 allowScroll：框随内容长高，滚动交给工作台 previewStage */
+.deviceFrameDesktopGrow {
+  overflow: visible;
+}
+
+.deviceFrameDesktopGrow > .deviceContent {
+  flex: 0 0 auto;
+  min-height: auto;
+  overflow: visible;
+}
+
+.devicePageMountDesktopGrow {
+  overflow: visible;
+  flex: 0 0 auto;
+  min-height: auto;
+  overscroll-behavior: auto;
+
+  > * {
+    min-height: auto;
+  }
+}
+
+.devicePageMountScroll::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none;
+}
+
+.devicePopupMount {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  overflow: visible;
+
+  :global(.adm-popup) {
+    pointer-events: auto;
+  }
+}
+
+// 预览信息
+.previewInfo {
+  margin-top: var(--space-elements-l);
+  text-align: center;
+  color: #fff;
+}
+
+.previewTitle {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: var(--space-elements-xs);
+}
+
+.previewUrl {
+  font-size: 14px;
+  opacity: 0.8;
+
+  a {
+    color: #fff;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// 响应式调整（仅工作台「带框」模式；真机全屏见 previewContainerFullscreen）
+@media (max-width: 600px) {
+  .previewContainer:not(.previewContainerFullscreen) {
+    padding: var(--space-elements-m);
+  }
+
+  .previewContainer:not(.previewContainerFullscreen) .deviceFrame {
+    width: 100%;
+    max-width: 402px;
+    height: auto !important;
+    aspect-ratio: 402 / 874;
+    max-height: 90vh;
+  }
+}

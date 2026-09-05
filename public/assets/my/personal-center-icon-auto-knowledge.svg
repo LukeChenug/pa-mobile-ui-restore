@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" preserveAspectRatio="xMidYMid meet">
+  <g transform="translate(3 3)">
+    <path
+      id="Vector"
+      d="M4 16V10H14V16H16V4.82843L13.1716 2H2V16H4ZM1 0H14L18 4V17C18 17.5523 17.5523 18 17 18H1C0.44772 18 0 17.5523 0 17V1C0 0.44772 0.44772 0 1 0ZM6 12V16H12V12H6Z"
+      fill="#2B2D28"
+      fill-opacity="0.5"
+    />
+  </g>
+</svg>

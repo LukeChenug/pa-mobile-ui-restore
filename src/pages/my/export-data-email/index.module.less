@@ -1,0 +1,98 @@
+/* Figma 3079:17099：浅灰底、底图；顶栏以画布为准为左返回+居中标题；下划线输入、次级色按钮、说明左对齐 */
+
+.page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  overflow: hidden;
+  box-sizing: border-box;
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+}
+
+.decorBottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 402px;
+  margin-left: auto;
+  margin-right: auto;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.decorBottomImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  vertical-align: top;
+}
+
+.body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  /* 稿：顶栏底约 102px 后邮箱占位顶 200px → 余量约 98px，用 spacing Token 近似 */
+  padding: calc(var(--space-elements-xl) * 4 + var(--space-elements-xs)) calc(var(--space-elements-l) * 2)
+    var(--space-elements-xl);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.field {
+  width: 100%;
+  margin-bottom: calc(var(--space-elements-l) + var(--space-elements-xs));
+}
+
+.input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-elements-s) 0;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  outline: none;
+  box-sizing: border-box;
+  text-align: center;
+
+  &::placeholder {
+    color: var(--text-secondary);
+  }
+}
+
+.inputLine {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 2px;
+}
+
+.exportBtn {
+  margin: 0 0 var(--space-elements-l);
+}
+
+.hint {
+  margin: 0;
+  text-align: left;
+  color: var(--text-secondary);
+}

@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库详情 - 变体设计</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* CSS重置 - 必须放在样式表最开头（遵循 guide） */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    p, h1, h2, h3, h4, h5, h6 {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    /* 隐藏滚动条但允许滚动 */
+    ::-webkit-scrollbar {
+      width: var(--spaceElementsMin);
+      background: transparent;
+    }
+
+    /* Design Tokens - 严格遵循 hojo-oversea-style-guide */
+    :root {
+      /* 文字图标颜色 Text Color */
+      --iconPrimary: #2B2D28;
+      --textPrimary: #2B2D28;
+      --textTitle: #2B2D28;
+      --textSecondary: #2B2D2880;
+      --textInverse: #FFFFFF;
+      --textBtDefault: #997B1B;
+      --textPrimaryDisabled: #2B2D281A;
+      --textErrorDefault: #EF2727;
+      --textInfoDefault: #7280D3;
+
+      /* 容器色 Container */
+      --containerPrimary: #FFFFFF;
+      --containerSecondary: #2B2D280D;
+      --containerBtWeakDefault: #EDECE1;
+      --containerBpDefault: #2B2D28;
+      --Background: #F4F4F4;
+
+      /* 边框/分割线 Border/Divider */
+      --dividerList: #2B2D281A;
+      --borderWeakDefault: #2B2D281A;
+      --borderBtWeakDefault: #E6E5D9;
+
+      /* 圆角 Radius */
+      --radiusCard: 16px;
+      --radiusInCard: 10px;
+      --radiusComp1: 10px;
+      --radiusComp2: 4px;
+      --radiusComp0: 8px;
+      --radiusSheet: 20px;
+
+      /* 间距 Spacing */
+      --spaceElementsMin: 0px;
+      --spaceElementXxs: 4px;
+      --spaceElementsXs: 8px;
+      --spaceElementsS: 12px;
+      --spaceElementsM: 16px;
+      --spaceElementsL: 20px;
+      --spaceElementsXl: 24px;
+      --spaceCardPaddingUpdownS: 20px;
+      --spaceCardPaddingLeftRightS: 20px;
+      --spaceCardPaddingUpdownXs: 12px;
+      --spaceCardPaddingLeftRightXs: 16px;
+      --spaceCardPaddingXms: 12px;
+      --spaceCardPaddingLeftRightXxs: 8px;
+      --spaceCardPaddingLeftRightXxxs: 4px;
+
+      /* 图标尺寸 Icon Size */
+      --sizeIconXs: 16px;
+      --sizeIconM: 24px;
+      --sizeIconXl: 36px;
+
+      /* 组件尺寸 Component Size */
+      --sizeAvatarS: 44px;
+      --sizeComphS: 44px;
+      --sizeComphWXl: 88px;
+      --sizeComphXxs: 20px;
+      --sizeComphXs: 28px;
+    }
+
+    /* 页面居中布局 */
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--Background);
+      color: var(--textPrimary);
+      font-family: 'Montserrat', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* 字体样式类 - 严格遵循 guide */
+    .cnHeadlineXsStrong { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineSStrong { font-size: 24px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineCustom { font-size: 20px; font-weight: 600; line-height: 1.3; }   
+    .cnHeadlineMsStrong { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .cnBodyM { font-size: 14px; font-weight: 400; line-height: 1.6; }
+    .cnBodyS { font-size: 12px; font-weight: 400; line-height: 1.3; }
+    .cnBodyXs { font-size: 10px; font-weight: 400; line-height: 1.3; }
+
+    /* 主容器样式 */
+    .main-container {
+      width: 402px;
+      height: 874px;
+      max-height: 874px;
+      background-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/system/bg-devices.png');
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    /* 滚动内容区域 - 头部与列表合并，整体跟随页面滚动 */
+    .scroll-content {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      background: var(--Background);
+    }
+
+    .scroll-content::-webkit-scrollbar {
+      width: var(--spaceElementsMin);
+      background: transparent;
+    }
+
+    /* 悬浮头部：状态栏 + 标题栏 - 严格遵循 guide floating-header 组件 */
+    .floating-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .floating-header::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--sizeAvatarS) * 2);
+      background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--Background) 85%, transparent) 0%,
+        color-mix(in srgb, var(--Background) 60%, transparent) 70%,
+        color-mix(in srgb, var(--Background) 20%, transparent) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .floating-header .status-bar {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 var(--spaceElementsL);
+      color: var(--textPrimary);
+    }
+
+    .floating-header .nav-header {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 var(--spaceElementsL);
+    }
+
+    .floating-header .nav-back {
+      position: absolute;
+      left: var(--spaceElementsXl);
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      cursor: pointer;
+    }
+
+    .floating-header .nav-header-actions {
+      position: absolute;
+      right: var(--spaceElementsXl);
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsM);
+    }
+
+    /* 功能气泡 (Card Popover)：严格遵循 guideline/hojo-oversea-style-guide.html */
+    .card-popover-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .card-popover-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      padding: var(--spaceElementsMin);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      border-radius: var(--radiusComp2);
+    }
+
+    .card-popover-trigger:hover {
+      background-color: var(--containerSecondary);
+    }
+
+    a.card-popover-trigger {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card-popover-trigger:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+    }
+
+    .card-popover {
+      position: absolute;
+      top: calc(100% + var(--spaceElementXxs));
+      right: 0;
+      width: max-content;
+      max-width: 240px;
+      background-color: var(--containerPrimary);
+      border: 1px solid var(--borderWeakDefault);
+      border-radius: var(--radiusInCard);
+      padding: var(--spaceElementsXs) var(--spaceElementsMin);
+      box-shadow: 0 4px 12px rgba(43, 45, 40, 0.12);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      gap: var(--spaceElementXxs);
+      cursor: default;
+    }
+
+    .card-popover.is-visible {
+      display: flex;
+    }
+
+    .popover-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementXxs);
+      padding: var(--spaceElementsXs) var(--spaceCardPaddingLeftRightXs) var(--spaceElementsXs) var(--spaceCardPaddingXms);
+      margin: 0 var(--spaceElementsXs);
+      border: none;
+      background: transparent;
+      border-radius: var(--radiusComp0);
+      cursor: pointer;
+      text-align: left;
+      color: var(--textPrimary);
+    }
+
+    .popover-item:hover {
+      background-color: var(--containerSecondary);
+    }
+
+    .popover-item:active {
+      background-color: var(--containerSecondary);
+    }
+
+    .popover-item-danger {
+      color: var(--textErrorDefault);
+    }
+
+    .popover-item-danger:hover {
+      background-color: color-mix(in srgb, var(--textErrorDefault) 10%, transparent);
+    }
+
+    .popover-item-danger:active {
+      background-color: color-mix(in srgb, var(--textErrorDefault) 15%, transparent);
+    }
+
+    .popover-icon {
+      width: var(--sizeIconXs);
+      height: var(--sizeIconXs);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .popover-icon--svg-mask {
+      background-color: var(--iconPrimary);
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .popover-icon--pa-edit {
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-edit.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-edit.svg');
+    }
+
+    .popover-icon--system-list {
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-list.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-list.svg');
+    }
+
+    .popover-icon img {
+      width: var(--sizeIconXs);
+      height: var(--sizeIconXs);
+      object-fit: contain;
+    }
+
+    .popover-item-danger .popover-icon img {
+      filter: brightness(0) saturate(100%) invert(27%) sepia(98%) saturate(2500%) hue-rotate(352deg) brightness(95%) contrast(101%);
+    }
+
+    .popover-divider {
+      height: 1px;
+      background-color: var(--dividerList);
+      margin: var(--spaceElementsMin) var(--spaceElementsXs);
+    }
+
+    /* 头部信息区 */
+    .hero-section {
+      padding: var(--spaceElementsXs) var(--spaceElementsXl);
+      background: var(--Background);
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsXs);
+      margin-bottom: var(--spaceElementsXs);
+    }
+
+    .hash-tag-icon {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      flex-shrink: 0;
+      align-self: flex-start;
+    }
+
+    .hub-count-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementXxs);
+      margin-top: var(--spaceElementsXs);
+    }
+
+    .hub-count {
+      color: var(--textSecondary);
+    }
+
+    /* 类型标签 - 严格遵循 guide 类型标签样式 (BtWeak / BtDefault) */
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingLeftRightXxs);
+      height: var(--sizeComphXxs);
+      border-radius: var(--radiusComp2);
+      border: 1px solid var(--borderBtWeakDefault);
+      background-color: var(--containerBtWeakDefault);
+      color: var(--textBtDefault);
+      margin-top: var(--spaceElementsXs);
+    }
+
+    /* 列表区域 */
+    .hub-cards {
+      padding: 0 var(--spaceElementsL) var(--spaceElementsXl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsM);
+    }
+
+    /* 卡片样式 - 遵循 guide card-panel / showcase-card */
+    .knowledge-card {
+      background-color: var(--containerPrimary);
+      border: 1px solid var(--borderWeakDefault);
+      border-radius: var(--radiusInCard);
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsS);
+      position: relative;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--spaceElementsXs);
+    }
+
+    .card-header-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsXs);
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spaceElementsXs);
+    }
+
+    /* 普通标签 - 遵循 guide 创建态 (Secondary/Secondary) */
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      height: var(--sizeComphXxs);
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingLeftRightXxs);
+      border-radius: var(--radiusComp2);
+      background-color: var(--containerSecondary);
+      color: var(--textSecondary);
+    }
+
+    /* 类型标签 - 与 meta-tag 一致 (BtWeak / BtDefault) */
+    .card-tag-type {
+      border: 1px solid var(--borderBtWeakDefault);
+      background-color: var(--containerBtWeakDefault);
+      color: var(--textBtDefault);
+    }
+
+    .card-header h2 {
+      flex: 1;
+      word-wrap: break-word;
+    }
+
+    .card-meta {
+      color: var(--textSecondary);
+    }
+
+    .card-content {
+      color: var(--textPrimary);
+    }
+
+    /* 分割线 - 遵循 guide dividerList */
+    .divider {
+      height: 1px;
+      background-color: var(--dividerList);
+      width: 100%;
+      margin: var(--spaceElementXxs) 0;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--textPrimary);
+      background: var(--containerSecondary);
+      padding: var(--spaceElementsXs);
+      border-radius: var(--radiusComp0);
+    }
+
+    /* 图标样式 */
+    .icon {
+      display: inline-block;
+      background-color: var(--iconPrimary);
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    /* 图标 - 遵循 guide sizeIconM / sizeIconXs / iconPrimary */
+    .icon-back {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-back.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-back.svg');
+    }
+
+    .icon-more {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-more-line.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-more-line.svg');
+    }
+
+    .icon-link {
+      width: var(--sizeIconXs);
+      height: var(--sizeIconXs);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-speak-16.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-speak-16.svg');
+      background-color: var(--textSecondary);
+    }
+
+    .icon-dots-small {
+      width: var(--sizeIconXs);
+      height: var(--sizeIconXs);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-more-line.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-more-line.svg');
+      background-color: var(--textSecondary);
+      opacity: 0.5;
+    }
+
+    /* 修改脉络名称弹窗：复用 music/收藏歌曲.html 新建歌单弹窗 */
+    .main-container > .new-playlist-popup-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(43, 45, 40, 0.4);
+      z-index: 202;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .main-container > .new-playlist-popup-overlay.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .main-container > .new-playlist-popup-overlay .new-playlist-popup-sheet {
+      width: 100%;
+      background-color: var(--containerPrimary);
+      border-radius: var(--radiusSheet) var(--radiusSheet) 0 0;
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      box-shadow: 0 -4px 20px rgba(43, 45, 40, 0.08);
+      transform: translateY(100%);
+      transition: transform 0.25s ease;
+    }
+
+    .main-container > .new-playlist-popup-overlay.is-visible .new-playlist-popup-sheet {
+      transform: translateY(0);
+    }
+
+    .upload-popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+      min-height: var(--sizeIconXl);
+      margin-bottom: var(--spaceElementsL);
+    }
+
+    .upload-popup-title {
+      color: var(--textTitle);
+    }
+
+    .upload-popup-close {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: var(--sizeIconXl);
+      height: var(--sizeIconXl);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 50%;
+      padding: 0;
+      -webkit-appearance: none;
+      appearance: none;
+      background-color: var(--containerSecondary);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .upload-popup-close::before {
+      content: '';
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      background-color: var(--iconPrimary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .new-playlist-input-wrap {
+      margin-bottom: 40px;
+    }
+
+    .new-playlist-input {
+      width: 100%;
+      padding: var(--spaceElementsS) 0;
+      border: none;
+      border-bottom: 1px solid var(--textPrimary);
+      background: transparent;
+      outline: none;
+      color: var(--textPrimary);
+    }
+
+    .new-playlist-input::placeholder {
+      color: var(--textSecondary);
+    }
+
+    .btn-small-primary {
+      height: var(--sizeComphS);
+      min-width: var(--sizeComphWXl);
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingXms);
+      background-color: var(--containerBpDefault);
+      color: var(--textInverse);
+      border-radius: var(--radiusComp1);
+    }
+
+    .btn-small-disabled {
+      height: var(--sizeComphS);
+      min-width: var(--sizeComphWXl);
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingXms);
+      background-color: var(--containerSecondary);
+      color: var(--textPrimaryDisabled);
+      border-radius: var(--radiusComp1);
+      cursor: not-allowed;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .new-playlist-submit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .new-playlist-submit:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+
+    .new-playlist-submit:active:not(:disabled) {
+      opacity: 0.85;
+    }
+
+
+  </style>
+</head>
+<body>
+
+  <div class="main-container">
+    <!-- 头部与列表合并，整体跟随页面滚动 -->
+    <div class="scroll-content">
+      <div class="floating-header">
+        <div class="status-bar">
+          <span class="cnHeadlineXsStrong" style="color: var(--textPrimary);">9:41</span>
+          <div style="display: flex; gap: var(--spaceElementXxs);">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10H3V7H1V10ZM5 10H7V5H5V10ZM9 10H11V3H9V10ZM13 10H15V1H13V10Z" fill="var(--iconPrimary)"/></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="20" height="10" rx="2.5" stroke="var(--iconPrimary)"/><rect x="3" y="3" width="16" height="6" rx="1" fill="var(--iconPrimary)"/></svg>
+          </div>
+        </div>
+        <div class="nav-header">
+          <img class="nav-back" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-back.svg" alt="返回">
+          <div class="nav-header-actions">
+            <div class="card-popover-wrap">
+            <button type="button" class="card-popover-trigger" aria-label="更多" aria-expanded="false" aria-haspopup="true" id="navHubMoreTrigger">
+              <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-more-line.svg" alt="更多" width="30" height="30">
+            </button>
+            <div class="card-popover" id="navHubMorePopover" role="menu">
+              <button type="button" class="popover-item cnBodyM" role="menuitem" data-action="rename-hub">
+                <span class="popover-icon popover-icon--svg-mask popover-icon--pa-edit" aria-hidden="true"></span>
+                <span class="popover-label">修改脉络名称</span>
+              </button>
+              <button type="button" class="popover-item cnBodyM" role="menuitem" data-action="batch-hub">
+                <span class="popover-icon popover-icon--svg-mask popover-icon--system-list" aria-hidden="true"></span>
+                <span class="popover-label">批量操作</span>
+              </button>
+              <div class="popover-divider" role="separator"></div>
+              <button type="button" class="popover-item popover-item-danger cnBodyM" role="menuitem" data-action="delete-hub">
+                <span class="popover-icon">
+                  <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-delete.svg" alt="">
+                </span>
+                <span class="popover-label">删除</span>
+              </button>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-section">
+        <div class="title-row">
+          <img class="hash-tag-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-tag.svg" alt="标签">
+          <div>
+            <h1 id="hub-title" class="cnHeadlineCustom" style="color: var(--textPrimary);">咖啡的起源传说与早期传播</h1>
+            <div class="hub-count-row">
+              <span class="hub-count cnBodyM">5 个碎片</span>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+
+      <div class="hub-cards">
+        <div class="knowledge-card">
+          <div class="card-header">
+            <div class="card-header-main">
+              <div class="card-tags">
+                <span class="card-tag card-tag-type cnBodyS">观点与洞察</span>
+                <span class="card-tag cnBodyS">观点</span>
+              </div>
+              <h2 class="cnBodyM" style="color: var(--textPrimary);">学习目标之一是了解牧羊人的故事和阿拉伯酋长的故事。</h2>
+              <div class="card-meta cnBodyS">最近使用 2016-09-12 23:00</div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="icon icon-link"></div>
+            <span class="cnBodyS">数据来源：《世界咖啡地图》</span>
+          </div>
+        </div>
+        <div class="knowledge-card">
+          <div class="card-header">
+            <div class="card-header-main">
+              <div class="card-tags">
+                <span class="card-tag card-tag-type cnBodyS">观点与洞察</span>
+                <span class="card-tag cnBodyS">观点</span>
+              </div>
+              <h2 class="cnBodyM" style="color: var(--textPrimary);">关于咖啡的起源传说中，牧羊人的故事和阿拉伯酋长的故事传播最广。</h2>
+              <div class="card-meta cnBodyS">最近使用 2016-09-12 23:00</div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="icon icon-link"></div>
+            <span class="cnBodyS">数据来源：《世界咖啡地图》</span>
+          </div>
+        </div>
+        <div class="knowledge-card">
+          <div class="card-header">
+            <div class="card-header-main">
+              <div class="card-tags">
+                <span class="card-tag card-tag-type cnBodyS">观点与洞察</span>
+                <span class="card-tag cnBodyS">观点</span>
+              </div>
+              <h2 class="cnBodyM" style="color: var(--textPrimary);">1671年，黎巴嫩语言学家浮士德·内罗尼在其著作《不知道睡觉的修道院》中记载了关于咖啡被发现的故事。</h2>
+              <div class="card-meta cnBodyS">最近使用 2016-09-12 23:00</div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="icon icon-link"></div>
+            <span class="cnBodyS">数据来源：《世界咖啡地图》</span>
+          </div>
+        </div>
+        <div class="knowledge-card">
+          <div class="card-header">
+            <div class="card-header-main">
+              <div class="card-tags">
+                <span class="card-tag card-tag-type cnBodyS">观点与洞察</span>
+                <span class="card-tag cnBodyS">观点</span>
+              </div>
+              <h2 class="cnBodyM" style="color: var(--textPrimary);">大约在公元6世纪，一位名叫卡尔迪的埃塞俄比亚牧羊人发现他的羊群在吃了山丘灌木丛中的红色小果实后变得异常兴奋。</h2>
+              <div class="card-meta cnBodyS">最近使用 2016-09-12 23:00</div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="icon icon-link"></div>
+            <span class="cnBodyS">数据来源：《世界咖啡地图》</span>
+          </div>
+        </div>
+        <div class="knowledge-card">
+          <div class="card-header">
+            <div class="card-header-main">
+              <div class="card-tags">
+                <span class="card-tag card-tag-type cnBodyS">观点与洞察</span>
+                <span class="card-tag cnBodyS">观点</span>
+              </div>
+              <h2 class="cnBodyM" style="color: var(--textPrimary);">牧羊人卡尔迪亲自品尝了红色的果实，发现它们酸甜可口，并且能让他倦意全无、充满活力。</h2>
+              <div class="card-meta cnBodyS">最近使用 2016-09-12 23:00</div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="icon icon-link"></div>
+            <span class="cnBodyS">数据来源：《世界咖啡地图》</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="new-playlist-popup-overlay" id="renameHubPopupOverlay" aria-hidden="true">
+      <div class="new-playlist-popup-sheet" id="renameHubPopupSheet" role="dialog" aria-modal="true" aria-labelledby="renameHubPopupTitle">
+        <header class="upload-popup-header">
+          <h2 class="upload-popup-title cnHeadlineMsStrong" id="renameHubPopupTitle">修改脉络名称</h2>
+          <button type="button" class="upload-popup-close" id="renameHubPopupClose" aria-label="关闭"></button>
+        </header>
+        <div class="new-playlist-input-wrap">
+          <input type="text" class="new-playlist-input cnBodyM" id="renameHubInput" placeholder="输入脉络名称" />
+        </div>
+        <button type="button" class="new-playlist-submit cnHeadlineXsStrong btn-full btn-small-disabled" id="renameHubSubmit" disabled>完成</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    (function bindNavHubMoreMenu() {
+      var trigger = document.getElementById('navHubMoreTrigger');
+      var popover = document.getElementById('navHubMorePopover');
+      if (!trigger || !popover) return;
+      trigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var isOpen = popover.classList.contains('is-visible');
+        document.querySelectorAll('.card-popover.is-visible').forEach(function (p) { p.classList.remove('is-visible'); });
+        if (!isOpen) {
+          popover.classList.add('is-visible');
+          trigger.setAttribute('aria-expanded', 'true');
+        } else {
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+      popover.addEventListener('click', function (e) { e.stopPropagation(); });
+      popover.querySelectorAll('.popover-item').forEach(function (item) {
+        item.addEventListener('click', function (e) {
+          e.stopPropagation();
+          popover.classList.remove('is-visible');
+          trigger.setAttribute('aria-expanded', 'false');
+          var action = item.getAttribute('data-action');
+          if (action === 'rename-hub' && typeof window.openRenameHubPopup === 'function') {
+            window.openRenameHubPopup();
+          }
+          if (action === 'batch-hub') {
+            window.location.href = 'k10-批量操作.html';
+          }
+          if (action === 'delete-hub') {
+            document.dispatchEvent(new CustomEvent('k05-delete-hub'));
+          }
+        });
+      });
+      document.addEventListener('click', function () {
+        document.querySelectorAll('.card-popover.is-visible').forEach(function (p) { p.classList.remove('is-visible'); });
+        document.querySelectorAll('.card-popover-trigger[aria-expanded="true"]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+      });
+    })();
+
+    (function bindRenameHubPopup() {
+      var overlay = document.getElementById('renameHubPopupOverlay');
+      var closeBtn = document.getElementById('renameHubPopupClose');
+      var sheet = document.getElementById('renameHubPopupSheet');
+      var input = document.getElementById('renameHubInput');
+      var submit = document.getElementById('renameHubSubmit');
+      var hubTitle = document.getElementById('hub-title');
+
+      function closeRenameHubPopup() {
+        if (!overlay) return;
+        overlay.classList.remove('is-visible');
+        overlay.setAttribute('aria-hidden', 'true');
+      }
+
+      function updateRenameHubSubmitState() {
+        if (!submit || !input) return;
+        var disabled = input.value.trim().length === 0;
+        submit.disabled = disabled;
+        submit.classList.toggle('btn-small-primary', !disabled);
+        submit.classList.toggle('btn-small-disabled', disabled);
+      }
+
+      window.openRenameHubPopup = function () {
+        if (!overlay) return;
+        overlay.classList.add('is-visible');
+        overlay.setAttribute('aria-hidden', 'false');
+        if (input && hubTitle) {
+          input.value = (hubTitle.textContent || '').trim();
+          setTimeout(function () {
+            input.focus();
+            input.select();
+          }, 300);
+        }
+        updateRenameHubSubmitState();
+      };
+
+      if (overlay) {
+        overlay.addEventListener('click', function (e) {
+          if (e.target === overlay) closeRenameHubPopup();
+        });
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          closeRenameHubPopup();
+        });
+      }
+
+      if (sheet) {
+        sheet.addEventListener('click', function (e) { e.stopPropagation(); });
+      }
+
+      if (submit) {
+        submit.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (submit.disabled) return;
+          var name = input ? input.value.trim() : '';
+          if (hubTitle && name) hubTitle.textContent = name;
+          closeRenameHubPopup();
+        });
+      }
+
+      if (input) {
+        input.addEventListener('input', updateRenameHubSubmitState);
+        input.addEventListener('paste', function () {
+          setTimeout(updateRenameHubSubmitState, 0);
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>

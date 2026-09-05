@@ -1,0 +1,644 @@
+/* c01-630 选择订阅方案 — 基于 c02，头部增加背景图；状态栏由 MobilePreview 承接 */
+
+@project-font-stack: var(--font-montserrat-name), var(--font-notosanssc-name), 'Montserrat', 'Noto Sans SC', sans-serif;
+@header-bg-h: 300px;
+@oss-design: 'https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design';
+@oss-icon-pa: '@{oss-design}/hojo-pa/icons';
+@oss-icon-checkbox: '@{oss-icon-pa}/icon-pa-checkbox.svg';
+
+.pageRoot {
+  width: 100%;
+  max-width: 402px;
+  margin: 0 auto;
+  position: relative;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background-color: var(--background);
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  border: 1px solid var(--border-weak-default);
+  overflow-x: clip;
+  box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+  font-family: @project-font-stack;
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+  }
+
+  :global(#hojo-header) {
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    background-color: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+.headerBgArea {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-bg-h, @header-bg-h);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.headerBg {
+  width: 100%;
+  height: var(--header-bg-h, @header-bg-h);
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.pageRootNoHeader {
+  padding-top: var(--safe-area-inset-top, 0px);
+}
+
+.navManageLink {
+  color: var(--text-primary);
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-info-default);
+    outline-offset: 2px;
+    border-radius: var(--radius-comp2);
+  }
+}
+
+.scrollContent {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: clip;
+  padding: 2px var(--space-card-padding-left-right-s) 0;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100% - var(--size-avatar-s));
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.scrollContentWithHeader {
+  min-height: calc(100% - (var(--size-avatar-s) * 2));
+}
+
+.hero {
+  margin-top: 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.heroWithHeader {
+  margin-top: 0;
+}
+
+.heroPromo {
+  margin-top: var(--space-elements-m);
+}
+
+.heroLogo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.heroTitle {
+  margin-top: var(--space-elements-l) !important;
+  color: var(--text-title);
+}
+
+.heroSubtitle {
+  margin-top: var(--space-elements-xs) !important;
+  color: var(--text-secondary);
+}
+
+.segmentControl {
+  margin-top: 18px;
+  width: 100%;
+  height: var(--size-comph-s);
+  box-sizing: border-box;
+  border-radius: var(--radius-comp1);
+  background-color: var(--container-secondary);
+  padding: var(--space-element-xxs);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-elements-xxxs);
+}
+
+.segmentTab {
+  height: 100%;
+  min-height: 0;
+  border: none;
+  border-radius: var(--radius-comp0);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-info-default);
+    outline-offset: 2px;
+  }
+}
+
+.segmentTabActive {
+  margin: var(--space-elements-xxs);
+  height: calc(100% - 2 * var(--space-elements-xxs));
+  box-sizing: border-box;
+  background-color: var(--container-primary);
+  color: var(--text-title);
+}
+
+.benefitList {
+  margin-top: 40px;
+  padding: 0 var(--space-elements-l);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xs);
+}
+
+.benefitListPromo {
+  gap: var(--space-elements-xs);
+  margin-top: 60px;
+}
+
+.benefitItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+}
+
+.benefitCheck {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.benefitText {
+  flex: 1;
+}
+
+.bottomActions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.billingOptionList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xs);
+}
+
+.billingOption {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: var(--radius-comp0);
+  background-color: var(--container-secondary);
+  padding: 8px var(--space-card-padding-left-right-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-s);
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-title);
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-info-default);
+    outline-offset: 2px;
+  }
+}
+
+.billingOptionSelected {
+  background-color: var(--container-bt-weak-default);
+  border-color: var(--text-bt-default);
+}
+
+.billingOptionSelector {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.billingOptionSelectorOn {
+  color: var(--text-title);
+}
+
+.billingOptionSelectorOff {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border-weak-default);
+  box-sizing: border-box;
+  display: block;
+}
+
+.billingOptionMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.billingOptionTitleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-elements-xs);
+}
+
+.billingOptionTitle {
+  color: var(--text-title);
+}
+
+.billingOptionTag {
+  height: 24px;
+  padding: var(--space-elements-min) var(--space-card-padding-left-right-xxs);
+  border-radius: 999px;
+  border: 1px solid var(--text-bt-default);
+  background-color: var(--container-bt-weak-default);
+  color: var(--text-bt-default);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.billingOptionPriceCol {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-elements-xxxs);
+}
+
+.billingOptionPriceMain {
+  color: var(--text-title);
+  white-space: nowrap;
+}
+
+.billingOptionPriceSub {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.billingOptionPriceStrike {
+  text-decoration: line-through;
+}
+
+.planCard {
+  background-color: var(--container-bt-weak-default);
+  border-radius: var(--radius-card);
+  padding: var(--space-card-padding-left-right-xs);
+}
+
+.planCardHidden {
+  display: none;
+}
+
+.expiredNotice {
+  margin-top: var(--space-elements-l);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.renewTip {
+  margin-top: 8px !important;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.planHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+}
+
+.statusTagType {
+  height: 24px;
+  padding: var(--space-elements-min) var(--space-card-padding-left-right-xxs);
+  border-radius: 999px;
+  border: 1px solid var(--text-primary-disabled);
+  background-color: var(--container-bt-weak-default);
+  color: var(--text-bt-default);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.planPrice {
+  margin-top: var(--space-elements-xs) !important;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-elements-xs);
+  color: var(--text-title);
+}
+
+.oldPrice {
+  color: var(--text-secondary);
+  text-decoration: line-through;
+}
+
+.ctaBtn {
+  margin-top: var(--space-elements-xs);
+  width: 100%;
+  height: var(--size-comph-s);
+  border: none;
+  border-radius: var(--radius-comp1);
+  background-color: var(--container-bp-default);
+  color: var(--text-inverse);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:disabled,
+  &.ctaBtnDisabled {
+    background-color: var(--container-bs-default);
+    color: var(--text-primary-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.footerLinks {
+  margin: var(--space-elements-xs) 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-elements-m);
+  color: var(--text-secondary);
+}
+
+.footerLink {
+  text-decoration: none;
+  color: var(--text-secondary);
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* —— HojoPopup —— */
+
+.uploadSheetHojoPopupBody {
+  :global {
+    div[class*='customerPopupContainer'] > div:first-child {
+      padding: 20px 20px 0;
+      box-sizing: border-box;
+      height: 56px;
+      min-height: 56px;
+    }
+
+    div[class*='fullWidth']:not([class*='fitContainer'])
+      div[class*='customerPopupContainer']
+      > div[class*='contentWrapper'] {
+      max-height: calc(95vh - var(--safe-area-inset-bottom) - 56px);
+    }
+  }
+
+  .closeBtnSurface {
+    background: var(--container-secondary);
+  }
+}
+
+.sheetPopupBody {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 var(--space-card-padding-left-right-s) var(--space-card-padding-updown-s);
+}
+
+.contactSheetBody {
+  padding-top: var(--space-elements-l);
+}
+
+.contactTextarea {
+  width: 100%;
+  min-height: 150px;
+  resize: none;
+  border: none;
+  border-radius: var(--radius-comp1);
+  background-color: var(--container-secondary);
+  padding: var(--space-card-padding-left-right-xs);
+  color: var(--text-primary);
+  outline: none;
+
+  &::placeholder {
+    color: var(--text-primary-disabled);
+  }
+}
+
+.contactEmailRow {
+  margin-top: var(--space-elements-m) !important;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-element-xxs);
+}
+
+.contactEmailCopy {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.popoverIcon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 10px;
+    height: 10px;
+    object-fit: contain;
+  }
+}
+
+.paySheetCard {
+  background-color: var(--container-secondary);
+  border-radius: var(--radius-card);
+  padding: 8px var(--space-card-padding-left-right-xs);
+}
+
+.paySummaryRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-elements-m);
+  padding: var(--space-elements-s) 0;
+
+  & + & {
+    border-top: 0.5px solid var(--divider-list);
+  }
+}
+
+.paySummaryLabel {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.paySummaryValue {
+  color: var(--text-title);
+  text-align: right;
+}
+
+.payMethodCard {
+  margin-top: var(--space-elements-m);
+}
+
+.payMethodTitle {
+  color: var(--text-secondary);
+  margin: var(--space-elements-s) 0 !important;
+}
+
+.payMethodList {
+  display: flex;
+  flex-direction: column;
+}
+
+.payMethodRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-m);
+  padding: var(--space-elements-s) var(--space-elements-xs);
+  border: none;
+  border-radius: var(--radius-comp0);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-primary);
+  -webkit-tap-highlight-color: transparent;
+
+  & + & {
+    border-top: 0.5px solid var(--divider-list);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text-info-default);
+    outline-offset: 2px;
+  }
+}
+
+.payMethodRowMain {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-s);
+  min-width: 0;
+}
+
+.payMethodIcon {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: var(--size-icon-m);
+    height: var(--size-icon-m);
+    object-fit: contain;
+    display: block;
+  }
+}
+
+.payMethodLabel {
+  color: var(--text-title);
+}
+
+.payMethodRadio {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--border-weak-default);
+  box-sizing: border-box;
+}
+
+.payMethodRowSelected .payMethodRadio {
+  border: none;
+  background-color: transparent;
+  background-image: url(@oss-icon-checkbox);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.payConfirmBtn {
+  margin-top: var(--space-elements-l);
+  width: 100%;
+  height: var(--size-comph-s);
+  border: none;
+  border-radius: var(--radius-comp1);
+  background-color: var(--container-bp-default);
+  color: var(--text-inverse);
+  cursor: pointer;
+}
+
+.btnFull {
+  width: 100%;
+}
+
+.btnSmallPrimary {
+  height: var(--size-comph-s);
+  min-width: var(--size-comph-w-xl);
+  padding: var(--space-elements-min) var(--space-card-padding-xms);
+  background-color: var(--container-bp-default);
+  color: var(--text-inverse);
+  border-radius: var(--radius-comp1);
+}
+
+.btnSmallDisabled {
+  height: var(--size-comph-s);
+  min-width: var(--size-comph-w-xl);
+  padding: var(--space-elements-min) var(--space-card-padding-xms);
+  background-color: var(--container-bs-default);
+  color: var(--text-primary-disabled);
+  border-radius: var(--radius-comp1);
+  cursor: not-allowed;
+}
+
+.sheetSubmit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--space-elements-l);
+  border: none;
+  cursor: pointer;
+}

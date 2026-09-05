@@ -1,0 +1,50 @@
+.popupContainer {
+}
+
+.container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
+  padding: 36px 20px 32px;
+}
+.tips {
+  color: var(--text-secondary);
+  position: relative;
+  top: 20px;
+  padding: 0 20px;
+}
+.uploadOption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 60px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+
+  &.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.iconWrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 0.5px solid;
+  border-image-source: linear-gradient(90deg, rgba(248, 248, 248, 1) 0%, rgba(249, 249, 249, 1) 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.label {
+  color: var(--text-primary);
+  text-align: center;
+}

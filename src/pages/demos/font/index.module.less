@@ -1,0 +1,51 @@
+.container {
+  padding: var(--space-elements-l);
+  max-width: 100%;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 100%; // 确保容器至少占满父容器高度
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 32px !important;
+}
+
+.demoList {
+  width: 100%;
+}
+
+.weightItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-elements-s);
+  padding: var(--space-elements-s) 0;
+  border-bottom: 1px dashed var(--border-weak-default);
+  flex-wrap: wrap;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.label {
+  min-width: 160px;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.text {
+  font-family: MyCustomFontNotoSansSC, 'Noto Sans SC', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.textEn {
+  font-family: MyCustomFontMontserrat, 'Montserrat', 'Noto Sans SC', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  flex: 1;
+}

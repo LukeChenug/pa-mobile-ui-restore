@@ -1,0 +1,424 @@
+/* Figma 3725:4746「我的」— 个人中心静态还原；系统栏由预览模板承接 */
+.page {
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  background: var(--background);
+  display: flex;
+  flex-direction: column;
+  /** 勿对整页 overflow:hidden + 内层滚动：父级会随内容撑满，内层永不溢出，手机预览外层也无法滑；由工作台/MobilePreview 外层承担滚动 */
+  overflow-x: hidden;
+  overflow-y: visible;
+  padding-bottom: calc(var(--safe-area-inset-bottom) + var(--space-elements-xl));
+}
+
+.hero {
+  /** 设计稿 402×402 正方形头图：窄屏随宽 1:1 缩放，宽屏高度封顶 402px */
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 402px;
+  min-height: 200px;
+  padding-top: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 72px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--background) 0%, transparent) 0%, var(--background) 100%);
+  pointer-events: none;
+}
+
+/* 满屏宽铺满（勿固定 402 居中：真机 <402 时易与 max-width:100% 等叠出左右缝）；稿面逻辑宽仍 402 */
+.heroBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: top center;
+  pointer-events: none;
+  display: block;
+  margin: 0;
+}
+
+.profile {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  /**
+   * 须叠加安全区：真机全屏无假状态栏，否则头像顶会落在刘海/系统栏下；
+   * 桌面带框预览由 layout 注入 --safe-area-inset-top（含 54px 模拟条）。
+   */
+  top: calc(var(--safe-area-inset-top) + 100px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.avatarWrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  align-self: center;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/** 1px 白描边叠在头像图片之上（纯 border，无 box-shadow） */
+.avatarWrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.avatar {
+  display: block;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profileText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-elements-xxs);
+  width: 100%;
+}
+
+/**
+ * 编辑资料：cnBodyS + --text-secondary；提高选择器优先级并同步 WebKit 填充色，避免手机 WebKit/外层样式把字色盖成主色。
+ */
+.editHint {
+  margin: 0;
+  color: var(--text-secondary);
+  -webkit-text-fill-color: currentColor;
+}
+
+.editRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+}
+
+.editChevron {
+  display: block;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+}
+
+.userName {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--text-primary);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-top: -20px;
+  padding: var(--space-elements-l) var(--space-elements-l) 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-l);
+  /**
+   * JSX 在子节点之间换行会产生「仅空白」的文本子节点，在 column flex 下可能占一行高，看起来像 Banner 还在占空位。
+   * 容器 line-height: 0 压扁匿名文本缝；真实子节点再恢复正文行高。
+   */
+  line-height: 0;
+}
+
+.main > * {
+  line-height: normal;
+}
+
+.invite {
+  position: relative;
+  width: 100%;
+  height: 40px;
+  border-radius: var(--radius-comp1);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 52px;
+  padding-right: var(--space-card-padding-left-right-s);
+  box-sizing: border-box;
+}
+
+.inviteBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.inviteInner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  pointer-events: none;
+}
+
+.inviteText {
+  margin: 0;
+  letter-spacing: -0.42px;
+  background: linear-gradient(99deg, rgb(241, 241, 241) 1.15%, rgb(166, 165, 165) 108.55%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* MobileCard 之上仅保留稿面容器色/弱描边/磨砂；不叠加组件库未提供的投影 */
+.surfaceCard {
+  border-color: var(--border-weak-default);
+  background: color-mix(in srgb, var(--container-primary) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.cardLoose {
+  padding: var(--space-elements-xl) var(--space-card-padding-left-right-s);
+}
+
+.personalMenuRow {
+  min-height: var(--space-elements-xl);
+
+  /** 列表左侧 PaSystemIcon：业务用次级文案色，覆盖组件默认 --icon-primary */
+  .rowIconImg {
+    color: var(--text-secondary);
+  }
+}
+
+.storageTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.storageLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  min-width: 0;
+}
+
+.storageIconSq {
+  flex-shrink: 0;
+  width: var(--size-comph-xs);
+  height: var(--size-comph-xs);
+  border-radius: var(--radius-comp0);
+  /** 切图已含 28×28 圆角底，勿再叠 icon-primary 方块 */
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /** 避免与父级 backdrop-filter 叠在同一合成层时子项发糊（iOS） */
+  isolation: isolate;
+}
+
+.storageIconImg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.storageTitles {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.storageTitle {
+  margin: 0;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.storageMeta {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.3;
+  opacity: 0.85;
+}
+
+.storageLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xxxs);
+  flex-shrink: 0;
+}
+
+.storageView {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.chevron {
+  width: 12px;
+  height: 12px;
+  display: block;
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.storageBottom {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-s);
+  width: 100%;
+}
+
+.storageStatRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.pctBlock {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-elements-xs);
+}
+
+.pct {
+  margin: 0;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.usedLabel {
+  margin: 0 0 var(--space-elements-xxs);
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+.capacity {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-elements-xs);
+  padding-bottom: var(--space-elements-xxs);
+}
+
+.capacityUsed {
+  margin: 0;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.capacityTotal {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+.progress {
+  position: relative;
+  width: 100%;
+  height: 4px;
+}
+
+.progressTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1px;
+  height: 1px;
+  background: var(--text-secondary);
+  opacity: 0.48;
+}
+
+.progressFill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 4px;
+  background: var(--icon-primary);
+  width: 58.25%;
+  max-width: 100%;
+}
+
+.rowIconImg {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-elements-s);
+  padding: 14px 0 var(--space-elements-xs);
+  width: 100%;
+}
+
+.footerMark {
+  width: var(--size-comph-xxs);
+  height: var(--size-comph-xxs);
+  opacity: 0.35;
+  display: block;
+}
+
+.version {
+  margin: 0;
+  color: var(--text-secondary);
+  text-align: center;
+}

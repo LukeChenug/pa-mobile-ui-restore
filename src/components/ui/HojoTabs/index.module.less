@@ -1,0 +1,57 @@
+.customTabsWrapper {
+  display: flex;
+  flex-direction: column;
+
+  .customTabs {
+    display: flex;
+    flex-direction: column;
+
+    // 自定义 Tab 导航栏样式
+    :global(.@{prefix}tabs-nav) {
+      padding: var(--space-elements-l);
+      margin-bottom: 0px;
+
+      &::before {
+        border-bottom: none;
+      }
+    }
+
+    :global(.@{prefix}tabs-nav-list) {
+      gap: 20px;
+      white-space: nowrap;
+    }
+
+    :global(.@{prefix}tabs-tab) {
+      padding: 0;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--text-secondary);
+      font-weight: 700;
+      margin: 0;
+
+      &.@{prefix}tabs-tab-active {
+        .@{prefix}tabs-tab-btn {
+          color: var(--text-primary);
+        }
+      }
+
+      .@{prefix}tabs-tab-btn {
+        font-size: inherit;
+        font-weight: inherit;
+      }
+    }
+
+    :global(.@{prefix}tabs-ink-bar) {
+      display: none;
+    }
+  }
+
+  // 启用sticky时的样式
+  &.sticky {
+    :global(.@{prefix}tabs-nav) {
+      position: sticky;
+      top: var(--tabs-sticky-top, 0);
+      z-index: 10;
+    }
+  }
+}

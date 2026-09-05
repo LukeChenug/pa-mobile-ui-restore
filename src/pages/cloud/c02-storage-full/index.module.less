@@ -1,0 +1,74 @@
+/* c02 私有云空间已满 — 弹层本体由 HojoPopup（蒙层 / 圆角 / sheet 容器）统一提供；
+ * 本文件仅保留页面根容器与 sheet 内文案区样式。
+ * Token: spaceCardPadding* / spaceElements* / textTitle / textSecondary
+ */
+
+@project-font-stack: var(--font-montserrat-name), var(--font-notosanssc-name), 'Montserrat', 'Noto Sans SC', sans-serif;
+
+.cardContainer {
+  width: 100%;
+  max-width: 402px;
+  margin: 0 auto;
+  position: relative;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background-color: var(--background);
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  overflow-x: clip;
+  border: 1px solid var(--border-weak-default);
+  font-family: @project-font-stack;
+}
+
+/* bodyClassName 锚点：与 HojoPopup 的 bodyClassName 合并，用于提高关闭钮背景覆盖的选择器权重 */
+.hojoPopupBody {
+}
+
+/* 圆形关闭钮背景：须挂在 .hojoPopupBody 下，否则与 HojoPopup 的 .closeBtn 同为单类时会被组件样式后载覆盖 */
+.hojoPopupBody .closeBtnSurface {
+  background: var(--container-secondary);
+}
+
+/* sheet 内边距：顶部为 HojoPopup 右上角关闭（abs top:20 + 36px 圆钮）留白，与 voiceprint-intro 一致 */
+.sheetBody {
+  box-sizing: border-box;
+  padding: 74px var(--space-card-padding-left-right-s)
+    ~"max(var(--space-card-padding-updown-s), var(--safe-area-inset-bottom, 0px))";
+}
+
+.illustrationWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+  margin-bottom: var(--space-elements-l);
+}
+
+.illustration {
+  width: 120px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.title {
+  color: var(--text-title);
+  text-align: center;
+  margin: 0 0 var(--space-elements-xs);
+}
+
+.desc {
+  color: var(--text-secondary);
+  text-align: center;
+  margin: 0 0 var(--space-elements-l);
+  line-height: 1.4;
+}
+
+.primaryBtn {
+  width: 100%;
+  max-width: 100%;
+  flex-shrink: 0;
+}

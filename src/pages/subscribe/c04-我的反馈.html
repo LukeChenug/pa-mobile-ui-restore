@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的反馈</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    p, h1, h2, h3, h4, h5, h6 {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    :root {
+      --iconPrimary: #2B2D28;
+      --textPrimary: #2B2D28;
+      --textTitle: #2B2D28;
+      --textSecondary: #2B2D2880;
+      --textPrimaryDisabled: #2B2D281A;
+      --textInverse: #FFFFFF;
+      --textSuccessDefault: #2A8A5A;
+      --textBtDefault: #997B1B;
+      --containerPrimary: #FFFFFF;
+      --containerSecondary: #2B2D280D;
+      --containerBpDefault: #2B2D28;
+      --containerBsDefault: #0000001A;
+      --containerBtWeakDefault: #EDECE1;
+      --containerInfoWeakDefault: #E4F2DD;
+      --Background: #F4F4F4;
+      --borderWeakDefault: #2B2D281A;
+      --borderBtWeakDefault: #E6E5D9;
+      --dividerList: #2B2D281A;
+      --radiusCard: 16px;
+      --radiusInCard: 10px;
+      --radiusComp1: 10px;
+      --radiusComp2: 4px;
+      --radiusSheet: 20px;
+      --spaceElementsMin: 0px;
+      --spaceElementXxs: 4px;
+      --spaceElementsXs: 8px;
+      --spaceElementsS: 12px;
+      --spaceElementsM: 16px;
+      --spaceElementsL: 20px;
+      --spaceElementsXl: 24px;
+      --spaceCardPaddingUpdownS: 20px;
+      --spaceCardPaddingLeftRightS: 20px;
+      --spaceCardPaddingLeftRightXs: 16px;
+      --spaceCardPaddingLeftRightXxs: 8px;
+      --sizeIconM: 24px;
+      --sizeIconXl: 36px;
+      --sizeComphXxs: 20px;
+      --sizeComphS: 44px;
+      --sizeAvatarS: 44px;
+      --sizeAvatarXxs: 18px;
+    }
+
+    .cnHeadlineXxsStrong { font-size: 12px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineXsStrong { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMsStrong { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .cnBodyS { font-size: 12px; font-weight: 400; line-height: 1.3; }
+    .cnBodyM { font-size: 14px; font-weight: 400; line-height: 1.6; }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--Background);
+      font-family: 'Montserrat', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--textPrimary);
+    }
+
+    .page-shell {
+      width: 402px;
+      height: 874px;
+      max-height: 874px;
+      background-color: var(--Background);
+      border: 1px solid var(--borderWeakDefault);
+      box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .floating-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: var(--Background);
+    }
+
+    .floating-header::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--sizeAvatarS) * 2);
+      background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--containerPrimary) 92%, transparent) 0%,
+        color-mix(in srgb, var(--containerPrimary) 65%, transparent) 70%,
+        color-mix(in srgb, var(--containerPrimary) 15%, transparent) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .status-bar {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 var(--spaceElementsL);
+      color: var(--textPrimary);
+    }
+
+    .status-bar-icons {
+      display: flex;
+      gap: var(--spaceElementXxs);
+    }
+
+    .status-signal path {
+      fill: var(--iconPrimary);
+    }
+
+    .status-battery-outline {
+      stroke: var(--iconPrimary);
+      fill: none;
+    }
+
+    .status-battery-fill {
+      fill: var(--iconPrimary);
+    }
+
+    .nav-header {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 var(--spaceElementsL);
+    }
+
+    .nav-back-link {
+      position: absolute;
+      left: var(--spaceElementsXl);
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .content {
+      padding: var(--spaceElementsM) var(--spaceElementsL) 110px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsS);
+    }
+
+    .feedback-card {
+      background-color: var(--containerPrimary);
+      border-radius: var(--radiusCard);
+      border: 1px solid var(--borderWeakDefault);
+      padding: var(--spaceElementsM);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsS);
+    }
+
+    .feedback-card--interactive {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .feedback-card--interactive:focus {
+      outline: none;
+    }
+
+    .feedback-card--interactive:focus-visible {
+      outline: 2px solid var(--containerBpDefault);
+      outline-offset: 2px;
+    }
+
+    .feedback-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--spaceElementsS);
+    }
+
+    .feedback-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementXxs);
+    }
+
+    .feedback-time {
+      color: var(--textSecondary);
+    }
+
+    .status-tag-default,
+    .status-tag-type {
+      height: var(--sizeComphXxs);
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingLeftRightXxs);
+      border-radius: var(--radiusComp2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .status-tag-default {
+      background-color: var(--containerSecondary);
+      color: var(--textSecondary);
+    }
+
+    .status-tag-type {
+      border: 1px solid var(--borderBtWeakDefault);
+      background-color: var(--containerBtWeakDefault);
+      color: var(--textBtDefault);
+    }
+
+    .feedback-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsXs);
+    }
+
+    .feedback-divider {
+      width: 100%;
+      height: 0.5px;
+      background-color: var(--dividerList);
+    }
+
+    .feedback-block-title {
+      color: var(--textSecondary);
+    }
+
+    .feedback-block-heading {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spaceElementsXs);
+    }
+
+    .feedback-prefix-avatar {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .feedback-prefix-avatar.user {
+      border-radius: 50%;
+      background-color: var(--containerSecondary);
+      object-fit: cover;
+    }
+
+    .feedback-prefix-avatar.logo {
+      box-sizing: border-box;
+      padding: 2px;
+      border-radius: 0;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .feedback-block-content {
+      color: var(--textPrimary);
+      word-break: break-word;
+    }
+
+    /* 列表摘要：与指南正文一致，最多显示 3 行（见 cnBodyM line-height） */
+    .feedback-block-content--list {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      line-clamp: 3;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
+    }
+
+    .feedback-empty {
+      color: var(--textSecondary);
+      font-style: italic;
+    }
+
+    .floating-contact {
+      position: sticky;
+      bottom: 0;
+      padding: var(--spaceElementsS) var(--spaceElementsL) var(--spaceElementsL);
+      background:var(--Background);
+      z-index: 6;
+    }
+
+    .contact-btn {
+      width: 100%;
+      height: var(--sizeComphS);
+      border: none;
+      border-radius: var(--radiusComp1);
+      background-color: var(--containerBpDefault);
+      color: var(--textInverse);
+      cursor: pointer;
+    }
+
+    .contact-popup-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(43, 45, 40, 0.45);
+      z-index: 30;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .contact-popup-overlay.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .contact-popup-sheet {
+      width: 100%;
+      background-color: var(--containerPrimary);
+      border-radius: var(--radiusSheet) var(--radiusSheet) 0 0;
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      transform: translateY(100%);
+      transition: transform 0.2s ease;
+    }
+
+    .contact-popup-overlay.is-visible .contact-popup-sheet {
+      transform: translateY(0);
+    }
+
+    /* 上传弹窗 (Upload Popup)：与 guideline/hojo-oversea-style-guide.html 一致 */
+    .upload-popup-overlay {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 402px;
+      height: 874px;
+      max-height: 100vh;
+      background-color: rgba(43, 45, 40, 0.4);
+      z-index: 201;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .upload-popup-overlay.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .upload-popup-sheet {
+      width: 100%;
+      max-height: 85vh;
+      background-color: var(--containerPrimary);
+      border-radius: var(--radiusSheet) var(--radiusSheet) 0 0;
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      box-shadow: 0 -4px 20px rgba(43, 45, 40, 0.08);
+      transform: translateY(100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .upload-popup-overlay.is-visible .upload-popup-sheet {
+      transform: translateY(0);
+    }
+
+    /* 反馈详情：上传弹窗内可滚动主区 + 底栏，与指南上传弹窗同一 sheet token */
+    .upload-popup-sheet--feedback-detail {
+      min-height: 0;
+    }
+
+    .feedback-detail-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .feedback-detail-footer {
+      flex-shrink: 0;
+      margin-top: var(--spaceElementsS);
+      padding-top: var(--spaceElementsS);
+      border-top: 0.5px solid var(--dividerList);
+      text-align: center;
+    }
+
+    /* 与 guideline/hojo-oversea-style-guide.html — .action-popup-action 色（textBtDefault）；字号用 cnBodyS 12px 小号正文（无绝对定位，底栏居中文本操作） */
+    .feedback-detail-action-link {
+      color: var(--textPrimary);
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      /* 勿使用 font: inherit，否则会覆盖排版类 cnBodyS / cnBodyM 的 font-size */
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .feedback-detail-action-link:focus {
+      outline: none;
+    }
+
+    .feedback-detail-action-link:focus-visible {
+      outline: 2px solid var(--textBtDefault);
+      outline-offset: 2px;
+      border-radius: var(--radiusComp2);
+    }
+
+    .upload-popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+      min-height: var(--sizeIconXl);
+      margin-bottom: var(--spaceElementsL);
+    }
+
+    .upload-popup-title {
+      color: var(--textTitle);
+    }
+
+    .upload-popup-close {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: var(--sizeIconXl);
+      height: var(--sizeIconXl);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 50%;
+      padding: 0;
+      -webkit-appearance: none;
+      appearance: none;
+      background-color: var(--containerSecondary);
+    }
+
+    .upload-popup-close::before {
+      content: "";
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      background-color: var(--iconPrimary);
+      mask-image: url("https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg");
+      -webkit-mask-image: url("https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg");
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .contact-popup-textarea {
+      width: 100%;
+      min-height: 150px;
+      resize: none;
+      border: none;
+      border-radius: var(--radiusComp1);
+      background-color: var(--containerSecondary);
+      padding: var(--spaceCardPaddingLeftRightXs);
+      outline: none;
+      font-family: inherit;
+      color: var(--textPrimary);
+    }
+
+    .contact-popup-textarea::placeholder {
+      color: var(--textPrimaryDisabled);
+    }
+
+    .contact-popup-email {
+      margin-top: var(--spaceElementsM) !important;
+      color: var(--textSecondary);
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementXxs);
+    }
+
+    .popover-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .popover-icon img {
+      width: 14px;
+      height: 14px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .contact-popup-email-copy .popover-icon img {
+      width: 10px;
+      height: 10px;
+    }
+
+    .contact-popup-email-copy {
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .contact-popup-send {
+      margin-top: var(--spaceElementsL);
+      width: 100%;
+      height: var(--sizeComphS);
+      border: none;
+      border-radius: var(--radiusComp1);
+      background-color: var(--containerBpDefault);
+      color: var(--textInverse);
+      cursor: pointer;
+    }
+
+    .contact-popup-send:disabled {
+      background-color: var(--containerBsDefault);
+      color: var(--textPrimaryDisabled);
+      cursor: not-allowed;
+    }
+
+    .feedback-detail-body {
+      margin-top: 0;
+    }
+
+    /* 详情弹窗内不使用列表卡片外壳，直接展示内容 */
+    .feedback-card--modal {
+      background-color: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="floating-header">
+      <div class="status-bar">
+        <span class="cnHeadlineXsStrong">9:41</span>
+        <div class="status-bar-icons">
+          <svg class="status-signal" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 10H3V7H1V10ZM5 10H7V5H5V10ZM9 10H11V3H9V10ZM13 10H15V1H13V10Z"/></svg>
+          <svg width="24" height="12" viewBox="0 0 24 12" aria-hidden="true"><rect class="status-battery-outline" x="1" y="1" width="20" height="10" rx="2.5"/><rect class="status-battery-fill" x="3" y="3" width="16" height="6" rx="1"/></svg>
+        </div>
+      </div>
+      <div class="nav-header">
+        <a href="c01-私有云.html" class="nav-back-link" aria-label="返回">
+          <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-back.svg" alt="">
+        </a>
+        <h1 class="cnHeadlineMsStrong">我的反馈</h1>
+      </div>
+    </div>
+
+    <main class="content">
+      <article
+        class="feedback-card feedback-card--interactive"
+        tabindex="0"
+        role="button"
+        aria-label="查看该条反馈的完整内容"
+        data-feed-id="1"
+      >
+        <header class="feedback-card-head">
+          <div class="feedback-title-wrap">
+            <h2 class="cnHeadlineXsStrong">2026-04-20 10:30</h2>
+            <p class="feedback-time cnBodyS">反馈单号：FB-20260420-1030</p>
+          </div>
+          <span class="status-tag-type cnBodyS">已回复</span>
+        </header>
+        <div class="feedback-divider" aria-hidden="true"></div>
+        <section class="feedback-block">
+          <div class="feedback-block-heading">
+            <img class="feedback-prefix-avatar user" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/profiles/person_cover_02.jpg" alt="">
+            <p class="feedback-block-title cnBodyS">我的反馈</p>
+          </div>
+          <p class="feedback-block-content feedback-block-content--list cnBodyM">在连续提问的第三轮及后续多轮中，我多次遇到长时间加载不返回、界面无新内容的情况，偶发需重进会话。弱网、切网后更易出现，也试过固定WiFi仍偶现。希望增加超时提示、取消重试、草稿保留，并排查流式与限流。可配合提供时间段、版本、机型。以下为长文模拟：文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文</p>
+        </section>
+        <section class="feedback-block">
+          <div class="feedback-block-heading">
+            <img class="feedback-prefix-avatar logo" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-logo.png" alt="">
+            <p class="feedback-block-title cnBodyS">客服回复</p>
+          </div>
+          <p class="feedback-block-content feedback-block-content--list cnBodyM">排查结论为弱网重连时读超时偏长、偶发长连接在切换网络后需完整重建，我们已调整超时、增加重试与可取消的流式读取。请升级最新版，若再出现请回覆时段以便追踪。也建议先稳定网络再发长文。后续会加显式加载计时、重试与本地草稿。以下为长文模拟：文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文文</p>
+        </section>
+      </article>
+
+      <article
+        class="feedback-card feedback-card--interactive"
+        tabindex="0"
+        role="button"
+        aria-label="查看该条反馈的完整内容"
+        data-feed-id="2"
+      >
+        <header class="feedback-card-head">
+          <div class="feedback-title-wrap">
+            <h2 class="cnHeadlineXsStrong">2026-04-18 21:12</h2>
+            <p class="feedback-time cnBodyS">反馈单号：FB-20260418-2112</p>
+          </div>
+          <span class="status-tag-default cnBodyS">未回复</span>
+        </header>
+        <div class="feedback-divider" aria-hidden="true"></div>
+        <section class="feedback-block">
+          <div class="feedback-block-heading">
+            <img class="feedback-prefix-avatar user" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/profiles/person_cover_02.jpg" alt="">
+            <p class="feedback-block-title cnBodyS">我的反馈</p>
+          </div>
+          <p class="feedback-block-content feedback-block-content--list cnBodyM">上传 100MB 左右的会议录音时会提示失败，希望支持断点续传。</p>
+        </section>
+      </article>
+
+      <article
+        class="feedback-card feedback-card--interactive"
+        tabindex="0"
+        role="button"
+        aria-label="查看该条反馈的完整内容"
+        data-feed-id="3"
+      >
+        <header class="feedback-card-head">
+          <div class="feedback-title-wrap">
+            <h2 class="cnHeadlineXsStrong">2026-04-15 09:05</h2>
+            <p class="feedback-time cnBodyS">反馈单号：FB-20260415-0905</p>
+          </div>
+          <span class="status-tag-type cnBodyS">已回复</span>
+        </header>
+        <div class="feedback-divider" aria-hidden="true"></div>
+        <section class="feedback-block">
+          <div class="feedback-block-heading">
+            <img class="feedback-prefix-avatar user" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/profiles/person_cover_02.jpg" alt="">
+            <p class="feedback-block-title cnBodyS">我的反馈</p>
+          </div>
+          <p class="feedback-block-content feedback-block-content--list cnBodyM">晚上使用时亮度偏高，建议增加夜间模式并支持跟随系统深色主题。</p>
+        </section>
+        <section class="feedback-block">
+          <div class="feedback-block-heading">
+            <img class="feedback-prefix-avatar logo" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-logo.png" alt="">
+            <p class="feedback-block-title cnBodyS">客服回复</p>
+          </div>
+          <p class="feedback-block-content feedback-block-content--list cnBodyM">已收到建议，夜间模式已进入产品排期，后续会在版本更新说明中同步上线时间。</p>
+        </section>
+      </article>
+    </main>
+
+    <div class="floating-contact">
+      <button class="contact-btn cnBodyM" id="contactTrigger" type="button">联系我们</button>
+    </div>
+    <div class="contact-popup-overlay" id="contactPopupOverlay" aria-hidden="true">
+      <section class="contact-popup-sheet" role="dialog" aria-modal="true" aria-labelledby="contactPopupTitle">
+        <header class="upload-popup-header">
+          <h2 class="upload-popup-title cnHeadlineMsStrong" id="contactPopupTitle">联系我们</h2>
+          <button class="upload-popup-close" id="contactPopupClose" type="button" aria-label="关闭"></button>
+        </header>
+        <textarea class="contact-popup-textarea cnBodyL" id="contactPopupTextarea" placeholder="其他需要改进的点"></textarea>
+        <p class="contact-popup-email cnBodyS">
+          <span>客服邮箱：feedback@hojoai.com</span>
+          <button class="contact-popup-email-copy" id="contactPopupCopyEmail" type="button" aria-label="复制客服邮箱">
+            <span class="popover-icon" aria-hidden="true">
+              <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-copy.svg" alt="">
+            </span>
+          </button>
+        </p>
+        <button class="contact-popup-send cnHeadlineMs" id="contactPopupSend" type="button" disabled>发送</button>
+      </section>
+    </div>
+  </div>
+
+  <div class="upload-popup-overlay" id="feedbackDetailOverlay" aria-hidden="true">
+    <div class="upload-popup-sheet upload-popup-sheet--feedback-detail" role="dialog" aria-modal="true" aria-labelledby="feedbackDetailTitle">
+      <header class="upload-popup-header">
+        <h2 class="upload-popup-title cnHeadlineMsStrong" id="feedbackDetailTitle">反馈详情</h2>
+        <button class="upload-popup-close" id="feedbackDetailClose" type="button" aria-label="关闭"></button>
+      </header>
+      <div class="feedback-detail-scroll" id="feedbackDetailScroll">
+        <div class="feedback-detail-body" id="feedbackDetailBody"></div>
+      </div>
+      <div class="feedback-detail-footer" id="feedbackDetailFooter" hidden>
+        <button type="button" class="feedback-detail-action-link cnBodyS" id="feedbackDetailFollowup">问题未解决？继续反馈</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var trigger = document.getElementById('contactTrigger');
+      var contactOverlay = document.getElementById('contactPopupOverlay');
+      var contactClose = document.getElementById('contactPopupClose');
+      var textarea = document.getElementById('contactPopupTextarea');
+      var sendButton = document.getElementById('contactPopupSend');
+      var copyEmailButton = document.getElementById('contactPopupCopyEmail');
+      if (!trigger || !contactOverlay || !contactClose || !textarea || !sendButton || !copyEmailButton) return;
+
+      var detailOverlay = document.getElementById('feedbackDetailOverlay');
+      var detailClose = document.getElementById('feedbackDetailClose');
+      var detailBody = document.getElementById('feedbackDetailBody');
+      var detailFooter = document.getElementById('feedbackDetailFooter');
+      var detailFollowup = document.getElementById('feedbackDetailFollowup');
+      var cards = document.querySelectorAll('.feedback-card--interactive');
+      var MAX_HAN = 200;
+
+      function capHan(str, max) {
+        if (!str) return '';
+        var arr = Array.from(str);
+        if (arr.length <= max) return str;
+        return arr.slice(0, max).join('');
+      }
+
+      function updateSendButtonState() {
+        sendButton.disabled = textarea.value.trim().length === 0;
+      }
+
+      function openContactPopup() {
+        closeDetailPopup();
+        contactOverlay.classList.add('is-visible');
+        contactOverlay.setAttribute('aria-hidden', 'false');
+        updateSendButtonState();
+      }
+
+      function closeContactPopup() {
+        contactOverlay.classList.remove('is-visible');
+        contactOverlay.setAttribute('aria-hidden', 'true');
+      }
+
+      function openDetailPopup(sourceArticle) {
+        if (!detailOverlay || !detailBody) return;
+        closeContactPopup();
+        while (detailBody.firstChild) detailBody.removeChild(detailBody.firstChild);
+        var clone = sourceArticle.cloneNode(true);
+        clone.classList.remove('feedback-card--interactive');
+        clone.removeAttribute('tabindex');
+        clone.removeAttribute('role');
+        clone.removeAttribute('aria-label');
+        clone.removeAttribute('data-feed-id');
+        clone.classList.add('feedback-card--modal');
+        var contents = clone.querySelectorAll('.feedback-block-content--list');
+        for (var i = 0; i < contents.length; i++) {
+          var el = contents[i];
+          el.classList.remove('feedback-block-content--list');
+          el.textContent = capHan(el.textContent, MAX_HAN);
+        }
+        detailBody.appendChild(clone);
+        if (detailFooter) {
+          var isReplied = !!sourceArticle.querySelector('.status-tag-type');
+          detailFooter.hidden = !isReplied;
+        }
+        detailOverlay.classList.add('is-visible');
+        detailOverlay.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeDetailPopup() {
+        if (!detailOverlay) return;
+        detailOverlay.classList.remove('is-visible');
+        detailOverlay.setAttribute('aria-hidden', 'true');
+        if (detailBody) {
+          while (detailBody.firstChild) detailBody.removeChild(detailBody.firstChild);
+        }
+      }
+
+      function onCardActivate(article) {
+        openDetailPopup(article);
+      }
+
+      for (var c = 0; c < cards.length; c++) {
+        (function (article) {
+          article.addEventListener('click', function () {
+            onCardActivate(article);
+          });
+          article.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onCardActivate(article);
+            }
+          });
+        })(cards[c]);
+      }
+
+      if (detailClose) detailClose.addEventListener('click', closeDetailPopup);
+      if (detailFollowup) {
+        detailFollowup.addEventListener('click', function () {
+          openContactPopup();
+        });
+      }
+      if (detailOverlay) {
+        detailOverlay.addEventListener('click', function (e) {
+          if (e.target === detailOverlay) closeDetailPopup();
+        });
+      }
+
+      trigger.addEventListener('click', openContactPopup);
+      contactClose.addEventListener('click', closeContactPopup);
+      contactOverlay.addEventListener('click', function (e) {
+        if (e.target === contactOverlay) closeContactPopup();
+      });
+      textarea.addEventListener('input', updateSendButtonState);
+      copyEmailButton.addEventListener('click', function () {
+        var email = 'feedback@hojoai.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email);
+          return;
+        }
+        var tempInput = document.createElement('input');
+        tempInput.value = email;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      });
+      updateSendButtonState();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识加工动态</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    p, h1, h2, h3, h4, h5, h6 {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: var(--spaceElementsMin);
+      background: transparent;
+    }
+
+    :root {
+      --iconPrimary: #2B2D28;
+      --iconInverseVar: #FFFFFFE6;
+      --textPrimary: #2B2D28;
+      --textTitle: #2B2D28;
+      --textPrimaryDisabled: #2B2D281A;
+      --textInverse: #FFFFFF;
+      --textInverseVar: #FFFFFF;
+      --textSecondary: #2B2D2880;
+      --textErrorDefault: #EF2727;
+      --textInfoDefault: #7280D3;
+      --textWarningDefault: #E08C3A;
+      --textCautionDefault: #F5AA65;
+      --textMethodDefault: #DAF991;
+      --textSuccessDefault: #2A8A5A;
+      --textBtDefault: #997B1B;
+
+      --containerPrimary: #FFFFFF;
+      --containerPrimaryWeather: #3F71CAB3;
+      --containerSecondary: #2B2D280D;
+      --containerTertiary: #D7E2F9;
+      --containerFifth: #E4F2DD;
+      --containerPrimaryDisabled: #D3D3D3;
+      --containerBpDefault: #2B2D28;
+      --containerBpPress: #2B2D28;
+      --containerBpDisabled: #2B2D28;
+      --containerBsDefault: #0000001A;
+      --containerBsPress: #0000001A;
+      --containerBsDisabled: #FFFFFF66;
+      --containerBpWeakDefault: #D7E2F9;
+      --containerErrorWeakDefault: #D94838;
+      --containerWarningWeakDefault: #F9E291;
+      --containerInfoWeakDefault: #E4F2DD;
+      --containerCautionWeakDefault: #F9E291;
+      --containerSwitchOffDisabled: #FFFFFF66;
+      --containerBtWeakDefault: #EDECE1;
+      --Background: #F4F4F4;
+
+      --dividerDefault: #FFFFFF33;
+      --dividerList: #2B2D281A;
+      --dividerBp: #67A78D;
+      --borderWeakDefault: #2B2D281A;
+      --borderBtWeakDefault: #E6E5D9;
+      --borderDefault: #FFFFFF;
+
+      --radiusImageS: 4px;
+      --radiusImageM: 8px;
+      --radiusInCard: 10px;
+      --radiusCard: 16px;
+      --radiusComp1: 10px;
+      --radiusComp2: 4px;
+      --radiusChat: 16px;
+      --radiusSheet: 20px;
+      --radiusComp0: 8px;
+
+      --spaceElementsMin: 0px;
+      --spaceElementsXxxs: 2px;
+      --spaceElementXxs: 4px;
+      --spaceElementsXs: 8px;
+      --spaceElementsS: 12px;
+      --spaceElementsM: 16px;
+      --spaceElementsL: 20px;
+      --spaceElementsXl: 24px;
+      --spaceCardPaddingUpdownS: 20px;
+      --spaceCardPaddingLeftRightS: 20px;
+      --spaceCardPaddingUpdownXs: 12px;
+      --spaceCardPaddingLeftRightXs: 16px;
+      --spaceCardPaddingXms: 12px;
+      --spaceCardPaddingLeftRightXxs: 8px;
+      --spaceCardPaddingLeftRightXxxs: 4px;
+
+      --sizeIconXs: 16px;
+      --sizeIconM: 24px;
+      --sizeIconXl: 36px;
+      --sizeIconXxl: 48px;
+      --sizeIconTab: 36px;
+
+      --sizeCompXxxs: 16px;
+      --sizeComphXxs: 20px;
+      --sizeComphXs: 28px;
+      --sizeComphS: 44px;
+      --sizeComphM: 52px;
+      --sizeSwitch: 22px;
+      --sizeComphMin: 4px;
+      --sizeComphWM: 40px;
+      --sizeComphWXl: 88px;
+      --sizeComphWXxl: 104px;
+      --sizeAvatarL: 100px;
+      --sizeAvatarM: 64px;
+      --sizeAvatarS: 44px;
+      --sizeAvatarXs: 32px;
+      --sizeAvatarXxs: 18px;
+      --sizeButtonXs: 34px;
+
+      --containerLinearGradient: linear-gradient(0deg, #ECECEC 0%, rgba(236,236,236,0.00) 50%);
+      --backgroudBlur: linear-gradient(45deg, #91F9ED 0%, #F0FFDF 100%);
+    }
+
+    .cnHeadlineXsStrong { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMsStrong { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMs { font-size: 16px; font-weight: 400; line-height: 1.3; }
+    .cnBodyS { font-size: 12px; font-weight: 400; line-height: 1.3; }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--Background);
+      font-family: 'Montserrat', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--textPrimary);
+    }
+
+    .card-container {
+      width: 402px;
+      height: 874px;
+      max-height: 874px;
+      background-color: var(--Background);
+      border: 1px solid var(--borderWeakDefault);
+      overflow-x: hidden;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+    }
+
+    .floating-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: var(--Background);
+    }
+
+    .floating-header::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--sizeAvatarS) * 2);
+      background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--containerPrimary) 92%, transparent) 0%,
+        color-mix(in srgb, var(--containerPrimary) 65%, transparent) 70%,
+        color-mix(in srgb, var(--containerPrimary) 15%, transparent) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .floating-header .status-bar {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 var(--spaceElementsL);
+      color: var(--textPrimary);
+    }
+
+    .status-bar-icons {
+      display: flex;
+      gap: var(--spaceElementXxs);
+      margin-bottom: 0;
+    }
+
+    .floating-header .nav-header {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 var(--spaceElementsL);
+    }
+
+    .floating-header .nav-back-link {
+      position: absolute;
+      left: var(--spaceElementsXl);
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .floating-header .nav-title {
+      color: var(--textTitle);
+    }
+
+    /* 页签：全部 / 处理中 / 已完成 / 失败 */
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--spaceElementsXl);
+      padding: var(--spaceElementsS) var(--spaceElementsL);
+      background-color: var(--Background);
+      position: sticky;
+      top: calc(var(--sizeAvatarS) * 2);
+      z-index: 9;
+    }
+
+    .filter-tab {
+      margin: 0;
+      padding: var(--spaceElementsMin);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--textSecondary);
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .filter-tab.is-active {
+      color: var(--textTitle);
+      font-weight: 600;
+    }
+
+    .scroll-content {
+      padding: var(--spaceElementsMin) var(--spaceElementsMin) var(--spaceElementsL);
+    }
+
+    .dyn-list {
+      display: flex;
+      flex-direction: column;
+      margin:0 var(--spaceCardPaddingLeftRightS);
+    }
+
+    .dyn-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsM);
+      padding: 16px 0;
+      border-bottom: 0.5px solid var(--dividerList);
+    }
+
+    .dyn-row:last-child {
+      border-bottom: none;
+    }
+
+    .dyn-row-main {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .dyn-row-title {
+      color: var(--textTitle);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      word-break: break-all;
+    }
+
+    .dyn-actions-group {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsS);
+      flex-shrink: 0;
+    }
+
+    .dyn-row-meta {
+      color: var(--textSecondary);
+    }
+
+    .dyn-row-meta.is-error {
+      color: var(--textErrorDefault);
+    }
+
+    .dyn-row-action {
+      flex-shrink: 0;
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      color: var(--textSecondary);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 重试：icon-pa-update.svg，CSS mask 着色（随 currentColor） */
+    .dyn-row-action .dyn-action-retry {
+      display: block;
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      flex-shrink: 0;
+      background-color: currentColor;
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-update.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-update.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    /* 与知识采集页 task-delete-btn 一致：24px 圆底 + system-close */
+    .dyn-row .task-delete-btn {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      flex-shrink: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: var(--containerSecondary);
+      position: relative;
+      border: none;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .dyn-row .task-delete-btn::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: var(--sizeIconXs);
+      height: var(--sizeIconXs);
+      background-color: var(--iconPrimary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    /* 左侧图标区：进度环 / 静态环 / 缩略图 / PA 类型图标 */
+    .dyn-icon-wrap {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .dyn-icon-svg {
+      width: 40px;
+      height: 40px;
+      display: block;
+    }
+
+    /* 外环 SVG + 居中任务类型图标（叠在环内） */
+    .dyn-icon-wrap--ring-with-center .dyn-icon-center-task {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .dyn-thumb {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radiusImageM);
+      background-color: var(--containerSecondary);
+      object-fit: cover;
+    }
+
+    /* PA 类型图标：圆角白底（与列表左列对齐） */
+    .dyn-icon-wrap--pa-type-plate {
+      background-color: var(--containerPrimary);
+      border-radius: var(--radiusImageM);
+    }
+
+    /* PA 资源：图片 / 文档 / 链接 / 视频链接 等类型图标 */
+    .dyn-pa-type-icon {
+      width: 24px;
+      height: 24px;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* 状态栏图标（无内联 style / 表现属性集中在样式表） */
+    .status-signal path {
+      fill: var(--iconPrimary);
+    }
+
+    .status-battery-outline {
+      stroke: var(--iconPrimary);
+      fill: none;
+    }
+
+    .status-battery-fill {
+      fill: var(--iconPrimary);
+    }
+
+    /* 加工动态：外环轨道与进度弧 */
+    .dyn-ring-track {
+      fill: none;
+      stroke: var(--borderWeakDefault);
+      stroke-width: 1.5;
+    }
+
+    .dyn-ring-progress {
+      fill: none;
+      stroke: var(--textBtDefault);
+      stroke-width: 2;
+      stroke-dasharray: 89.5 29.9;
+      stroke-linecap: round;
+    }
+
+    /* SVG 根节点默认不填充，避免继承为黑色；具体形状由具名 class 控制 */
+    .card-container svg {
+      fill: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card-container">
+    <div class="floating-header">
+      <div class="status-bar">
+        <span class="cnHeadlineXsStrong nav-title">9:41</span>
+        <div class="status-bar-icons">
+          <svg class="status-signal" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 10H3V7H1V10ZM5 10H7V5H5V10ZM9 10H11V3H9V10ZM13 10H15V1H13V10Z"/></svg>
+          <svg class="status-battery" width="24" height="12" viewBox="0 0 24 12" aria-hidden="true"><rect class="status-battery-outline" x="1" y="1" width="20" height="10" rx="2.5"/><rect class="status-battery-fill" x="3" y="3" width="16" height="6" rx="1"/></svg>
+        </div>
+      </div>
+      <div class="nav-header">
+        <a href="k01-知识库首页.html" class="nav-back-link" aria-label="返回">
+          <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-back.svg" alt="">
+        </a>
+        <h1 class="nav-title cnHeadlineMsStrong">知识加工动态</h1>
+      </div>
+    </div>
+
+    <div class="filter-tabs" role="tablist" aria-label="加工状态筛选">
+      <button type="button" class="filter-tab cnHeadlineMs is-active" role="tab" aria-selected="true" data-filter="all" id="tabAll">全部</button>
+      <button type="button" class="filter-tab cnHeadlineMs" role="tab" aria-selected="false" data-filter="processing" id="tabProcessing">处理中</button>
+      <button type="button" class="filter-tab cnHeadlineMs" role="tab" aria-selected="false" data-filter="completed" id="tabCompleted">已完成</button>
+      <button type="button" class="filter-tab cnHeadlineMs" role="tab" aria-selected="false" data-filter="failed" id="tabFailed">失败</button>
+    </div>
+
+    <div class="scroll-content">
+      <div class="dyn-list" role="tabpanel" id="dynListPanel" aria-labelledby="tabAll">
+
+        <!-- 处理中 1：外环进度 + 中央任务类型图标 -->
+        <article class="dyn-row" data-status="processing">
+          <div class="dyn-icon-wrap dyn-icon-wrap--ring-with-center" aria-hidden="true">
+            <svg class="dyn-icon-svg" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+              <circle class="dyn-ring-track" cx="22" cy="22" r="19"/>
+              <circle class="dyn-ring-progress" cx="22" cy="22" r="19" transform="rotate(-90 22 22)"/>
+            </svg>
+            <img class="dyn-icon-center-task" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-meeting.svg" alt="">
+          </div>
+          <div class="dyn-row-main">
+            <div class="dyn-row-title cnHeadlineXsStrong">设计 430 国际版第三方鉴权模块</div>
+            <div class="dyn-row-meta cnBodyS">正在进行知识碎片提取...</div>
+          </div>
+          <button type="button" class="task-delete-btn" aria-label="删除"></button>
+        </article>
+
+        <!-- 处理中 2 -->
+        <article class="dyn-row" data-status="processing">
+          <div class="dyn-icon-wrap dyn-icon-wrap--ring-with-center" aria-hidden="true">
+            <svg class="dyn-icon-svg" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+              <circle class="dyn-ring-track" cx="22" cy="22" r="19"/>
+              <circle class="dyn-ring-progress" cx="22" cy="22" r="19" transform="rotate(-90 22 22)"/>
+            </svg>
+            <img class="dyn-icon-center-task" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-translate.svg" alt="">
+          </div>
+          <div class="dyn-row-main">
+            <div class="dyn-row-title cnHeadlineXsStrong">3月8日同声传译归档</div>
+            <div class="dyn-row-meta cnBodyS">正在进行知识碎片提取...</div>
+          </div>
+          <button type="button" class="task-delete-btn" aria-label="删除"></button>
+        </article>
+
+        <!-- 已完成：灰环 + 中央任务类型图标 -->
+        <article class="dyn-row" data-status="completed">
+          <div class="dyn-icon-wrap dyn-icon-wrap--pa-type-plate" aria-hidden="true">
+            <img class="dyn-pa-type-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-meeting.svg" alt="">
+          </div>
+          <div class="dyn-row-main">
+            <div class="dyn-row-title cnHeadlineXsStrong">设计 430 国际版第三方鉴权模块</div>
+            <div class="dyn-row-meta cnBodyS">269KB 会议纪要 2.25 pm</div>
+          </div>
+        </article>
+
+        <article class="dyn-row" data-status="completed">
+          <div class="dyn-icon-wrap dyn-icon-wrap--pa-type-plate" aria-hidden="true">
+            <img class="dyn-pa-type-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-translate.svg" alt="">
+          </div>
+          <div class="dyn-row-main">
+            <div class="dyn-row-title cnHeadlineXsStrong">0310会议生成日程安排</div>
+            <div class="dyn-row-meta cnBodyS">725KB 翻译总结 2.25 pm</div>
+          </div>
+        </article>
+
+        <!-- 失败：缩略图 + 红色说明 + 重试 -->
+        <article class="dyn-row" data-status="failed">
+          <div class="dyn-icon-wrap">
+            <img class="dyn-thumb" src="assets/dyn-failed-thumb.png" alt="">
+          </div>
+          <div class="dyn-row-main">
+            <div class="dyn-row-title cnHeadlineXsStrong">IMG_44535.JPG</div>
+            <div class="dyn-row-meta cnBodyS is-error">传输失败</div>
+          </div>
+          <div class="dyn-actions-group">
+            <button type="button" class="dyn-row-action" aria-label="重试">
+              <span class="dyn-action-retry" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="task-delete-btn" aria-label="删除"></button>
+          </div>
+        </article>
+
+        <article class="dyn-row" data-status="completed">
+          <div class="dyn-icon-wrap dyn-icon-wrap--pa-type-plate" aria-hidden="true">
+            <img class="dyn-pa-type-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-type-image.svg" alt="">
+          </div>
+          <div class="dyn-row-main">
+            <div class="dyn-row-title cnHeadlineXsStrong">IMG_112233.JPG</div>
+            <div class="dyn-row-meta cnBodyS">2.5MB 文件 Mar 25 10:10 am</div>
+          </div>
+        </article>
+        <!-- 文档 / 链接 / 视频链接 类型图标 -->
+        <article class="dyn-row" data-status="completed">
+          <div class="dyn-icon-wrap dyn-icon-wrap--pa-type-plate" aria-hidden="true">
+            <img class="dyn-pa-type-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-type.svg" alt="">
+          </div>
+          <div class="dyn-row-main">
+            <div class="dyn-row-title cnHeadlineXsStrong">制作“AI前线”播客最新一期逐字稿</div>
+            <div class="dyn-row-meta cnBodyS">2.5MB 文件 Mar 25 10:10 am</div>
+          </div>
+        </article>
+
+        <article class="dyn-row" data-status="completed">
+          <div class="dyn-icon-wrap dyn-icon-wrap--pa-type-plate" aria-hidden="true">
+            <img class="dyn-pa-type-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-link-type.svg" alt="">
+          </div>
+          <div class="dyn-row-main">
+            <div class="dyn-row-title cnHeadlineXsStrong">https://www.bbc.com/news/articles/c78rdze8zVjo</div>
+            <div class="dyn-row-meta cnBodyS">13KB 外部链接 Mar 25 10:10 am</div>
+          </div>
+        </article>
+
+        <!--
+        <P>文字</P>
+        <P>文字</P>
+        <P>文字</P>
+        <P>文字</P>
+        <P>文字</P>
+        <P>文字</P>
+        <P>文字</P>
+        <P>文字</P>
+        <P>文字</P>
+        <P>文字</P>
+        <P>文字</P>
+        <P>文字</P>
+        <P>文字</P>
+      -->
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.filter-tab');
+      var rows = document.querySelectorAll('.dyn-row[data-status]');
+      var panel = document.getElementById('dynListPanel');
+
+      function setFilter(mode) {
+        tabs.forEach(function (tab) {
+          var active = tab.getAttribute('data-filter') === mode;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        rows.forEach(function (row) {
+          var st = row.getAttribute('data-status');
+          row.hidden = mode !== 'all' && st !== mode;
+        });
+        if (panel) {
+          var id = 'tabAll';
+          if (mode === 'processing') id = 'tabProcessing';
+          else if (mode === 'completed') id = 'tabCompleted';
+          else if (mode === 'failed') id = 'tabFailed';
+          panel.setAttribute('aria-labelledby', id);
+        }
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          setFilter(tab.getAttribute('data-filter'));
+        });
+      });
+
+      setFilter('all');
+    })();
+  </script>
+</body>
+</html>

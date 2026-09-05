@@ -1,0 +1,625 @@
+// 日程创建页面样式
+
+// 页面背景：设计稿指定渐变，规范中无完全匹配 token
+.container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(175.16deg, #e6e6e6 0.92%, #e6eae0 36.37%);
+  overflow: hidden;
+}
+
+// 背景遮罩（规范中无 30% 遮罩 token，保留原值）
+.backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+// 弹出面板
+.panel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: calc(100% - 20px);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(7.5px);
+  border: none;
+  border-radius: 40px 40px 0 0;
+  z-index: 2;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+// 头部
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-elements-l);
+  flex-shrink: 0;
+}
+
+.closeBtn,
+.submitBtn {
+  width: var(--size-icon-xl, 36px);
+  height: var(--size-icon-xl, 36px);
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:active {
+    opacity: 0.7;
+  }
+}
+
+.headerIcon {
+  width: 100%;
+  height: 100%;
+  display: block;
+  color: var(--text-primary);
+}
+
+.headerIconSvg {
+  display: block;
+}
+
+.rowArrow {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+
+.headerTitle {
+  color: var(--text-primary);
+  margin: 0;
+}
+
+// 表单内容 - 卡片间距与设计稿对齐，底部留 40px；隐藏滚动条、保留滚动
+.formContent {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 var(--space-elements-m) 40px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-s); // 12px 卡片间距
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE / Edge */
+
+  &::-webkit-scrollbar {
+    display: none; /* Chrome / Safari / Edge */
+  }
+}
+
+// 表单卡片 - 内边距与设计稿对齐（PA space-card-padding）
+.formCard {
+  background: var(--text-inverse);
+  border: 1px solid var(--divider-default);
+  border-radius: var(--radius-card);
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+}
+
+// 标题输入行
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.titleInput {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 20px;
+  line-height: 1.6;
+
+  &::placeholder {
+    color: var(--text-secondary);
+  }
+}
+
+// Icon 选择器
+.iconSelector {
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.iconWrapper {
+  width: 45px;
+  height: 45px;
+  background: var(--container-secondary);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scheduleIcon {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+}
+
+// 表单行 - 与设计稿 938-8705 对齐，16px 字号 × 1.5 行高 = 24px 最小高度
+.formRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+}
+
+// 列表标题 - 16px（不用 cnBodyM，避免被全局 14px 覆盖）
+.formLabel {
+  font-size: 16px !important;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.formValue {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xxs);
+}
+
+// 列表右侧内容 - 16px
+.formValueText {
+  font-size: 16px !important;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+.formValuePlaceholder {
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.formValueInput {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px !important;
+  font-weight: 400;
+  line-height: 1.5;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: var(--text-primary);
+  text-align: right;
+
+  &::placeholder {
+    color: var(--text-secondary);
+  }
+}
+
+// 分割线 - 列表项之间间距 16px
+.divider {
+  height: 0.5px;
+  background: var(--text-primary-disabled);
+  margin: var(--space-elements-m) 0; // 16px 上下
+}
+
+// 类型指示器
+.typeIndicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.typeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+}
+
+.typeText {
+  font-size: 16px !important;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+// 日程类型行可点击
+.formRow[role='button'] {
+  cursor: pointer;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+// 日程类型浮窗容器（相对定位，浮窗绝对定位于其下方）
+.typeRowWrapper {
+  position: relative;
+}
+
+// 「常规」右侧触发区（ref 用于点击外部关闭 + 弹窗定位参考）
+.typeTriggerValue {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xxs);
+}
+
+// 日程类型弹窗：从「常规」右下角弹出，宽 150px，高度自适应、无滚动条
+.typePopover {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: auto;
+  margin-top: var(--space-elements-xxs);
+  width: 150px;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  z-index: 10;
+  overflow: hidden;
+  transform-origin: right top;
+  animation: typePopoverAppear 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes typePopoverAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(-6px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.02) translateY(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+// 收回动画：与弹出相反，向「常规」右下角缩回
+.typePopoverExiting {
+  animation: typePopoverDisappear 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes typePopoverDisappear {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.02) translateY(-2px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.88) translateY(-6px);
+  }
+}
+
+.typePopoverList {
+  width: 100%;
+  padding: 0;
+}
+
+.typePopoverItem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-card-padding-left-right-s);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+
+// 日期时间组
+.dateTimeGroup {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+// 时间选择器
+.timeSelector {
+  display: flex;
+  align-items: center;
+
+  // 选中态：只改颜色，不加粗
+  &.active .timePill {
+    color: var(--text-bt-default);
+  }
+}
+
+.timePill {
+  font-size: 16px !important;
+  font-weight: 400;
+  line-height: 1.5;
+  background: rgba(43, 45, 40, 0.05); // 2B2D28 5%
+  border-radius: 12px; // 规范无 12px token
+  padding: var(--space-elements-xxs) var(--space-elements-s);
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: color 0.15s ease;
+
+  // 不做 hover/按下时的背景变化，只保留选中态文字高亮
+}
+
+.dateTimeGroup .timeSelector + .timeSelector {
+  margin-left: var(--space-elements-xs);
+}
+
+// 内联日历容器（保留兼容）
+.inlineCalendarWrapper {
+  overflow: hidden;
+  animation: smoothExpand 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  
+  // 覆盖日历边框
+  :global {
+    > div {
+      border: none !important;
+      background: transparent;
+    }
+  }
+}
+
+// 内联时间选择器容器（保留兼容）
+.inlineTimePickerWrapper {
+  overflow: hidden;
+  animation: timePickerExpand 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+// 统一的内联展开容器（日历/时间切换时不重复动画）
+.inlineExpandWrapper {
+  overflow: visible;
+  animation: smoothExpand 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  display: flex;
+  justify-content: center;
+  
+  :global {
+    // 覆盖日历边框
+    > div:first-child {
+      border: none !important;
+      background: transparent;
+    }
+    
+    // 覆盖 antd-mobile PickerView 样式
+    // 容器宽度 322px，选中条铺满；两列间距缩小
+    .adm-picker-view {
+      --height: 160px;
+      --item-height: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 16px !important; // 时间两列间距
+      width: 322px !important;
+    }
+    
+    .adm-picker-view-column {
+      font-family: 'Montserrat', MyCustomFontMontserrat, sans-serif;
+      flex: none !important;
+      width: 153px !important; // (322 - 16) / 2
+    }
+    
+    // 未选中项 - 按设计稿规范
+    .adm-picker-view-column-item {
+      font-family: 'Montserrat', MyCustomFontMontserrat, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+    
+    // 选中项 - 按设计稿规范
+    .adm-picker-view-column-item-active {
+      font-family: 'Montserrat', MyCustomFontMontserrat, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--text-primary);
+    }
+    
+    // 选中区域指示器 - 与日期/时间按钮一致：2B2D28 5%
+    .adm-picker-view-mask-middle {
+      background: rgba(43, 45, 40, 0.05) !important;
+      border-radius: var(--radius-image-m) !important;
+      border: none !important;
+      border-top: none !important;
+      border-bottom: none !important;
+    }
+  }
+}
+
+// 丝滑展开动画 - 日历
+@keyframes smoothExpand {
+  from {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    max-height: 320px;
+    transform: translateY(0);
+  }
+}
+
+// 丝滑展开动画 - 时间选择器
+@keyframes timePickerExpand {
+  from {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    max-height: 200px;
+    transform: translateY(0);
+  }
+}
+
+
+
+// AI 动态建议 - Icon 与标题同一行，摘要与 Icon 左对齐，Switch 垂直居中
+.aiSuggestionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-s);
+}
+
+.aiSuggestionLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.aiSuggestionTitleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xxs);
+}
+
+.aiSuggestionIcon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.aiSuggestionTitle {
+  font-size: 16px !important;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.aiSuggestionDesc {
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.4;
+  font-size: 12px;
+  text-align: left;
+}
+
+// 自定义 Switch - 外部圆角 8px，内部 5px，宽 44 高 24
+.toggle {
+  flex-shrink: 0;
+  width: 44px;
+  height: 24px;
+  border: none;
+  padding: 0;
+  border-radius: 8px;
+  background: var(--container-secondary);
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-bt-default);
+    outline-offset: 2px;
+  }
+}
+
+.toggleOn {
+  background: #CFB258;
+}
+
+.toggleThumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: var(--text-inverse);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.toggleOn .toggleThumb {
+  transform: translateX(20px); /* 16px 滑块 + 4px 右间距 = 20px，右侧留 4px */
+}
+
+// 备注区域
+.noteSection {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.noteInput {
+  font-size: 16px !important;
+  font-weight: 400;
+  line-height: 1.5;
+  border: none;
+  background: transparent;
+  outline: none;
+  resize: none;
+  min-height: 21px;
+  color: var(--text-primary);
+
+  &::placeholder {
+    color: var(--text-secondary);
+  }
+}
+
+// 添加附件按钮 - 按 Figma 749-4773：背景 2B2D28 5%，无描边、小圆角
+.addAttachmentBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-elements-xxs) var(--space-elements-s);
+  min-height: 34px;
+  background: rgba(43, 45, 40, 0.05);
+  border: none;
+  border-radius: var(--radius-image-m);
+  cursor: pointer;
+  width: fit-content;
+
+  &:active {
+    background: var(--container-bs-press);
+  }
+}
+
+.addAttachmentIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.addAttachmentText {
+  color: var(--text-primary);
+}

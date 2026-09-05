@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识加工状态 · Bottom Sheet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    p, h1, h2, h3, h4, h5, h6 {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    :root {
+      --iconPrimary: #2B2D28;
+      --textPrimary: #2B2D28;
+      --textTitle: #2B2D28;
+      --textInverse: #FFFFFF;
+      --textSecondary: #2B2D2880;
+      --textErrorDefault: #EF2727;
+      --textBtDefault: #997B1B;
+      --containerPrimary: #FFFFFF;
+      --containerSecondary: #2B2D280D;
+      --containerBtWeakDefault: #D7E2F9;
+      --dividerList: #2B2D281A;
+      --Background: #F4F4F4;
+      --radiusSheet: 20px;
+      --radiusCard: 16px;
+      --radiusInCard: 10px;
+      --spaceElementXxs: 4px;
+      --spaceElementsXs: 8px;
+      --spaceElementsM: 16px;
+      --spaceElementsL: 20px;
+      --spaceElementsXl: 24px;
+      --spaceCardPaddingUpdownS: 20px;
+      --spaceCardPaddingLeftRightS: 20px;
+      --sizeIconM: 24px;
+      --sizeComphXxs: 20px;
+    }
+
+    .cnHeadlineXsStrong { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .cnBodyS { font-size: 12px; font-weight: 400; line-height: 1.3; }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--containerPrimary);
+      font-family: 'Montserrat', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--textPrimary);
+    }
+
+    /* 底部浮层：固定吸附预览区底部 */
+    .bottom-sheet-overlay {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 402px;
+      height: 874px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+      background: var(--Background);
+    }
+
+    .bottom-sheet-overlay.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .device-frame {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .device-frame-spacer {
+      flex: 1;
+      min-height: var(--spaceElementsM);
+    }
+
+    .status-cards-column {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsM);
+      margin: var(--spaceElementsL) 0;
+    }
+
+    /* 顶部状态卡片：与 bottom-sheet 头部行结构一致 */
+    .status-display-card {
+      flex-shrink: 0;
+      margin: 0;
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      background-color: var(--containerPrimary);
+      border-radius: var(--radiusCard);
+      box-shadow: 0 2px 12px rgba(43, 45, 40, 0.06);
+    }
+
+    .status-display-card .bottom-sheet-header {
+      cursor: default;
+    }
+
+    .status-display-card .bottom-sheet-chevron {
+      transform: rotate(0deg);
+    }
+
+    .bottom-sheet {
+      flex-shrink: 0;
+      width: 100%;
+      background-color: var(--containerPrimary);
+      border-radius: var(--radiusSheet) var(--radiusSheet) 0 0;
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      box-shadow: 0 -4px 20px rgba(43, 45, 40, 0.08);
+      transform: translateY(100%);
+      transition: transform 0.25s ease;
+    }
+
+    .bottom-sheet-overlay.is-visible .bottom-sheet {
+      transform: translateY(0);
+    }
+
+    .bottom-sheet-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsM);
+    }
+
+    .bottom-sheet-icon-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--spaceElementsXs);
+      background-color: var(--containerSecondary);
+      border-radius: var(--radiusInCard);
+      flex-shrink: 0;
+    }
+
+    .bottom-sheet-icon {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+
+    .bottom-sheet-text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementXxs);
+    }
+
+    .bottom-sheet-title {
+      color: var(--textTitle);
+    }
+
+    .bottom-sheet-subtitle {
+      color: var(--textSecondary);
+    }
+
+    .bottom-sheet-subtitle.status-error {
+      color: var(--textErrorDefault);
+    }
+
+    .bottom-sheet-subtitle.subtitle-status-bt {
+      color: var(--textBtDefault);
+    }
+
+    .bottom-sheet-header {
+      cursor: pointer;
+    }
+
+    .bottom-sheet-chevron {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      flex-shrink: 0;
+      background-color: var(--iconPrimary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-arraw.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-arraw.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      transform: rotate(-90deg);
+      transition: transform 0.25s ease;
+    }
+
+    .bottom-sheet.is-expanded .bottom-sheet-chevron {
+      transform: rotate(90deg);
+    }
+
+    .bottom-sheet-detail {
+      max-height: 0;
+      margin-top: 0;
+      padding-top: 0;
+      overflow: hidden;
+      border-top: 0.5px solid transparent;
+      transition: max-height 0.25s ease, margin-top 0.25s ease, padding-top 0.25s ease, border-color 0.25s ease;
+    }
+
+    .bottom-sheet.is-expanded .bottom-sheet-detail {
+      max-height: 480px;
+      margin-top: var(--spaceElementsL);
+      padding-top: var(--spaceElementsL);
+      border-top-color: var(--dividerList);
+    }
+
+    .bottom-sheet-stepper {
+      display: flex;
+      flex-direction: column;
+      padding-left: 8px;
+    }
+
+    .bottom-sheet-step {
+      display: flex;
+      gap: var(--spaceElementsL);
+      padding: var(--spaceElementsXs) 0;
+    }
+
+    .bottom-sheet-step:last-child {
+      border-bottom: none;
+    }
+
+    .bottom-sheet-step-indicator {
+      flex-shrink: 0;
+      width: var(--spaceElementsXl);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      top: 6px;
+    }
+
+    .bottom-sheet-step-indicator::before {
+      content: '';
+      position: absolute;
+      top: 12px;
+      bottom: calc(-1 * var(--spaceElementsM));
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      background-color: var(--containerBtWeakDefault);
+    }
+
+    .bottom-sheet-step:last-child .bottom-sheet-step-indicator::before {
+      display: none;
+    }
+
+    .bottom-sheet-step-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--textBtDefault);
+      position: relative;
+      z-index: 1;
+    }
+
+    .bottom-sheet-step-dot.pending {
+      background-color: var(--textSecondary);
+    }
+
+    @keyframes bottom-sheet-loading-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .bottom-sheet-step-dot.active {
+      width: var(--sizeComphXxs);
+      height: var(--sizeComphXxs);
+      background-color: var(--textErrorDefault);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bottom-sheet-step-dot.active .step-check-icon {
+      display: block;
+      width: 12px;
+      height: 12px;
+      background-color: var(--textInverse);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-warning.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-warning.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .bottom-sheet-step-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementXxs);
+    }
+
+    .bottom-sheet-step-title {
+      color: var(--textPrimary);
+    }
+
+    .bottom-sheet-step-subtitle {
+      color: var(--textSecondary);
+    }
+
+    .bottom-sheet-step.active .bottom-sheet-step-title {
+      color: var(--textPrimary);
+    }
+
+    .bottom-sheet-step.active .bottom-sheet-step-subtitle {
+      color: var(--textSecondary);
+      opacity: 0.8;
+    }
+
+    .bottom-sheet-step.pending .bottom-sheet-step-title,
+    .bottom-sheet-step.pending .bottom-sheet-step-subtitle {
+      color: var(--textSecondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="bottom-sheet-overlay is-visible" id="bottomSheetOverlay">
+    <div class="device-frame">
+      <div class="status-cards-column">
+        <div class="status-display-card" aria-label="加工状态摘要">
+          <div class="bottom-sheet-row bottom-sheet-header">
+            <div class="bottom-sheet-icon-wrap">
+              <img class="bottom-sheet-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-folder.svg" alt="文档">
+            </div>
+            <div class="bottom-sheet-text">
+              <div class="bottom-sheet-title cnHeadlineXsStrong">已完成</div>
+              <div class="bottom-sheet-subtitle status-error cnBodyS">5 个项目已完成，1 个项目传输失败</div>
+            </div>
+            <div class="bottom-sheet-chevron"></div>
+          </div>
+        </div>
+        <div class="status-display-card" aria-label="加工状态摘要">
+          <div class="bottom-sheet-row bottom-sheet-header">
+            <div class="bottom-sheet-icon-wrap">
+              <img class="bottom-sheet-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-folder.svg" alt="文档">
+            </div>
+            <div class="bottom-sheet-text">
+              <div class="bottom-sheet-title cnHeadlineXsStrong">已完成</div>
+              <div class="bottom-sheet-subtitle subtitle-status-bt cnBodyS">6 个项目均已完成</div>
+            </div>
+            <div class="bottom-sheet-chevron"></div>
+          </div>
+        </div>
+        <div class="status-display-card" aria-label="加工状态摘要">
+          <div class="bottom-sheet-row bottom-sheet-header">
+            <div class="bottom-sheet-icon-wrap">
+              <img class="bottom-sheet-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-folder.svg" alt="文档">
+            </div>
+            <div class="bottom-sheet-text">
+              <div class="bottom-sheet-title cnHeadlineXsStrong">430 翻译智能体相关需求</div>
+              <div class="bottom-sheet-subtitle cnBodyS">共3 / 6个项目，正在处理中...</div>
+            </div>
+            <div class="bottom-sheet-chevron"></div>
+          </div>
+        </div>
+      </div>
+      <div class="device-frame-spacer" aria-hidden="true"></div>
+      <div class="bottom-sheet is-expanded" id="bottomSheet">
+      <div class="bottom-sheet-row bottom-sheet-header" id="bottomSheetHeader">
+        <div class="bottom-sheet-icon-wrap">
+          <img class="bottom-sheet-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-file-type-pdf.svg" alt="文档">
+        </div>
+        <div class="bottom-sheet-text">
+          <div class="bottom-sheet-title cnHeadlineXsStrong">430 MVP相关需求</div>
+          <div class="bottom-sheet-subtitle status-error cnBodyS">传输失败</div>
+        </div>
+        <div class="bottom-sheet-chevron"></div>
+      </div>
+      <div class="bottom-sheet-detail">
+        <div class="bottom-sheet-stepper">
+          <div class="bottom-sheet-step">
+            <div class="bottom-sheet-step-indicator">
+              <div class="bottom-sheet-step-dot"></div>
+            </div>
+            <div class="bottom-sheet-step-content">
+              <div class="bottom-sheet-step-title cnHeadlineXsStrong">将文件保存至您的云空间</div>
+              <div class="bottom-sheet-step-subtitle cnBodyS">保存后自动开始解析</div>
+            </div>
+          </div>
+          <div class="bottom-sheet-step">
+            <div class="bottom-sheet-step-indicator">
+              <div class="bottom-sheet-step-dot"></div>
+            </div>
+            <div class="bottom-sheet-step-content">
+              <div class="bottom-sheet-step-title cnHeadlineXsStrong">读取文档内容</div>
+              <div class="bottom-sheet-step-subtitle cnBodyS">我已收到文件，正在理解内容</div>
+            </div>
+          </div>
+          <div class="bottom-sheet-step">
+            <div class="bottom-sheet-step-indicator">
+              <div class="bottom-sheet-step-dot"></div>
+            </div>
+            <div class="bottom-sheet-step-content">
+              <div class="bottom-sheet-step-title cnHeadlineXsStrong">知识碎片提取</div>
+              <div class="bottom-sheet-step-subtitle cnBodyS">我已理解内容，正在进行内容切片</div>
+            </div>
+          </div>
+          <div class="bottom-sheet-step active">
+            <div class="bottom-sheet-step-indicator">
+              <div class="bottom-sheet-step-dot active"><span class="step-check-icon"></span></div>
+            </div>
+            <div class="bottom-sheet-step-content">
+              <div class="bottom-sheet-step-title cnHeadlineXsStrong">聚合脉络</div>
+              <div class="bottom-sheet-step-subtitle cnBodyS">我已经完成知识切片，正在为聚合脉络</div>
+            </div>
+          </div>
+          <div class="bottom-sheet-step pending">
+            <div class="bottom-sheet-step-indicator">
+              <div class="bottom-sheet-step-dot pending"></div>
+            </div>
+            <div class="bottom-sheet-step-content">
+              <div class="bottom-sheet-step-title cnHeadlineXsStrong">输出知识库</div>
+              <div class="bottom-sheet-step-subtitle cnBodyS">我已经完成脉络聚合，正在关联知识库</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const bottomSheet = document.getElementById('bottomSheet');
+    const bottomSheetHeader = document.getElementById('bottomSheetHeader');
+    if (bottomSheetHeader && bottomSheet) {
+      bottomSheetHeader.addEventListener('click', (e) => {
+        e.stopPropagation();
+        bottomSheet.classList.toggle('is-expanded');
+      });
+    }
+  </script>
+</body>
+</html>

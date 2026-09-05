@@ -1,0 +1,606 @@
+/* 与 global.less body、k04 知识页一致；表单控件默认常为系统字体，需 inherit */
+@project-font-stack: var(--font-montserrat-name), var(--font-notosanssc-name), 'Montserrat', 'Noto Sans SC', sans-serif;
+
+:global(::-webkit-scrollbar) {
+  width: var(--space-elements-min);
+  background: transparent;
+}
+
+.active {
+}
+
+.pending {
+}
+
+.is-expanded {
+}
+
+.is-visible {
+}
+
+.is-active {
+}
+
+.is-processing {
+}
+
+.is-completed {
+}
+
+.card-container {
+  width: 100%;
+  max-width: 402px;
+  min-height: 874px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  flex: 1 1 auto !important;
+  min-height: 0;
+  background-color: var(--background);
+  border: 1px solid var(--border-weak-default);
+  overflow-x: clip;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+  font-family: @project-font-stack;
+  /** 弹层挂在本页根节点时，为 cqh 提供「预览尺寸」锚点（与 MobilePreview `.deviceContent` 一致） */
+  container-type: size;
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+  }
+
+  :global(#hojo-header) {
+    flex-shrink: 0;
+  }
+}
+
+/** HojoPopup 可能挂到 workbench 等非 body 链路上 */
+.knowledgePopupFont {
+  font-family: @project-font-stack;
+
+  /*
+   * 弹窗整体最高为「预览区」高度的 80%：cqh 相对最近的 `container-type: size` 祖先
+   * （工作台内为 MobilePreview `.deviceContent`；独立打开时为 `.card-container`）。
+   * 见 src/components/feature/MobilePreview/index.module.less `.deviceFrame:not(.deviceFrameFullscreen) > .deviceContent`
+   */
+  :global([class*='customerPopupContainer']) {
+    max-height: 80%;
+    max-height: 80cqh;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    box-sizing: border-box;
+  }
+
+  :global([class*='contentWrapper']) {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+  }
+}
+
+.card-container-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* nav-more 在 HojoHeader rightContent 内，用 flex 对齐 */
+.nav-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  min-width: 32px;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 16px;
+  background-color: transparent;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.nav-more.is-expanded {
+  background-color: var(--container-secondary);
+  padding: 0 12px 0 8px;
+  gap: 4px;
+}
+
+.nav-more.is-processing {
+  background: linear-gradient(
+    120deg,
+    var(--container-secondary) 25%,
+    color-mix(in srgb, var(--text-bt-default) 20%, transparent) 50%,
+    var(--container-secondary) 75%
+  );
+  background-size: 200% 100%;
+  animation: processing-shimmer 1.5s infinite linear;
+}
+
+.nav-more.is-processing:not(.is-expanded) {
+  width: 32px;
+  padding: 0;
+  gap: 0;
+}
+
+@keyframes processing-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.nav-more-icon {
+  width: 24px;
+  height: 24px;
+  background-color: var(--icon-primary);
+  mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-kg-s.svg');
+  -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-kg-s.svg');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  flex-shrink: 0;
+}
+
+.nav-more-label {
+  color: var(--text-primary);
+  max-width: 0;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+}
+
+/* 上限随视口收缩，避免长文案（如法/西）被裁切；展开动画仍用 max-width 过渡 */
+.nav-more.is-expanded .nav-more-label {
+  max-width: min(14rem, calc(100vw - 148px));
+  opacity: 1;
+}
+
+.nav-more.is-completed {
+  background-color: var(--container-secondary);
+  padding: 0 10px 0 8px;
+  gap: 2px;
+}
+
+.nav-more.is-completed .nav-more-icon {
+  background-color: var(--icon-primary);
+  width: 20px;
+  height: 20px;
+}
+
+.nav-more.is-completed .nav-more-label {
+  color: var(--text-primary);
+  max-width: 40px;
+  opacity: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.open-modal-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-comph-wm);
+  padding: 0 var(--space-elements-xl);
+  background-color: var(--container-bp-default);
+  color: var(--text-inverse);
+  border-radius: var(--radius-comp1);
+  cursor: pointer;
+  border: none;
+}
+
+.open-modal-btn:hover {
+  opacity: 0.9;
+}
+
+.upload-popup-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(43, 45, 40, 0.4);
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.upload-popup-overlay.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.upload-popup-sheet {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  background-color: var(--container-primary);
+  padding: 12px var(--space-card-padding-left-right-s) var(--space-card-padding-updown-s) ;
+}
+
+/* 任务卡片：包裹 task-item-header 与 modal-stepper */
+.upload-popup-sheet .task-item-card {
+  border: 1px solid var(--border-weak-default);
+  border-radius: var(--radius-in-card);
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+  overflow: hidden;
+}
+
+.upload-popup-sheet .modal-tabs {
+  display: flex;
+  background-color: var(--container-secondary);
+  border-radius: var(--radius-comp0);
+  margin-bottom: var(--space-elements-l);
+  /* 选中态深色底相对轨道四面内缩 4px */
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+.upload-popup-sheet .modal-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--size-button-xs) - 8px);
+  border-radius: var(--radius-comp0);
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.upload-popup-sheet .modal-tab.active {
+  background-color: var(--container-bp-default);
+  color: var(--text-inverse);
+}
+
+.upload-popup-sheet .tab-panel {
+  display: none;
+}
+
+.upload-popup-sheet .tab-panel.is-active {
+  display: block;
+}
+
+/* 已完成：仅头部卡片，去掉头部分割线（下方无 stepper） */
+.upload-popup-sheet .task-item-card--header-only .task-item-header {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.upload-popup-sheet .task-item-card--header-only .task-item-status {
+  color: var(--text-bt-default);
+}
+
+.upload-popup-sheet .task-item-card--header-only .task-item-status.task-item-status--error {
+  color: var(--text-error-default);
+}
+
+/* 知识采集内容 - 任务项头部 */
+.upload-popup-sheet .task-item-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-s);
+  padding-bottom: var(--space-elements-m);
+  border-bottom: 0.5px solid var(--divider-list);
+}
+
+/* 折叠状态：不显示分割线 */
+.upload-popup-sheet:not(.is-expanded) .task-item-header {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.upload-popup-sheet .task-item-icon-wrap {
+  width: var(--size-comph-wm);
+  height: var(--size-comph-wm);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--container-secondary);
+  border-radius: var(--radius-in-card);
+}
+
+.upload-popup-sheet .task-item-icon-wrap img {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  object-fit: contain;
+}
+
+.upload-popup-sheet .task-item-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xxs);
+}
+
+.upload-popup-sheet .task-item-title {
+  color: var(--text-title);
+}
+
+.upload-popup-sheet .task-item-status {
+  color: var(--text-secondary);
+}
+
+.upload-popup-sheet .task-item-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  flex-shrink: 0;
+}
+
+/* 停止按钮：20×20 圆形容器，中心方块与原先 24px 版等比 */
+.upload-popup-sheet .task-stop-btn {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--container-bp-default);
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+.upload-popup-sheet .task-stop-btn::after {
+  content: '';
+  width: calc(20px * 8 / 24);
+  height: calc(20px * 8 / 24);
+  background-color: var(--text-inverse);
+  border-radius: calc(2px * 20 / 24);
+}
+
+/* 排队中任务行（无 border-bottom，无 stepper） */
+.upload-popup-sheet .task-item-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-s);
+}
+
+/* 删除图标：24px 全圆背景 + system-close 图标 */
+.upload-popup-sheet .task-delete-btn {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  flex-shrink: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--container-secondary);
+  position: relative;
+}
+
+.upload-popup-sheet .task-delete-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  background-color: var(--icon-primary);
+  mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+  -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+/* 任务卡片列表容器：三个卡片间距一致 */
+.upload-popup-sheet .task-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-s);
+}
+
+/* 展开箭头：外层 24×24，箭头图标 16×16 居中 */
+.upload-popup-sheet .task-chevron {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  flex-shrink: 0;
+  background-color: var(--icon-primary);
+  mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-arraw.svg');
+  -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-arraw.svg');
+  mask-size: 16px 16px;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: 16px 16px;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  transform: rotate(90deg);
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.upload-popup-sheet.is-expanded .task-chevron {
+  transform: rotate(-90deg);
+}
+
+/* 已完成列表：箭头仅装饰，固定 0° */
+.upload-popup-sheet .task-chevron--static {
+  transform: rotate(0deg);
+  cursor: default;
+  pointer-events: none;
+  transition: none;
+}
+
+.upload-popup-sheet.is-expanded .task-chevron--static {
+  transform: rotate(0deg);
+}
+
+.upload-popup-sheet .task-item-action-icon {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  flex-shrink: 0;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+/* 知识采集内容 - 进度步骤条 */
+.upload-popup-sheet .modal-stepper {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease;
+}
+
+.upload-popup-sheet.is-expanded .modal-stepper {
+  max-height: 560px;
+  padding-top: var(--space-elements-l);
+}
+
+.upload-popup-sheet .modal-stepper-inner {
+  display: flex;
+  flex-direction: column;
+  padding-left: 8px;
+}
+
+.upload-popup-sheet .modal-step {
+  display: flex;
+  gap: var(--space-elements-l);
+  padding: var(--space-elements-xs) 0;
+}
+
+.upload-popup-sheet .modal-step-indicator {
+  flex-shrink: 0;
+  width: var(--space-elements-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  top: 6px;
+}
+
+.upload-popup-sheet .modal-step-indicator::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: calc(-1 * var(--space-elements-m));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  background-color: var(--container-bt-weak-default);
+}
+
+.upload-popup-sheet .modal-step:last-child .modal-step-indicator::before {
+  display: none;
+}
+
+.upload-popup-sheet .modal-step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--text-bt-default);
+  position: relative;
+  z-index: 1;
+}
+
+.upload-popup-sheet .modal-step-dot.pending {
+  width: 16px;
+  height: 16px;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-loading.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  animation: modal-loading-spin 1s linear infinite;
+}
+
+@keyframes modal-loading-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.upload-popup-sheet .modal-step-dot.active {
+  width: var(--size-comph-xxs);
+  height: var(--size-comph-xxs);
+  background-color: var(--text-bt-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-popup-sheet .modal-step-dot.active .step-check-icon {
+  display: block;
+  width: 10px;
+  height: 8px;
+  background-color: var(--text-inverse);
+  mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-success.svg');
+  -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-success.svg');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+.upload-popup-sheet .modal-step-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xxs);
+}
+
+.upload-popup-sheet .modal-step-title {
+  color: var(--text-primary);
+}
+
+.upload-popup-sheet .modal-step-subtitle {
+  color: var(--text-secondary);
+}
+
+.upload-popup-sheet .modal-step.active .modal-step-title {
+  color: var(--text-bt-default);
+}
+
+.upload-popup-sheet .modal-step.pending .modal-step-title,
+.upload-popup-sheet .modal-step.pending .modal-step-subtitle {
+  color: var(--text-secondary);
+}
+

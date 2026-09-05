@@ -1,0 +1,401 @@
+/* c04 我的反馈 — HTML 转页面；Token kebab-case；状态栏由 MobilePreview 承接 */
+
+@project-font-stack: var(--font-montserrat-name), var(--font-notosanssc-name), 'Montserrat', 'Noto Sans SC', sans-serif;
+@oss-design: 'https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design';
+@oss-icon-pa: '@{oss-design}/hojo-pa/icons';
+
+.pageRoot {
+  width: 100%;
+  max-width: 402px;
+  margin: 0 auto;
+  position: relative;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background-color: var(--background);
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  border: 1px solid var(--border-weak-default);
+  overflow-x: clip;
+  box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+  font-family: @project-font-stack;
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+  }
+
+  :global(#hojo-header) {
+    flex-shrink: 0;
+  }
+}
+
+.scrollContent {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: clip;
+  padding: var(--space-elements-m) var(--space-elements-l) 110px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-s);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.feedbackCard {
+  background-color: var(--container-primary);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-weak-default);
+  padding: var(--space-elements-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-s);
+}
+
+.feedbackCardInteractive {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  width: 100%;
+  text-align: left;
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--container-bp-default);
+    outline-offset: 2px;
+  }
+}
+
+.feedbackCardModal {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+.feedbackCardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-elements-s);
+}
+
+.feedbackTitleWrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-element-xxs);
+}
+
+.feedbackTime {
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.statusTagDefault,
+.statusTagType {
+  height: var(--size-comph-xxs);
+  padding: var(--space-elements-min) var(--space-card-padding-left-right-xxs);
+  border-radius: var(--radius-comp2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.statusTagDefault {
+  background-color: var(--container-secondary);
+  color: var(--text-secondary);
+}
+
+.statusTagType {
+  border: 1px solid var(--border-bt-weak-default);
+  background-color: var(--container-bt-weak-default);
+  color: var(--text-bt-default);
+}
+
+.feedbackBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xs);
+}
+
+.feedbackDivider {
+  width: 100%;
+  height: 0.5px;
+  background-color: var(--divider-list);
+  border: none;
+  margin: 0;
+}
+
+.feedbackBlockTitle {
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.feedbackBlockHeading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+}
+
+.feedbackPrefixAvatar {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.feedbackPrefixAvatarUser {
+  border-radius: 50%;
+  background-color: var(--container-secondary);
+  object-fit: cover;
+}
+
+.feedbackPrefixAvatarLogo {
+  box-sizing: border-box;
+  padding: 2px;
+  border-radius: 0;
+  object-fit: contain;
+  object-position: center;
+}
+
+.feedbackBlockContent {
+  color: var(--text-primary);
+  word-break: break-word;
+  margin: 0;
+}
+
+.feedbackBlockContentList {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  line-clamp: 3;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.contactWrap {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  padding: var(--space-elements-s) var(--space-elements-l) var(--space-elements-l);
+  background: var(--background);
+  flex-shrink: 0;
+}
+
+.contactBtn {
+  width: 100%;
+  height: var(--size-comph-s);
+  border: none;
+  border-radius: var(--radius-comp1);
+  background-color: var(--container-bp-default);
+  color: var(--text-inverse);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* —— HojoPopup 内部弹层（与 k01 / c06 / k04-detail 同源）—— */
+
+.uploadSheetHojoPopupBody {
+  :global {
+    div[class*='customerPopupContainer'] > div:first-child {
+      padding: 20px 20px 0;
+      box-sizing: border-box;
+      height: 56px;
+      min-height: 56px;
+    }
+
+    div[class*='fullWidth']:not([class*='fitContainer'])
+      div[class*='customerPopupContainer']
+      > div[class*='contentWrapper'] {
+      max-height: calc(95vh - var(--safe-area-inset-bottom) - 56px);
+    }
+  }
+
+  .closeBtnSurface {
+    background: var(--container-secondary);
+  }
+}
+
+.sheetPopupBody {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+}
+
+.actionPopupSheet {
+  width: 100%;
+  max-height: 85vh;
+  background-color: var(--container-primary);
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.detailPopupSheet {
+  padding-top: var(--space-elements-l);
+}
+
+.actionPopupBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: clip;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.actionPopupFooter {
+  flex-shrink: 0;
+  margin-top: var(--space-elements-s);
+  padding-top: var(--space-elements-s);
+  border-top: 0.5px solid var(--divider-list);
+  text-align: center;
+}
+
+.sheetPopupAction {
+  color: var(--text-bt-default);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text-bt-default);
+    outline-offset: 2px;
+    border-radius: var(--radius-comp2);
+  }
+}
+
+.contactTextarea {
+  width: 100%;
+  min-height: 150px;
+  resize: none;
+  border: none;
+  border-radius: var(--radius-comp1);
+  background-color: var(--container-secondary);
+  padding: var(--space-card-padding-left-right-xs);
+  outline: none;
+  color: var(--text-primary);
+  box-sizing: border-box;
+
+  &::placeholder {
+    color: var(--text-primary-disabled);
+  }
+}
+
+.contactEmailRow {
+  margin-top: var(--space-elements-m);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-element-xxs);
+}
+
+.popoverIcon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    display: block;
+  }
+}
+
+.contactEmailCopy {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  -webkit-tap-highlight-color: transparent;
+
+  .popoverIcon img {
+    width: 10px;
+    height: 10px;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text-bt-default);
+    outline-offset: 2px;
+    border-radius: var(--radius-comp2);
+  }
+}
+
+.btnFull {
+  width: 100%;
+}
+
+.btnSmallPrimary {
+  height: var(--size-comph-s);
+  min-width: var(--size-comph-w-xl);
+  padding: var(--space-elements-min) var(--space-card-padding-xms);
+  background-color: var(--container-bp-default);
+  color: var(--text-inverse);
+  border-radius: var(--radius-comp1);
+}
+
+.btnSmallDisabled {
+  height: var(--size-comph-s);
+  min-width: var(--size-comph-w-xl);
+  padding: var(--space-elements-min) var(--space-card-padding-xms);
+  background-color: var(--container-secondary);
+  color: var(--text-primary-disabled);
+  border-radius: var(--radius-comp1);
+  cursor: not-allowed;
+}
+
+.sheetSubmit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--space-elements-l);
+  border: none;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+
+  &:active:not(:disabled) {
+    opacity: 0.85;
+  }
+}

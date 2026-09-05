@@ -1,0 +1,63 @@
+.container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  overflow: hidden;
+  box-sizing: border-box;
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+}
+
+/* Figma 3079:17166：与导出邮箱 / 删除中同系底图（402×402） */
+.decorBottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 402px;
+  margin-left: auto;
+  margin-right: auto;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.decorBottomImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  vertical-align: top;
+}
+
+.main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* 顶栏已含 safe-area；稿面图标区约距导航底 102px → m*6 + xxxs + xxs */
+  padding-top: calc(var(--space-elements-m) * 6 + var(--space-elements-xxxs) + var(--space-elements-xxs));
+  padding-left: var(--space-elements-l);
+  padding-right: var(--space-elements-l);
+  padding-bottom: var(--space-elements-xl);
+  box-sizing: border-box;
+}
+
+.headline {
+  margin: var(--space-elements-l) 0 var(--space-elements-s);
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  margin: 0;
+  text-align: center;
+  color: var(--text-secondary);
+  max-width: calc(var(--space-elements-l) * 16 + var(--space-elements-xs));
+  line-height: 1.3;
+}

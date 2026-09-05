@@ -1,0 +1,461 @@
+// Calendar 组件样式 - 使用设计规范 Token
+
+// ==================== 整体容器 ====================
+.calendarContainer {
+  width:100%;
+  background: white;
+}
+
+// ==================== 自定义头部 ====================
+.customHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-elements-s);
+  margin-bottom: var(--space-elements-xs);
+}
+
+.yearMonthLabel {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  
+  &:hover {
+    opacity: 0.7;
+  }
+  
+  &:active {
+    opacity: 0.5;
+  }
+}
+
+
+.dropdownIconOpen {
+  transform: rotate(90deg);
+}
+
+.navButtons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+}
+
+// ==================== 年月滚轮选择器 ====================
+.yearMonthPicker {
+  padding: var(--space-elements-xs) 0;
+  display: flex;
+  justify-content: center;
+  
+  :global {
+    // 使用更高优先级覆盖外部样式，灰色背景 322px 不变，只缩小年与月两列间距
+    .adm-picker-view.adm-picker-view {
+      --height:338px;
+      --item-height: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 4px ;
+      width: 322px
+    }
+    
+    .adm-picker-view .adm-picker-view-column {
+      flex: none;
+      width: 159px;
+    }
+    
+    // 修复 @use-gesture 的 touch-action 警告
+    .adm-picker-view-column-wheel {
+      touch-action: none;
+    }
+    
+    .adm-picker-view .adm-picker-view-column-item {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--text-secondary, rgba(43, 45, 40, 0.5));
+      padding-left: 0;
+      padding-right: 0;
+      // 防止文字被截断
+      overflow: visible;
+      text-overflow: clip;
+      white-space: nowrap;
+    }
+    
+    .adm-picker-view .adm-picker-view-column-item-active {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--text-primary, #2b2d28);
+      padding-left: 0;
+      padding-right: 0;
+      // 防止文字被截断
+      overflow: visible;
+      text-overflow: clip;
+      white-space: nowrap;
+    }
+    
+    // 防止 label 被截断，去掉左右留白
+    .adm-picker-view .adm-picker-view-column-item-label {
+      overflow: visible;
+      text-overflow: clip;
+      white-space: nowrap;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    
+    // 选中区域指示器 - 圆角矩形背景铺满整行
+    .adm-picker-view .adm-picker-view-mask-middle {
+      background: rgba(43, 45, 40, 0.05);
+      border-radius: 10px;
+      border: none;
+    }
+  }
+}
+
+// ==================== 主容器 ====================
+.calendar {
+  background: transparent;
+  border-radius: 0;
+  border: none;
+  width: 100%;
+}
+
+// 星期和日期网格居中
+.weekdays,
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+
+.weekday,
+.day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// 隐藏默认月份标题（使用自定义头部）
+.monthCaptionHidden {
+  display: none;
+}
+
+// 隐藏默认导航（使用自定义头部）
+.navHidden {
+  display: none ;
+}
+
+// 有下拉选择器时的样式调整
+.hasDropdown {
+  .captionLabel {
+    display: none; // 隐藏默认标签，使用下拉选择器
+  }
+}
+
+// ==================== 月份容器 ====================
+.months {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+  width: 100%;
+  position: relative;
+}
+
+.month {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-s);
+  width: 100%;
+  height: 100%;
+}
+
+// 月份标题行：左侧年月 + 右侧导航按钮
+.monthCaption {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-elements-s); // 补偿日历容器的负 margin，使年月与"开始"对齐
+  position: relative;
+  padding-right: 80px; // 为右侧的 nav 留出空间
+}
+
+// 标题标签 - cnHeadlineMsStrong (16px/700)
+.captionLabel {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-bt-default);
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xxs);
+  cursor: pointer;
+  
+  &::after {
+    content: '';
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid var(--text-bt-default);
+    margin-left: var(--space-elements-xxs);
+  }
+}
+
+// ==================== 导航按钮 ====================
+.nav {
+  position: absolute;
+  top: 0;
+  right: var(--space-elements-s); // 补偿日历容器的负 margin
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  height: var(--size-comph-xs);
+  z-index: 10;
+}
+
+.navButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-comph-xs);
+  height: var(--size-comph-xs);
+  background: transparent;
+  border: 1px solid var(--divider-default);
+  border-radius: var(--radius-image-m);
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+
+  &:hover {
+    background: var(--container-bt-weak-default);
+    color: var(--text-bt-default);
+    border-color: var(--text-bt-default);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    &:hover {
+      background: transparent;
+      border-color: var(--divider-default);
+    }
+  }
+}
+
+.chevronIcon {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  color: inherit;
+}
+
+// ==================== 下拉选择器容器 ====================
+.dropdowns {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: relative;
+}
+
+.dropdownRoot {
+  position: relative;
+}
+
+// 下拉选择器 - cnHeadlineMsStrong (16px/700)
+.dropdown {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: var(--space-elements-xxs) 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  // option 使用 cnBodyM (14px/400)
+  option {
+    padding: var(--space-elements-xs);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-primary);
+  }
+}
+
+// 年份下拉
+.yearsDropdown {
+  min-width: 55px;
+  text-align: right;
+  padding-right: 0;
+}
+
+// 月份下拉
+.monthsDropdown {
+  min-width: 40px;
+  padding-left: 0;
+}
+
+// ==================== 星期标题 ====================
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: var(--space-elements-xxs);
+}
+
+// 星期 - cnBodyS (12px/400)
+.weekday {
+  height: var(--size-comph-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+// ==================== 日期网格 ====================
+.weeks {
+  display: flex;
+  flex-direction: column;
+  gap:var(--space-elements-xxxs);
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  flex: 1;
+  min-height:0;
+}
+
+.day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  aspect-ratio: 1;
+}
+
+// 日期按钮 - cnBodyM (14px/400)
+.dayButton {
+  width: 36px;
+  height: 36px;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background: var(--container-bt-weak-default);
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+// ==================== 状态样式 ====================
+// 选中态：只有数字变色 #997B1B，背景不变
+.selected {
+  .dayButton {
+    background: transparent ;
+    color: var(--text-bt-default) ; // #997B1B
+    font-weight: 600;
+
+    &:hover {
+      background: var(--container-bt-weak-default);
+    }
+  }
+}
+
+// 今天：背景高亮
+.today {
+  .dayButton {
+    font-weight: 600;
+    color: var(--text-bt-default);
+    background: var(--container-bt-weak-default);
+  }
+
+  // 今天 + 选中态：保持背景，文字变色
+  &.selected .dayButton {
+    color: var(--text-bt-default) ;
+    background: var(--container-bt-weak-default) ;
+  }
+}
+
+.outside {
+  .dayButton {
+    color: var(--text-primary-disabled);
+  }
+}
+
+.disabled {
+  .dayButton {
+    color: var(--text-primary-disabled);
+    cursor: not-allowed;
+    opacity: 0.5;
+
+    &:hover {
+      background: transparent;
+    }
+  }
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+// ==================== 范围选择样式 ====================
+.rangeStart {
+  .dayButton {
+    background: var(--text-bt-default);
+    color: var(--text-inverse);
+    border-radius: var(--radius-image-m) 0 0 var(--radius-image-m);
+  }
+}
+
+.rangeEnd {
+  .dayButton {
+    background: var(--text-bt-default);
+    color: var(--text-inverse);
+    border-radius: 0 var(--radius-image-m) var(--radius-image-m) 0;
+  }
+}
+
+.rangeMiddle {
+  .dayButton {
+    background: var(--container-bt-weak-default);
+    border-radius: 0;
+    color: var(--text-primary);
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}

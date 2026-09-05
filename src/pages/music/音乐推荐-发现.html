@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>音乐推荐 · 发现</title>
+  <!-- 设计规范：guideline/hojo-oversea-style-guide.html（与 guideline/hojo-oversea-tokens.md 一致） -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    p, h1, h2, h3, h4, h5, h6 {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: var(--spaceElementsMin);
+      background: transparent;
+    }
+
+    :root {
+      --iconPrimary: #2B2D28;
+      --iconInverseVar: #FFFFFFE6;
+      --textPrimary: #2B2D28;
+      --textTitle: #2B2D28;
+      --textPrimaryDisabled: #2B2D281A;
+      --textInverse: #FFFFFF;
+      --textSecondary: #2B2D2880;
+      --textErrorDefault: #EF2727;
+      --textInfoDefault: #7280D3;
+      --textBtDefault: #997B1B;
+      --containerPrimary: #FFFFFF;
+      --containerSecondary: #2B2D280D;
+      --containerBpDefault: #2B2D28;
+      --containerBsDefault: #0000001A;
+      --containerBtWeakDefault: #EDECE1;
+      --Background: #F4F4F4;
+      --dividerList: #2B2D281A;
+      --borderWeakDefault: #2B2D281A;
+      --borderBtWeakDefault: #E6E5D9;
+      --radiusImageM: 8px;
+      --radiusInCard: 10px;
+      --radiusCard: 16px;
+      --radiusComp0: 8px;
+      --radiusComp1: 10px;
+      --radiusComp2: 4px;
+      --radiusSheet: 20px;
+      --spaceElementsMin: 0px;
+      --spaceElementsXxxs: 2px;
+      --spaceElementXxs: 4px;
+      --spaceElementsXs: 8px;
+      --spaceElementsS: 12px;
+      --spaceElementsM: 16px;
+      --spaceElementsL: 20px;
+      --spaceElementsXl: 24px;
+      --spaceCardPaddingUpdownS: 20px;
+      --spaceCardPaddingLeftRightS: 20px;
+      --spaceCardPaddingUpdownXs: 12px;
+      --spaceCardPaddingLeftRightXs: 16px;
+      --spaceCardPaddingXms: 12px;
+      --spaceCardPaddingLeftRightXxs: 8px;
+      --sizeIconXs: 16px;
+      --sizeIconM: 24px;
+      --sizeIconXl: 36px;
+      --sizeComphS: 44px;
+      --sizeComphXxs: 20px;
+      --sizeAvatarS: 44px;
+      --sizeAvatarM: 64px;
+      /* 播放按钮：大号外径 32×32，小号 24×24 */
+      --playBtnLg: 32px;
+      --playBtnSm: 24px;
+      /* 晨光唤醒卡封套 / CD 区域（图示 80×80） */
+      --featureMorningSleeve: 80px;
+    }
+
+    .cnHeadlineXsStrong { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMsStrong { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMs { font-size: 16px; font-weight: 400; line-height: 1.3; }
+    .cnHeadlineSStrong { font-size: 24px; font-weight: 600; line-height: 1.3; }
+    .cnBodyS { font-size: 12px; font-weight: 400; line-height: 1.3; }
+    .cnBodyM { font-size: 14px; font-weight: 400; line-height: 1.6; }
+
+    /* ========== Play button 组件（全页统一）：品牌主色圆底 + 反色三角，仅大 / 小两档 ========== */
+    .play-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      border: none;
+      padding: 0;
+      border-radius: 50%;
+      background-color: var(--containerBpDefault);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    .play-btn:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+    }
+
+    .play-btn__glyph {
+      display: block;
+      flex-shrink: 0;
+      background-color: var(--iconInverseVar);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-play-fill.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-play-fill.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    /* 大：32×32 外径 + 约 18px 三角（由原 44/24 比例缩放） */
+    .play-btn--lg {
+      width: var(--playBtnLg);
+      height: var(--playBtnLg);
+    }
+
+    .play-btn--lg .play-btn__glyph {
+      width: 18px;
+      height: 18px;
+      margin-left: 1px;
+    }
+
+    /* 小：24×24 外径 + 12px 三角（与圆比例协调） */
+    .play-btn--sm {
+      width: var(--playBtnSm);
+      height: var(--playBtnSm);
+    }
+
+    .play-btn--sm .play-btn__glyph {
+      width: 12px;
+      height: 12px;
+      margin-left: 1px;
+    }
+
+    /* 叠在方形封套正中（晨光唤醒 / 私人漫游列表） */
+    .feature-card__art > .play-btn,
+    .roam-art > .play-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+    }
+
+    .roam-art > .play-btn {
+      z-index: 2;
+    }
+
+    html, body {
+      width: 100vw;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: var(--spaceElementsL) 0;
+      background-color: var(--Background);
+      font-family: 'Montserrat', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--textPrimary);
+    }
+
+    .page-shell {
+      width: 402px;
+      min-height: 874px;
+      max-height: 874px;
+      background-color: var(--Background);
+      border: 1px solid var(--borderWeakDefault);
+      box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+      overflow-x: hidden;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* 悬浮头部：与 guideline/hojo-oversea-style-guide.html — floating-header 一致 */
+    .floating-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: var(--Background);
+    }
+
+    .floating-header::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--sizeAvatarS) * 2);
+      background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--Background) 85%, transparent) 0%,
+        color-mix(in srgb, var(--Background) 60%, transparent) 70%,
+        color-mix(in srgb, var(--Background) 20%, transparent) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .status-bar {
+      height: var(--sizeAvatarS);
+      padding: 0 var(--spaceElementsL);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .status-bar .cnHeadlineXsStrong {
+      color: var(--textTitle);
+    }
+
+    .status-icons {
+      display: flex;
+      gap: var(--spaceElementXxs);
+      align-items: center;
+    }
+
+    .status-signal path {
+      fill: var(--iconPrimary);
+    }
+
+    .status-battery-outline {
+      stroke: var(--iconPrimary);
+      fill: none;
+    }
+
+    .status-battery-fill {
+      fill: var(--iconPrimary);
+    }
+
+    .nav-header {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 var(--spaceElementsL);
+    }
+
+    .nav-back-link {
+      position: absolute;
+      left: var(--spaceElementsXl);
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-back-link img {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: block;
+    }
+
+    /* 顶部文字页签：选中 cnHeadlineMsStrong，未选中 cnHeadlineMs + textSecondary */
+    .nav-text-tabs {
+      display: flex;
+      align-items: baseline;
+      gap: var(--spaceElementsXl);
+    }
+
+    .nav-text-tabs button {
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      color: var(--textSecondary);
+    }
+
+    .nav-text-tabs button.is-active {
+      color: var(--textTitle);
+    }
+
+    .nav-text-tabs button:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+      border-radius: var(--radiusComp2);
+    }
+
+    .page-body {
+      padding: var(--spaceElementsS) var(--spaceElementsL) var(--spaceElementsXl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsXl);
+      flex: 1;
+    }
+
+    /* 大卡：第三品牌浅色底 + 第三品牌浅色边（guideline/hojo-oversea-style-guide.html） */
+    .feature-card {
+      background-color: var(--containerBtWeakDefault);
+      border-radius: var(--radiusCard);
+      border: 1px solid var(--borderBtWeakDefault);
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsM);
+    }
+
+    /* 黑胶右缘外露：随封套 80 同比缩放（与 56 列表项 48 盘 / -20 偏移同一比例） */
+    .feature-card__media {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      padding-right: var(--spaceElementsL);
+      box-sizing: content-box;
+    }
+
+    .feature-card__art {
+      position: relative;
+      width: var(--featureMorningSleeve);
+      height: var(--featureMorningSleeve);
+    }
+
+    .feature-card__disc {
+      position: absolute;
+      top: 50%;
+      right: calc(-20 / 56 * var(--featureMorningSleeve));
+      transform: translateY(-50%);
+      width: calc(48 / 56 * var(--featureMorningSleeve));
+      height: calc(48 / 56 * var(--featureMorningSleeve));
+      border-radius: 50%;
+      background-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/icon-pa-disc.png');
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: 0 2px 8px rgba(43, 45, 40, 0.12);
+      z-index: 0;
+    }
+
+    .feature-card__disc::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 0.5px solid var(--dividerList);
+      pointer-events: none;
+    }
+
+    .feature-card__sleeve {
+      position: relative;
+      z-index: 1;
+      width: var(--featureMorningSleeve);
+      height: var(--featureMorningSleeve);
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(43, 45, 40, 0.08);
+    }
+
+    .feature-card__sleeve img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .feature-card__text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* 标题 cnHeadlineXsStrong；正文 cnBodyS */
+    .feature-card__title {
+      color: var(--textTitle);
+      margin-bottom: var(--spaceElementsXs) !important;
+    }
+
+    .feature-card__desc {
+      color: var(--textSecondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spaceElementsXs);
+    }
+
+    .section-head__title {
+      color: var(--textTitle);
+    }
+
+    /* 横向歌单：首卡在未滚动时与 page-body 左边距对齐（scroll-padding 与首尾 padding 同为 spaceElementsL）；卡间距用大一级 token */
+    .playlist-scroll {
+      display: flex;
+      gap: var(--spaceElementsM);
+      overflow-x: auto;
+      padding-bottom: var(--spaceElementXxs);
+      margin: 0 calc(-1 * var(--spaceElementsL));
+      padding-left: var(--spaceElementsL);
+      padding-right: var(--spaceElementsL);
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: var(--spaceElementsL);
+    }
+
+    .playlist-scroll::-webkit-scrollbar {
+      height: 0;
+    }
+
+    .playlist-tile {
+      flex: 0 0 132px;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .playlist-tile--navigate {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .playlist-tile__cover-wrap {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      border-radius: 2px;
+      overflow: hidden;
+      background-color: var(--containerSecondary);
+    }
+
+    .playlist-tile__cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .playlist-tile__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(43, 45, 40, 0.72) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: var(--spaceElementsXs);
+      gap: var(--spaceElementsXs);
+    }
+
+    .playlist-tile__overlay-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spaceElementXxs);
+    }
+
+    .playlist-tile__overlay-title {
+      color: var(--textInverse);
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .playlist-tile__caption {
+      color: var(--textSecondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* 私人漫游：横向 4 屏 × 每屏 5 条，scroll-snap + 底部分页点 */
+    .roam-carousel {
+      width: 100%;
+    }
+
+    .roam-panels {
+      display: flex;
+      gap: var(--spaceElementsL);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+      scrollbar-width: none;
+    }
+
+    .roam-panels::-webkit-scrollbar {
+      display: none;
+    }
+
+    .roam-panel {
+      flex: 0 0 100%;
+      min-width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    .roam-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .roam-row {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding: var(--spaceElementsS) 0;
+      border-bottom: 0.5px solid var(--dividerList);
+    }
+
+    .roam-row:last-child {
+      border-bottom: none;
+    }
+
+    /* 翻屏指示点：间距 token spaceElementsXs，激活态 containerBpDefault */
+    .roam-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--spaceElementsXs);
+      margin-top: var(--spaceElementsS);
+      padding-bottom: var(--spaceElementXxs);
+    }
+
+    .roam-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      flex-shrink: 0;
+      background-color: var(--containerBsDefault);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .roam-dot.is-active {
+      background-color: var(--containerBpDefault);
+    }
+
+    .roam-dot:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+    }
+
+    .roam-art {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+    }
+
+    .roam-art__disc {
+      position: absolute;
+      top: 50%;
+      right: -20px;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/icon-pa-disc.png');
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: 0 2px 8px rgba(43, 45, 40, 0.12);
+      z-index: 0;
+    }
+
+    .roam-art__disc::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid var(--dividerList);
+      pointer-events: none;
+    }
+
+    .roam-art__sleeve {
+      position: relative;
+      z-index: 1;
+      width: 56px;
+      height: 56px;
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(43, 45, 40, 0.08);
+    }
+
+    .roam-art__sleeve img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .roam-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* 歌名 / 艺人：仅布局与色；歌名字号 cnHeadlineXsStrong，艺人 cnBodyS */
+    .roam-title {
+      color: var(--textTitle);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .roam-artist {
+      margin-top: var(--spaceElementsXxxs) !important;
+      color: var(--textSecondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .roam-fav {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .roam-fav span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background-color: var(--textSecondary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-favorite-line.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-favorite-line.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+    }
+
+    .roam-fav.is-liked span {
+      background-color: var(--textBtDefault);
+      background-image: none;
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-icon-system-like-actve.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-icon-system-like-actve.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsXl);
+    }
+
+    .main-stack.is-hidden {
+      display: none !important;
+    }
+
+    .collection-summary-row {
+      display: flex;
+      gap: var(--spaceElementsM);
+    }
+
+    .collection-summary-card {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--spaceElementsS);
+      padding: var(--spaceCardPaddingUpdownXs) var(--spaceCardPaddingLeftRightXs);
+      border-radius: var(--radiusCard);
+      background-color: var(--containerBtWeakDefault);
+      border: 1px solid var(--borderBtWeakDefault);
+      text-decoration: none;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .collection-summary-card:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+    }
+
+    .collection-summary-card__icon {
+      width: var(--sizeIconXl);
+      height: var(--sizeIconXl);
+      flex-shrink: 0;
+      border-radius: var(--radiusImageM);
+      overflow: hidden;
+    }
+
+    .collection-summary-card__icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .collection-summary-card__text {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .collection-summary-card__title {
+      color: var(--textTitle);
+    }
+
+    .collection-summary-card__title em {
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .collection-summary-card__sub {
+      margin-top: var(--spaceElementsXxxs) !important;
+      color: var(--textSecondary);
+    }
+
+    .collection-pl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spaceElementsS);
+      margin-bottom: 2px;
+    }
+
+    .collection-pl-title {
+      color: var(--textTitle);
+    }
+
+    .collection-filters {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsM);
+      flex-shrink: 0;
+    }
+
+    .collection-filter {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spaceElementXxs);
+      border: none;
+      background: none;
+      padding: var(--spaceElementXxs);
+      color: var(--textTitle);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .collection-filter__chev {
+      width: var(--sizeIconXs);
+      height: var(--sizeIconXs);
+      flex-shrink: 0;
+      background-color: var(--iconPrimary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-swap.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-swap.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .collection-filter:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+      border-radius: var(--radiusComp0);
+    }
+
+    /* 排序底部弹窗：蒙层铺满 page-shell，与 c01-私有云.html 排序弹窗一致 */
+    .page-shell > .type-filter-popup-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(43, 45, 40, 0.4);
+      z-index: 201;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .page-shell > .type-filter-popup-overlay.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .page-shell > .type-filter-popup-overlay .type-filter-popup-sheet {
+      width: 100%;
+      background-color: var(--containerPrimary);
+      border-radius: var(--radiusSheet) var(--radiusSheet) 0 0;
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      box-shadow: 0 -4px 20px rgba(43, 45, 40, 0.08);
+      transform: translateY(100%);
+      transition: transform 0.25s ease;
+    }
+
+    .page-shell > .type-filter-popup-overlay.is-visible .type-filter-popup-sheet {
+      transform: translateY(0);
+    }
+
+    .type-filter-popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: var(--sizeIconXl);
+      margin-bottom: var(--spaceElementsL);
+    }
+
+    .type-filter-popup-title {
+      color: var(--textTitle);
+    }
+
+    .type-filter-popup-close {
+      position: absolute;
+      right: 0;
+      width: var(--sizeIconXl);
+      height: var(--sizeIconXl);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: var(--containerSecondary);
+      border: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .type-filter-popup-close::before {
+      content: '';
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      background-color: var(--iconPrimary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .type-filter-popup-options {
+      display: flex;
+      flex-direction: column;
+      max-height: min(480px, 52vh);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .type-filter-popup-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spaceElementsS);
+      width: 100%;
+      padding: var(--spaceElementsM) var(--spaceElementsMin);
+      height: auto;
+      min-height: unset;
+      box-sizing: border-box;
+      border: none;
+      border-bottom: 0.5px solid var(--dividerList);
+      background: transparent;
+      color: var(--textTitle);
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      line-height: 1.3;
+    }
+
+    .type-filter-popup-option:last-child {
+      border-bottom: none;
+    }
+
+    .type-filter-popup-option__label {
+      flex: 1 1 auto;
+      min-width: 0;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .type-filter-popup-option__check {
+      flex-shrink: 0;
+      width: var(--sizeComphXxs);
+      height: var(--sizeComphXxs);
+      background-color: var(--textBtDefault);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-selected.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-selected.svg');
+      mask-size: contain;
+      -webkit-mask-size: contain;
+      mask-repeat: no-repeat;
+      -webkit-mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-position: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .type-filter-popup-option.is-active .type-filter-popup-option__check {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #collectionSortPopupOverlay .type-filter-popup-option.is-active {
+      color: var(--textBtDefault);
+    }
+
+    /* 功能气泡 (Card Popover)：与 guideline/hojo-oversea-style-guide.html 一致 */
+    .roam-row .card-popover-wrap {
+      position: relative;
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    .roam-row .card-popover-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      padding: var(--spaceElementsMin);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      border-radius: var(--radiusComp2);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .roam-row .card-popover-trigger:hover {
+      background-color: var(--containerSecondary);
+    }
+
+    .roam-row .card-popover-trigger:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+    }
+
+    .roam-row .card-popover {
+      position: absolute;
+      top: calc(100% + var(--spaceElementXxs));
+      right: 0;
+      width: max-content;
+      max-width: 240px;
+      background-color: var(--containerPrimary);
+      border: 1px solid var(--borderWeakDefault);
+      border-radius: var(--radiusInCard);
+      padding: var(--spaceElementsXs) var(--spaceElementsMin);
+      box-shadow: 0 4px 12px rgba(43, 45, 40, 0.12);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      gap: var(--spaceElementXxs);
+      cursor: default;
+    }
+
+    .roam-row .card-popover.is-visible {
+      display: flex;
+    }
+
+    .roam-row .popover-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementXxs);
+      padding: var(--spaceElementsXs) var(--spaceCardPaddingLeftRightXs) var(--spaceElementsXs) var(--spaceCardPaddingXms);
+      margin: 0 var(--spaceElementsXs);
+      border: none;
+      background: transparent;
+      border-radius: var(--radiusComp0);
+      cursor: pointer;
+      text-align: left;
+      color: var(--textPrimary);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .roam-row .popover-item:hover {
+      background-color: var(--containerSecondary);
+    }
+
+    .roam-row .popover-item:active {
+      background-color: var(--containerSecondary);
+    }
+
+    .roam-row .popover-item-danger {
+      color: var(--textErrorDefault);
+    }
+
+    .roam-row .popover-item-danger:hover {
+      background-color: color-mix(in srgb, var(--textErrorDefault) 10%, transparent);
+    }
+
+    .roam-row .popover-item-danger:active {
+      background-color: color-mix(in srgb, var(--textErrorDefault) 15%, transparent);
+    }
+
+    .roam-row .popover-icon {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .roam-row .popover-icon img {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      object-fit: contain;
+    }
+
+    .roam-row .popover-item-danger .popover-icon img {
+      filter: brightness(0) saturate(100%) invert(27%) sepia(98%) saturate(2500%) hue-rotate(352deg) brightness(95%) contrast(101%);
+    }
+
+    /* 上传弹窗 (Upload Popup)：与 guideline/hojo-oversea-style-guide.html 一致，限定在 page-shell 内 */
+    .page-shell > .upload-popup-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(43, 45, 40, 0.4);
+      z-index: 201;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .page-shell > .upload-popup-overlay.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .page-shell > .upload-popup-overlay .upload-popup-sheet {
+      width: 100%;
+      background-color: var(--containerPrimary);
+      border-radius: var(--radiusSheet) var(--radiusSheet) 0 0;
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      box-shadow: 0 -4px 20px rgba(43, 45, 40, 0.08);
+      transform: translateY(100%);
+      transition: transform 0.25s ease;
+    }
+
+    .page-shell > .upload-popup-overlay.is-visible .upload-popup-sheet {
+      transform: translateY(0);
+    }
+
+    .upload-popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+      min-height: var(--sizeIconXl);
+      margin-bottom: var(--spaceElementsL);
+    }
+
+    .upload-popup-title {
+      color: var(--textTitle);
+    }
+
+    .upload-popup-close {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: var(--sizeIconXl);
+      height: var(--sizeIconXl);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 50%;
+      padding: 0;
+      -webkit-appearance: none;
+      appearance: none;
+      background-color: var(--containerSecondary);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .upload-popup-close::before {
+      content: '';
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      background-color: var(--iconPrimary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .upload-popup-close:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+    }
+
+    .edit-pl-popup-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsXl);
+    }
+
+    .edit-pl-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsXs);
+    }
+
+    .edit-pl-label {
+      color: var(--textSecondary);
+    }
+
+    .edit-pl-control {
+      position: relative;
+      border: none;
+      border-radius: var(--radiusComp1);
+      background-color: var(--containerSecondary);
+    }
+
+    .edit-pl-control--textarea {
+      min-height: 150px;
+    }
+
+    .edit-pl-input,
+    .edit-pl-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      border: none;
+      border-radius: var(--radiusComp1);
+      padding: var(--spaceCardPaddingLeftRightXs);
+      margin: 0;
+      background: transparent;
+      color: var(--textPrimary);
+      outline: none;
+      font-family: inherit;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .edit-pl-input::placeholder,
+    .edit-pl-textarea::placeholder {
+      color: var(--textPrimaryDisabled);
+    }
+
+    .edit-pl-textarea {
+      display: block;
+      min-height: 150px;
+      resize: none;
+      line-height: inherit;
+    }
+
+    .edit-pl-save {
+      width: 100%;
+      height: var(--sizeComphS);
+      border: none;
+      border-radius: var(--radiusComp1);
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingXms);
+      background-color: var(--containerBpDefault);
+      color: var(--textInverse);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .edit-pl-save:disabled {
+      background-color: var(--containerBsDefault);
+      color: var(--textPrimaryDisabled);
+      cursor: not-allowed;
+    }
+
+    .edit-pl-save:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="floating-header">
+      <div class="status-bar">
+        <span class="cnHeadlineXsStrong">9:41</span>
+        <div class="status-icons">
+          <svg class="status-signal" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 10H3V7H1V10ZM5 10H7V5H5V10ZM9 10H11V3H9V10ZM13 10H15V1H13V10Z"/></svg>
+          <svg width="24" height="12" viewBox="0 0 24 12" aria-hidden="true"><rect class="status-battery-outline" x="1" y="1" width="20" height="10" rx="2.5"/><rect class="status-battery-fill" x="3" y="3" width="16" height="6" rx="1"/></svg>
+        </div>
+      </div>
+      <div class="nav-header">
+        <a href="#" class="nav-back-link" aria-label="返回">
+          <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-back.svg" alt="">
+        </a>
+        <div class="nav-text-tabs" role="tablist" aria-label="音乐推荐分类">
+          <button type="button" class="cnHeadlineMsStrong is-active" role="tab" aria-selected="true" data-main-tab="discover">发现</button>
+          <button type="button" class="cnHeadlineMs" role="tab" aria-selected="false" data-main-tab="collection">私藏</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-body">
+      <div id="stackDiscover" class="main-stack">
+      <section class="feature-card" aria-labelledby="feat-morning-title">
+        <div class="feature-card__media">
+          <div class="feature-card__art">
+            <div class="feature-card__disc" aria-hidden="true"></div>
+            <div class="feature-card__sleeve">
+              <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_09.png" alt="">
+            </div>
+            <button type="button" class="play-btn play-btn--lg" aria-label="播放晨光唤醒">
+              <span class="play-btn__glyph" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <div class="feature-card__text">
+          <h2 id="feat-morning-title" class="feature-card__title cnHeadlineXsStrong">晨光唤醒</h2>
+          <p class="feature-card__desc cnBodyS">从《Here Comes The Sun》开始，共 15 首歌。伴你开启活力早晨。</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="sec-playlists">
+        <div class="section-head" style="margin-bottom:12px;">
+          <h2 id="sec-playlists" class="section-head__title cnHeadlineXsStrong">推荐歌单</h2>
+        </div>
+        <div class="playlist-scroll">
+          <article class="playlist-tile playlist-tile--navigate" data-href="音乐推荐-歌单详情.html?view=recommended" tabindex="0" role="link" aria-label="打开歌单：运动燃脂">
+            <div class="playlist-tile__cover-wrap">
+              <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_06.png" alt="">
+              <div class="playlist-tile__overlay">
+                <div class="playlist-tile__overlay-row">
+                  <span class="playlist-tile__overlay-title cnHeadlineXsStrong">运动燃脂</span>
+                  <button type="button" class="play-btn play-btn--sm" aria-label="播放歌单：运动燃脂">
+                    <span class="play-btn__glyph" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p class="playlist-tile__caption cnBodyS">从《Eye of the Tiger》开始，踩准节拍，彻底燃动。</p>
+          </article>
+          <article class="playlist-tile">
+            <div class="playlist-tile__cover-wrap">
+              <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/s35067647.jpg" alt="">
+              <div class="playlist-tile__overlay">
+                <div class="playlist-tile__overlay-row">
+                  <span class="playlist-tile__overlay-title cnHeadlineXsStrong">深度专注</span>
+                  <button type="button" class="play-btn play-btn--sm" aria-label="播放歌单：深度专注">
+                    <span class="play-btn__glyph" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p class="playlist-tile__caption cnBodyS">从《Weightless》开始，屏蔽外界干扰，一键进入心流。</p>
+          </article>
+          <article class="playlist-tile">
+            <div class="playlist-tile__cover-wrap">
+              <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_10.png" alt="">
+              <div class="playlist-tile__overlay">
+                <div class="playlist-tile__overlay-row">
+                  <span class="playlist-tile__overlay-title cnHeadlineXsStrong">Stop Making Sense</span>
+                  <button type="button" class="play-btn play-btn--sm" aria-label="播放歌单：Stop Making Sense">
+                    <span class="play-btn__glyph" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p class="playlist-tile__caption cnBodyS">Lorde ·《Take Me to the River》。A24 Music 致敬精选。</p>
+          </article>
+          <article class="playlist-tile">
+            <div class="playlist-tile__cover-wrap">
+              <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_08.png" alt="">
+              <div class="playlist-tile__overlay">
+                <div class="playlist-tile__overlay-row">
+                  <span class="playlist-tile__overlay-title cnHeadlineXsStrong">城市通勤</span>
+                  <button type="button" class="play-btn play-btn--sm" aria-label="播放歌单：城市通勤">
+                    <span class="play-btn__glyph" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p class="playlist-tile__caption cnBodyS">从《Yellow》开始，隔绝在耳机外，通勤也有仪式感。</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="sec-roam">
+        <div class="section-head" style="margin-bottom: 2px;">
+          <h2 id="sec-roam" class="section-head__title cnHeadlineXsStrong">私人漫游</h2>
+          <button type="button" class="play-btn play-btn--sm" aria-label="播放私人漫游">
+            <span class="play-btn__glyph" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="roam-carousel">
+          <div class="roam-panels" id="roamPanels" aria-label="私人漫游，横向滑动共4屏">
+            <div class="roam-panel" data-roam-page="0">
+              <div class="roam-list">
+                <div class="roam-row">
+                  <div class="roam-art">
+                    <div class="roam-art__disc" aria-hidden="true"></div>
+                    <div class="roam-art__sleeve">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_09.png" alt="">
+                    </div>
+                    <button type="button" class="play-btn play-btn--sm" aria-label="播放 Starting Over">
+                      <span class="play-btn__glyph" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="roam-meta">
+                    <div class="roam-title cnHeadlineXsStrong">Starting Over</div>
+                    <p class="roam-artist cnBodyS">Niykee Heaton</p>
+                  </div>
+                  <button type="button" class="roam-fav" aria-label="收藏"><span></span></button>
+                </div>
+                <div class="roam-row">
+                  <div class="roam-art">
+                    <div class="roam-art__disc" aria-hidden="true"></div>
+                    <div class="roam-art__sleeve">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_10.png" alt="">
+                    </div>
+                    <button type="button" class="play-btn play-btn--sm" aria-label="播放 Take Me to the River">
+                      <span class="play-btn__glyph" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="roam-meta">
+                    <div class="roam-title cnHeadlineXsStrong">Take Me to the River</div>
+                    <p class="roam-artist cnBodyS">Lorde · A24 Music</p>
+                  </div>
+                  <button type="button" class="roam-fav" aria-label="收藏"><span></span></button>
+                </div>
+                <div class="roam-row">
+                  <div class="roam-art">
+                    <div class="roam-art__disc" aria-hidden="true"></div>
+                    <div class="roam-art__sleeve">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/s35067647.jpg" alt="">
+                    </div>
+                    <button type="button" class="play-btn play-btn--sm" aria-label="播放 Weightless">
+                      <span class="play-btn__glyph" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="roam-meta">
+                    <div class="roam-title cnHeadlineXsStrong">Weightless</div>
+                    <p class="roam-artist cnBodyS">Marconi Union</p>
+                  </div>
+                  <button type="button" class="roam-fav" aria-label="收藏"><span></span></button>
+                </div>
+                <div class="roam-row">
+                  <div class="roam-art">
+                    <div class="roam-art__disc" aria-hidden="true"></div>
+                    <div class="roam-art__sleeve">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_06.png" alt="">
+                    </div>
+                    <button type="button" class="play-btn play-btn--sm" aria-label="播放 Yellow">
+                      <span class="play-btn__glyph" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="roam-meta">
+                    <div class="roam-title cnHeadlineXsStrong">Yellow</div>
+                    <p class="roam-artist cnBodyS">Coldplay</p>
+                  </div>
+                  <button type="button" class="roam-fav is-liked" aria-label="已收藏"><span></span></button>
+                </div>
+                <div class="roam-row">
+                  <div class="roam-art">
+                    <div class="roam-art__disc" aria-hidden="true"></div>
+                    <div class="roam-art__sleeve">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_08.png" alt="">
+                    </div>
+                    <button type="button" class="play-btn play-btn--sm" aria-label="播放 Here Comes The Sun">
+                      <span class="play-btn__glyph" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="roam-meta">
+                    <div class="roam-title cnHeadlineXsStrong">Here Comes The Sun</div>
+                    <p class="roam-artist cnBodyS">The Beatles</p>
+                  </div>
+                  <button type="button" class="roam-fav" aria-label="收藏"><span></span></button>
+                </div>
+              </div>
+            </div>
+            <div class="roam-panel" data-roam-page="1">
+              <div class="roam-list">
+                <div class="roam-row">
+                  <div class="roam-art">
+                    <div class="roam-art__disc" aria-hidden="true"></div>
+                    <div class="roam-art__sleeve">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_06.png" alt="">
+                    </div>
+                    <button type="button" class="play-btn play-btn--sm" aria-label="播放 Blinding Lights">
+                      <span class="play-btn__glyph" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="roam-meta">
+                    <div class="roam-title cnHeadlineXsStrong">Blinding Lights</div>
+                    <p class="roam-artist cnBodyS">The Weeknd</p>
+                  </div>
+                  <button type="button" class="roam-fav" aria-label="收藏"><span></span></button>
+                </div>
+                <div class="roam-row">
+                  <div class="roam-art">
+                    <div class="roam-art__disc" aria-hidden="true"></div>
+                    <div class="roam-art__sleeve">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_07.png" alt="">
+                    </div>
+                    <button type="button" class="play-btn play-btn--sm" aria-label="播放 As It Was">
+                      <span class="play-btn__glyph" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="roam-meta">
+                    <div class="roam-title cnHeadlineXsStrong">As It Was</div>
+                    <p class="roam-artist cnBodyS">Harry Styles</p>
+                  </div>
+                  <button type="button" class="roam-fav" aria-label="收藏"><span></span></button>
+                </div>
+                <div class="roam-row">
+                  <div class="roam-art">
+                    <div class="roam-art__disc" aria-hidden="true"></div>
+                    <div class="roam-art__sleeve">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_08.png" alt="">
+                    </div>
+                    <button type="button" class="play-btn play-btn--sm" aria-label="播放 Anti-Hero">
+                      <span class="play-btn__glyph" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="roam-meta">
+                    <div class="roam-title cnHeadlineXsStrong">Anti-Hero</div>
+                    <p class="roam-artist cnBodyS">Taylor Swift</p>
+                  </div>
+                  <button type="button" class="roam-fav" aria-label="收藏"><span></span></button>
+                </div>
+                <div class="roam-row">
+                  <div class="roam-art">
+                    <div class="roam-art__disc" aria-hidden="true"></div>
+                    <div class="roam-art__sleeve">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_09.png" alt="">
+                    </div>
+                    <button type="button" class="play-btn play-btn--sm" aria-label="播放 Heat Waves">
+                      <span class="play-btn__glyph" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="roam-meta">
+                    <div class="roam-title cnHeadlineXsStrong">Heat Waves</div>
+                    <p class="roam-artist cnBodyS">Glass Animals</p>
+                  </div>
+                  <button type="button" class="roam-fav" aria-label="收藏"><span></span></button>
+                </div>
+                <div class="roam-row">
+                  <div class="roam-art">
+                    <div class="roam-art__disc" aria-hidden="true"></div>
+                    <div class="roam-art__sleeve">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_10.png" alt="">
+                    </div>
+                    <button type="button" class="play-btn play-btn--sm" aria-label="播放 Flowers">
+                      <span class="play-btn__glyph" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="roam-meta">
+                    <div class="roam-title cnHeadlineXsStrong">Flowers</div>
+                    <p class="roam-artist cnBodyS">Miley Cyrus</p>
+                  </div>
+                  <button type="button" class="roam-fav" aria-label="收藏"><span></span></button>
+                </div>
+              </div>
+            </div>
+            <div class="roam-panel" data-roam-page="2">
+              <div class="roam-list">
+                <div class="roam-row">
+                  <div class="roam-art">
+                    <div class="roam-art__disc" aria-hidden="true"></div>
+                    <div class="roam-art__sleeve">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_07.png" alt="">
+                    </div>
+                    <button type="button" class="play-btn play-btn--sm" aria-label="播放 Stay">
+                      <span class="play-btn__glyph" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="roam-meta">
+                    <div class="roam-title cnHeadlineXsStrong">Stay</div>
+                    <p class="roam-artist cnBodyS">The Kid LAROI · Justin Bieber</p>
+                  </div>
+                  <button type="button" class="roam-fav" aria-label="收藏"><span></span></button>
+                </div>
+                <div class="roam-row">
+                  <div class="roam-art">
+                    <div class="roam-art__disc" aria-hidden="true"></div>
+                    <div class="roam-art__sleeve">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_09.png" alt="">
+                    </div>
+                    <button type="button" class="play-btn play-btn--sm" aria-label="播放 Unholy">
+                      <span class="play-btn__glyph" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="roam-meta">
+                    <div class="roam-title cnHeadlineXsStrong">Unholy</div>
+                    <p class="roam-artist cnBodyS">Sam Smith · Kim Petras</p>
+                  </div>
+                  <button type="button" class="roam-fav" aria-label="收藏"><span></span></button>
+                </div>
+                <div class="roam-row">
+                  <div class="roam-art">
+                    <div class="roam-art__disc" aria-hidden="true"></div>
+                    <div class="roam-art__sleeve">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_08.png" alt="">
+                    </div>
+                    <button type="button" class="play-btn play-btn--sm" aria-label="播放 Shivers">
+                      <span class="play-btn__glyph" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="roam-meta">
+                    <div class="roam-title cnHeadlineXsStrong">Shivers</div>
+                    <p class="roam-artist cnBodyS">Ed Sheeran</p>
+                  </div>
+                  <button type="button" class="roam-fav" aria-label="收藏"><span></span></button>
+                </div>
+                <div class="roam-row">
+                  <div class="roam-art">
+                    <div class="roam-art__disc" aria-hidden="true"></div>
+                    <div class="roam-art__sleeve">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_06.png" alt="">
+                    </div>
+                    <button type="button" class="play-btn play-btn--sm" aria-label="播放 good 4 u">
+                      <span class="play-btn__glyph" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="roam-meta">
+                    <div class="roam-title cnHeadlineXsStrong">good 4 u</div>
+                    <p class="roam-artist cnBodyS">Olivia Rodrigo</p>
+                  </div>
+                  <button type="button" class="roam-fav" aria-label="收藏"><span></span></button>
+                </div>
+                <div class="roam-row">
+                  <div class="roam-art">
+                    <div class="roam-art__disc" aria-hidden="true"></div>
+                    <div class="roam-art__sleeve">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_10.png" alt="">
+                    </div>
+                    <button type="button" class="play-btn play-btn--sm" aria-label="播放 Levitating">
+                      <span class="play-btn__glyph" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="roam-meta">
+                    <div class="roam-title cnHeadlineXsStrong">Levitating</div>
+                    <p class="roam-artist cnBodyS">Dua Lipa</p>
+                  </div>
+                  <button type="button" class="roam-fav" aria-label="收藏"><span></span></button>
+                </div>
+              </div>
+            </div>
+            <div class="roam-panel" data-roam-page="3">
+              <div class="roam-list">
+                <div class="roam-row">
+                  <div class="roam-art">
+                    <div class="roam-art__disc" aria-hidden="true"></div>
+                    <div class="roam-art__sleeve">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_08.png" alt="">
+                    </div>
+                    <button type="button" class="play-btn play-btn--sm" aria-label="播放 Dance Monkey">
+                      <span class="play-btn__glyph" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="roam-meta">
+                    <div class="roam-title cnHeadlineXsStrong">Dance Monkey</div>
+                    <p class="roam-artist cnBodyS">Tones and I</p>
+                  </div>
+                  <button type="button" class="roam-fav" aria-label="收藏"><span></span></button>
+                </div>
+                <div class="roam-row">
+                  <div class="roam-art">
+                    <div class="roam-art__disc" aria-hidden="true"></div>
+                    <div class="roam-art__sleeve">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_06.png" alt="">
+                    </div>
+                    <button type="button" class="play-btn play-btn--sm" aria-label="播放 Believer">
+                      <span class="play-btn__glyph" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="roam-meta">
+                    <div class="roam-title cnHeadlineXsStrong">Believer</div>
+                    <p class="roam-artist cnBodyS">Imagine Dragons</p>
+                  </div>
+                  <button type="button" class="roam-fav" aria-label="收藏"><span></span></button>
+                </div>
+                <div class="roam-row">
+                  <div class="roam-art">
+                    <div class="roam-art__disc" aria-hidden="true"></div>
+                    <div class="roam-art__sleeve">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_09.png" alt="">
+                    </div>
+                    <button type="button" class="play-btn play-btn--sm" aria-label="播放 Circles">
+                      <span class="play-btn__glyph" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="roam-meta">
+                    <div class="roam-title cnHeadlineXsStrong">Circles</div>
+                    <p class="roam-artist cnBodyS">Post Malone</p>
+                  </div>
+                  <button type="button" class="roam-fav" aria-label="收藏"><span></span></button>
+                </div>
+                <div class="roam-row">
+                  <div class="roam-art">
+                    <div class="roam-art__disc" aria-hidden="true"></div>
+                    <div class="roam-art__sleeve">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_07.png" alt="">
+                    </div>
+                    <button type="button" class="play-btn play-btn--sm" aria-label="播放 Peaches">
+                      <span class="play-btn__glyph" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="roam-meta">
+                    <div class="roam-title cnHeadlineXsStrong">Peaches</div>
+                    <p class="roam-artist cnBodyS">Justin Bieber</p>
+                  </div>
+                  <button type="button" class="roam-fav" aria-label="收藏"><span></span></button>
+                </div>
+                <div class="roam-row">
+                  <div class="roam-art">
+                    <div class="roam-art__disc" aria-hidden="true"></div>
+                    <div class="roam-art__sleeve">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_10.png" alt="">
+                    </div>
+                    <button type="button" class="play-btn play-btn--sm" aria-label="播放 Easy On Me">
+                      <span class="play-btn__glyph" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="roam-meta">
+                    <div class="roam-title cnHeadlineXsStrong">Easy On Me</div>
+                    <p class="roam-artist cnBodyS">Adele</p>
+                  </div>
+                  <button type="button" class="roam-fav" aria-label="收藏"><span></span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="roam-dots" role="group" aria-label="私人漫游分页">
+            <button type="button" class="roam-dot is-active" aria-label="第1屏" aria-current="true" data-roam-dot="0"></button>
+            <button type="button" class="roam-dot" aria-label="第2屏" aria-current="false" data-roam-dot="1"></button>
+            <button type="button" class="roam-dot" aria-label="第3屏" aria-current="false" data-roam-dot="2"></button>
+            <button type="button" class="roam-dot" aria-label="第4屏" aria-current="false" data-roam-dot="3"></button>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <div id="stackCollection" class="main-stack is-hidden" aria-label="私藏">
+        <div class="collection-summary-row">
+          <a href="收藏歌曲.html" class="collection-summary-card">
+            <div class="collection-summary-card__icon">
+              <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-music-fav.svg" alt="">
+            </div>
+            <div class="collection-summary-card__text">
+              <div class="collection-summary-card__title cnHeadlineXsStrong">收藏歌曲 214</div>
+              <p class="collection-summary-card__sub cnBodyS">心动歌曲合集</p>
+            </div>
+          </a>
+          <a href="#" class="collection-summary-card">
+            <div class="collection-summary-card__icon">
+              <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-list.svg" alt="">
+            </div>
+            <div class="collection-summary-card__text">
+              <div class="collection-summary-card__title cnHeadlineXsStrong">播放历史</div>
+              <p class="collection-summary-card__sub cnBodyS">共播放 328 首歌</p>
+            </div>
+          </a>
+        </div>
+
+        <section aria-labelledby="sec-pl-lib">
+          <div class="collection-pl-head">
+            <h2 id="sec-pl-lib" class="collection-pl-title cnHeadlineXsStrong">歌单</h2>
+            <div class="collection-filters">
+              <button type="button" class="collection-filter cnBodyM" id="collectionSortTrigger" aria-label="排序" aria-haspopup="dialog">
+                排序
+                <span class="collection-filter__chev" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="roam-list">
+            <div class="roam-row">
+              <div class="roam-art">
+                <div class="roam-art__disc" aria-hidden="true"></div>
+                <div class="roam-art__sleeve">
+                  <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_08.png" alt="">
+                </div>
+              </div>
+              <div class="roam-meta">
+                <div class="roam-title cnHeadlineXsStrong">Vlog歌单</div>
+                <p class="roam-artist cnBodyS">24首｜昨天9:00播放</p>
+              </div>
+              <div class="card-popover-wrap">
+                <button type="button" class="card-popover-trigger" aria-label="更多" aria-expanded="false" aria-haspopup="true" data-popover="collectionPlPopover1">
+                  <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-more-line.svg" alt="" width="24" height="24">
+                </button>
+                <div class="card-popover" id="collectionPlPopover1" role="menu">
+                  <button type="button" class="popover-item cnBodyM" role="menuitem" data-action="edit-playlist">
+                    <span class="popover-icon">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-edit.svg" alt="">
+                    </span>
+                    <span class="popover-label">编辑</span>
+                  </button>
+                  <button type="button" class="popover-item popover-item-danger cnBodyM" role="menuitem">
+                    <span class="popover-icon">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-delete.svg" alt="">
+                    </span>
+                    <span class="popover-label">删除</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="roam-row">
+              <div class="roam-art">
+                <div class="roam-art__disc" aria-hidden="true"></div>
+                <div class="roam-art__sleeve">
+                  <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_09.png" alt="">
+                </div>
+              </div>
+              <div class="roam-meta">
+                <div class="roam-title cnHeadlineXsStrong">Vlog歌单</div>
+                <p class="roam-artist cnBodyS">24首｜09-11 9:00播放</p>
+              </div>
+              <div class="card-popover-wrap">
+                <button type="button" class="card-popover-trigger" aria-label="更多" aria-expanded="false" aria-haspopup="true" data-popover="collectionPlPopover2">
+                  <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-more-line.svg" alt="" width="24" height="24">
+                </button>
+                <div class="card-popover" id="collectionPlPopover2" role="menu">
+                  <button type="button" class="popover-item cnBodyM" role="menuitem" data-action="edit-playlist">
+                    <span class="popover-icon">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-edit.svg" alt="">
+                    </span>
+                    <span class="popover-label">编辑</span>
+                  </button>
+                  <button type="button" class="popover-item popover-item-danger cnBodyM" role="menuitem">
+                    <span class="popover-icon">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-delete.svg" alt="">
+                    </span>
+                    <span class="popover-label">删除</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="roam-row">
+              <div class="roam-art">
+                <div class="roam-art__disc" aria-hidden="true"></div>
+                <div class="roam-art__sleeve">
+                  <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_10.png" alt="">
+                </div>
+              </div>
+              <div class="roam-meta">
+                <div class="roam-title cnHeadlineXsStrong">Vlog歌单</div>
+                <p class="roam-artist cnBodyS">24首｜09-11 9:00播放</p>
+              </div>
+              <div class="card-popover-wrap">
+                <button type="button" class="card-popover-trigger" aria-label="更多" aria-expanded="false" aria-haspopup="true" data-popover="collectionPlPopover3">
+                  <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-more-line.svg" alt="" width="24" height="24">
+                </button>
+                <div class="card-popover" id="collectionPlPopover3" role="menu">
+                  <button type="button" class="popover-item cnBodyM" role="menuitem" data-action="edit-playlist">
+                    <span class="popover-icon">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-edit.svg" alt="">
+                    </span>
+                    <span class="popover-label">编辑</span>
+                  </button>
+                  <button type="button" class="popover-item popover-item-danger cnBodyM" role="menuitem">
+                    <span class="popover-icon">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-delete.svg" alt="">
+                    </span>
+                    <span class="popover-label">删除</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="roam-row">
+              <div class="roam-art">
+                <div class="roam-art__disc" aria-hidden="true"></div>
+                <div class="roam-art__sleeve">
+                  <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/music/music_cover_list_06.png" alt="">
+                </div>
+              </div>
+              <div class="roam-meta">
+                <div class="roam-title cnHeadlineXsStrong">Vlog歌单</div>
+                <p class="roam-artist cnBodyS">24首｜09-11 9:00播放</p>
+              </div>
+              <div class="card-popover-wrap">
+                <button type="button" class="card-popover-trigger" aria-label="更多" aria-expanded="false" aria-haspopup="true" data-popover="collectionPlPopover4">
+                  <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-more-line.svg" alt="" width="24" height="24">
+                </button>
+                <div class="card-popover" id="collectionPlPopover4" role="menu">
+                  <button type="button" class="popover-item cnBodyM" role="menuitem">
+                    <span class="popover-icon">
+                      <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-icon-system-like-actve.svg" alt="">
+                    </span>
+                    <span class="popover-label">取消收藏</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="type-filter-popup-overlay" id="collectionSortPopupOverlay" aria-hidden="true">
+      <div class="type-filter-popup-sheet" id="collectionSortPopupSheet" role="dialog" aria-modal="true" aria-labelledby="collectionSortPopupTitle">
+        <div class="type-filter-popup-header">
+          <h3 class="type-filter-popup-title cnHeadlineMsStrong" id="collectionSortPopupTitle">排序</h3>
+          <button type="button" class="type-filter-popup-close" id="collectionSortPopupClose" aria-label="关闭"></button>
+        </div>
+        <div class="type-filter-popup-options" role="group" aria-label="排序选项">
+          <button type="button" class="type-filter-popup-option cnHeadlineMs is-active" data-sort-option="最近播放" aria-pressed="true">
+            <span class="type-filter-popup-option__label">最近播放</span>
+            <span class="type-filter-popup-option__check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="type-filter-popup-option cnHeadlineMs" data-sort-option="歌单名称" aria-pressed="false">
+            <span class="type-filter-popup-option__label">歌单名称</span>
+            <span class="type-filter-popup-option__check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="type-filter-popup-option cnHeadlineMs" data-sort-option="创建时间" aria-pressed="false">
+            <span class="type-filter-popup-option__label">创建时间</span>
+            <span class="type-filter-popup-option__check" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="upload-popup-overlay" id="editPlaylistOverlay" aria-hidden="true">
+      <div class="upload-popup-sheet" role="dialog" aria-modal="true" aria-labelledby="editPlaylistTitle">
+        <header class="upload-popup-header">
+          <h2 class="upload-popup-title cnHeadlineMsStrong" id="editPlaylistTitle">编辑歌单</h2>
+          <button type="button" class="upload-popup-close" id="editPlaylistClose" aria-label="关闭"></button>
+        </header>
+        <div class="edit-pl-popup-body">
+          <div class="edit-pl-field">
+            <label class="edit-pl-label cnBodyS" for="editPlaylistName">歌单名称</label>
+            <div class="edit-pl-control">
+              <input type="text" id="editPlaylistName" class="edit-pl-input cnBodyM" autocomplete="off" placeholder="填写歌单名称">
+            </div>
+          </div>
+          <div class="edit-pl-field">
+            <label class="edit-pl-label cnBodyS" for="editPlaylistIntro">简介</label>
+            <div class="edit-pl-control edit-pl-control--textarea">
+              <textarea id="editPlaylistIntro" class="edit-pl-textarea cnBodyM" rows="3" spellcheck="false" placeholder="填写简介"></textarea>
+            </div>
+          </div>
+          <button type="button" class="edit-pl-save cnHeadlineXsStrong" id="editPlaylistSave">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.nav-text-tabs button');
+      var stackDiscover = document.getElementById('stackDiscover');
+      var stackCollection = document.getElementById('stackCollection');
+
+      function setMainView(tab) {
+        if (!stackDiscover || !stackCollection) return;
+        if (tab === 'collection') {
+          stackDiscover.classList.add('is-hidden');
+          stackCollection.classList.remove('is-hidden');
+        } else {
+          stackCollection.classList.add('is-hidden');
+          stackDiscover.classList.remove('is-hidden');
+        }
+      }
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tabs.forEach(function (b) {
+            b.classList.remove('cnHeadlineMsStrong', 'cnHeadlineMs', 'is-active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('cnHeadlineMsStrong', 'is-active');
+          btn.setAttribute('aria-selected', 'true');
+          tabs.forEach(function (b) {
+            if (!b.classList.contains('is-active')) {
+              b.classList.add('cnHeadlineMs');
+            }
+          });
+          setMainView(btn.getAttribute('data-main-tab') || 'discover');
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var panels = document.getElementById('roamPanels');
+      if (!panels) return;
+      var dots = document.querySelectorAll('.roam-dot');
+      var total = dots.length;
+      if (!total) return;
+
+      function roamSlides() {
+        return panels.querySelectorAll('.roam-panel');
+      }
+
+      function currentRoamIndex() {
+        var slides = roamSlides();
+        if (!slides.length) return 0;
+        var sl = panels.scrollLeft;
+        var viewportMid = sl + panels.clientWidth * 0.5;
+        var best = 0;
+        var bestDist = Infinity;
+        for (var i = 0; i < slides.length; i++) {
+          var el = slides[i];
+          var mid = el.offsetLeft + el.offsetWidth * 0.5;
+          var d = Math.abs(viewportMid - mid);
+          if (d < bestDist) {
+            bestDist = d;
+            best = i;
+          }
+        }
+        return best;
+      }
+
+      function scrollToRoamPage(idx) {
+        var slides = roamSlides();
+        if (!slides[idx]) return;
+        panels.scrollTo({ left: slides[idx].offsetLeft, behavior: 'smooth' });
+      }
+
+      function syncDotsFromScroll() {
+        var idx = currentRoamIndex();
+        if (idx < 0) idx = 0;
+        if (idx >= total) idx = total - 1;
+        dots.forEach(function (d, i) {
+          var on = i === idx;
+          d.classList.toggle('is-active', on);
+          d.setAttribute('aria-current', on ? 'true' : 'false');
+        });
+      }
+
+      var scrollTick;
+      panels.addEventListener('scroll', function () {
+        if (scrollTick) cancelAnimationFrame(scrollTick);
+        scrollTick = requestAnimationFrame(syncDotsFromScroll);
+      });
+
+      panels.addEventListener('scrollend', syncDotsFromScroll);
+
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          var idx = parseInt(dot.getAttribute('data-roam-dot'), 10);
+          if (isNaN(idx)) return;
+          scrollToRoamPage(idx);
+        });
+      });
+
+      window.addEventListener('resize', function () {
+        var slides = roamSlides();
+        var idx = currentRoamIndex();
+        if (slides[idx]) {
+          panels.scrollLeft = slides[idx].offsetLeft;
+        }
+        syncDotsFromScroll();
+      });
+
+      syncDotsFromScroll();
+    })();
+  </script>
+  <script>
+    (function () {
+      var firstPlaylistTile = document.querySelector('.playlist-tile--navigate[data-href]');
+      if (!firstPlaylistTile) return;
+
+      function openPlaylistDetail() {
+        var href = firstPlaylistTile.getAttribute('data-href');
+        if (href) window.location.href = href;
+      }
+
+      firstPlaylistTile.addEventListener('click', function (e) {
+        if (e.target.closest('.play-btn')) return;
+        openPlaylistDetail();
+      });
+
+      firstPlaylistTile.addEventListener('keydown', function (e) {
+        if (e.target.closest('.play-btn')) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openPlaylistDetail();
+        }
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var collectionStack = document.getElementById('stackCollection');
+      if (!collectionStack) return;
+
+      function closeAllCardPopovers() {
+        collectionStack.querySelectorAll('.card-popover.is-visible').forEach(function (popover) {
+          popover.classList.remove('is-visible');
+        });
+        collectionStack.querySelectorAll('.card-popover-trigger[aria-expanded="true"]').forEach(function (btn) {
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      collectionStack.querySelectorAll('.card-popover').forEach(function (popover) {
+        popover.addEventListener('click', function (e) {
+          e.stopPropagation();
+        });
+      });
+
+      collectionStack.querySelectorAll('.card-popover-trigger').forEach(function (btn) {
+        var popoverId = btn.getAttribute('data-popover');
+        var popover = popoverId ? document.getElementById(popoverId) : null;
+        if (!popover) return;
+
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isOpen = popover.classList.contains('is-visible');
+          closeAllCardPopovers();
+          if (!isOpen) {
+            popover.classList.add('is-visible');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      collectionStack.querySelectorAll('.popover-item').forEach(function (item) {
+        item.addEventListener('click', function (e) {
+          e.stopPropagation();
+          closeAllCardPopovers();
+          if (item.getAttribute('data-action') === 'edit-playlist') {
+            var row = item.closest('.roam-row');
+            openEditPlaylistPopup(row);
+          }
+        });
+      });
+
+      document.addEventListener('click', closeAllCardPopovers);
+
+      var editOverlay = document.getElementById('editPlaylistOverlay');
+      var editClose = document.getElementById('editPlaylistClose');
+      var editSave = document.getElementById('editPlaylistSave');
+      var editSheet = editOverlay ? editOverlay.querySelector('.upload-popup-sheet') : null;
+      var editNameInput = document.getElementById('editPlaylistName');
+      var editIntroInput = document.getElementById('editPlaylistIntro');
+      var activeEditRow = null;
+
+      function updateEditPlaylistSaveState() {
+        if (!editSave || !editNameInput) return;
+        editSave.disabled = editNameInput.value.trim().length === 0;
+      }
+
+      function closeSortPopup() {
+        var sortOverlay = document.getElementById('collectionSortPopupOverlay');
+        if (sortOverlay) {
+          sortOverlay.classList.remove('is-visible');
+          sortOverlay.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      function openEditPlaylistPopup(row) {
+        if (!editOverlay) return;
+        closeSortPopup();
+        activeEditRow = row || null;
+        if (editNameInput) {
+          var titleEl = row ? row.querySelector('.roam-title') : null;
+          editNameInput.value = titleEl ? titleEl.textContent.trim() : '';
+        }
+        if (editIntroInput) {
+          editIntroInput.value = '';
+        }
+        updateEditPlaylistSaveState();
+        editOverlay.classList.add('is-visible');
+        editOverlay.setAttribute('aria-hidden', 'false');
+        if (editNameInput) {
+          editNameInput.focus();
+          editNameInput.setSelectionRange(editNameInput.value.length, editNameInput.value.length);
+        }
+      }
+
+      function closeEditPlaylistPopup() {
+        if (!editOverlay) return;
+        editOverlay.classList.remove('is-visible');
+        editOverlay.setAttribute('aria-hidden', 'true');
+        activeEditRow = null;
+      }
+
+      if (editNameInput) {
+        editNameInput.addEventListener('input', updateEditPlaylistSaveState);
+      }
+
+      if (editIntroInput) {
+        editIntroInput.addEventListener('input', updateEditPlaylistSaveState);
+      }
+
+      if (editClose) {
+        editClose.addEventListener('click', closeEditPlaylistPopup);
+      }
+
+      if (editSave) {
+        editSave.addEventListener('click', function () {
+          if (editSave.disabled) return;
+          if (activeEditRow && editNameInput) {
+            var titleEl = activeEditRow.querySelector('.roam-title');
+            if (titleEl) {
+              titleEl.textContent = editNameInput.value.trim() || titleEl.textContent;
+            }
+          }
+          closeEditPlaylistPopup();
+        });
+      }
+
+      if (editOverlay) {
+        editOverlay.addEventListener('click', function (e) {
+          if (e.target === editOverlay) closeEditPlaylistPopup();
+        });
+      }
+
+      if (editSheet) {
+        editSheet.addEventListener('click', function (e) {
+          e.stopPropagation();
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var sortTrigger = document.getElementById('collectionSortTrigger');
+      var sortPopupOverlay = document.getElementById('collectionSortPopupOverlay');
+      var sortPopupSheet = document.getElementById('collectionSortPopupSheet');
+      var sortPopupClose = document.getElementById('collectionSortPopupClose');
+
+      function closeSortPopup() {
+        if (!sortPopupOverlay) return;
+        sortPopupOverlay.classList.remove('is-visible');
+        sortPopupOverlay.setAttribute('aria-hidden', 'true');
+      }
+
+      function closeCardPopoversInCollection() {
+        var collectionStack = document.getElementById('stackCollection');
+        if (!collectionStack) return;
+        collectionStack.querySelectorAll('.card-popover.is-visible').forEach(function (popover) {
+          popover.classList.remove('is-visible');
+        });
+        collectionStack.querySelectorAll('.card-popover-trigger[aria-expanded="true"]').forEach(function (btn) {
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      if (!sortTrigger || !sortPopupOverlay || !sortPopupSheet || !sortPopupClose) return;
+
+      sortTrigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        closeCardPopoversInCollection();
+        var editOverlay = document.getElementById('editPlaylistOverlay');
+        if (editOverlay) {
+          editOverlay.classList.remove('is-visible');
+          editOverlay.setAttribute('aria-hidden', 'true');
+        }
+        sortPopupOverlay.classList.add('is-visible');
+        sortPopupOverlay.setAttribute('aria-hidden', 'false');
+      });
+
+      sortPopupClose.addEventListener('click', function () {
+        closeSortPopup();
+      });
+
+      sortPopupOverlay.addEventListener('click', function (e) {
+        if (e.target === sortPopupOverlay) closeSortPopup();
+      });
+
+      sortPopupSheet.addEventListener('click', function (e) {
+        e.stopPropagation();
+      });
+
+      sortPopupOverlay.querySelectorAll('.type-filter-popup-option').forEach(function (item) {
+        item.addEventListener('click', function () {
+          sortPopupOverlay.querySelectorAll('.type-filter-popup-option').forEach(function (btn) {
+            var active = btn === item;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          closeSortPopup();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

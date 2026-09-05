@@ -1,0 +1,48 @@
+import type { IIconLibraryEntry } from './types';
+
+export const PA_BUSINESS_LOGO_ICON_LIBRARY_ENTRIES: readonly IIconLibraryEntry[] = [
+  { id: 'business-logo-chatgpt', label: 'ChatGPT', libraryAssetPath: 'business-logo-chatgpt.svg' },
+  { id: 'business-logo-gemini', label: 'Gemini', libraryAssetPath: 'business-logo-gemini.svg' },
+  { id: 'business-logo-claude', label: 'Claude', libraryAssetPath: 'business-logo-claude.svg' },
+  { id: 'business-logo-notion', label: 'Notion', libraryAssetPath: 'business-logo-notion.svg' },
+  { id: 'business-logo-google', label: 'Google', libraryAssetPath: 'business-logo-google.svg' },
+  { id: 'business-logo-google-drive', label: 'Google Drive', libraryAssetPath: 'business-logo-google-drive.svg' },
+  {
+    id: 'business-logo-google-calendar',
+    label: 'Google Calendar',
+    libraryAssetPath: 'business-logo-google-calendar.svg',
+  },
+  { id: 'business-logo-chrome', label: 'Chrome', libraryAssetPath: 'business-logo-chrome.svg' },
+  { id: 'business-logo-my-browser', label: 'My Browser', libraryAssetPath: 'business-logo-my-browser.svg' },
+  { id: 'business-logo-icloud', label: 'iCloud', libraryAssetPath: 'business-logo-icloud.svg' },
+  { id: 'business-logo-lark', label: 'Lark', libraryAssetPath: 'business-logo-lark.svg' },
+  { id: 'business-logo-outlook', label: 'Outlook', libraryAssetPath: 'business-logo-outlook.svg' },
+  { id: 'business-logo-qwen', label: 'Qwen', libraryAssetPath: 'business-logo-qwen.svg' },
+  { id: 'business-logo-kimi', label: 'Kimi', libraryAssetPath: 'business-logo-kimi.svg' },
+  { id: 'business-logo-deepseek', label: 'DeepSeek', libraryAssetPath: 'business-logo-deepseek.svg' },
+  { id: 'business-logo-alipay', label: 'Alipay', libraryAssetPath: 'business-logo-alipay.svg' },
+  { id: 'business-logo-wechat', label: 'WeChat', libraryAssetPath: 'business-logo-wechat.svg' },
+  {
+    id: 'business-logo-crspy-text-horizontal',
+    label: 'Crspy Text Horizontal',
+    libraryAssetPath: 'business-logo-crspy-text-horizontal.svg',
+  },
+  { id: 'business-logo-crspy', label: 'Crspy', libraryAssetPath: 'business-logo-crspy.svg' },
+  {
+    id: 'business-logo-crspy-text-vertical',
+    label: 'Crspy Text Vertical',
+    libraryAssetPath: 'business-logo-crspy-text-vertical.svg',
+  },
+  { id: 'business-logo-netease', label: 'Netease', libraryAssetPath: 'business-logo-netease.svg' },
+  { id: 'business-logo-spotify', label: 'Spotify', libraryAssetPath: 'business-logo-spotify.svg' },
+  { id: 'business-logo-cloud', label: 'Cloud', libraryAssetPath: 'business-logo-cloud.svg' },
+  { id: 'business-logo-circle', label: 'Circle', libraryAssetPath: 'business-logo-circle.svg' },
+  { id: 'business-logo-feishu', label: 'Feishu', libraryAssetPath: 'business-logo-feishu.svg' },
+  { id: 'business-logo-dingding', label: 'Dingding', libraryAssetPath: 'business-logo-dingding.svg' },
+  {
+    id: 'business-logo-crspv-text-horizontal',
+    label: 'Crspv Text Horizontal',
+    libraryAssetPath: 'business-logo-crspv-text-horizontal.svg',
+  },
+  { id: 'business-logo-crspy-grey', label: 'Crspy Grey', libraryAssetPath: 'business-logo-crspy-grey.svg' },
+];

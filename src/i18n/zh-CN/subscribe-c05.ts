@@ -1,0 +1,38 @@
+const translation = {
+  pageTitle: '订阅&账单',
+  brandName: 'Cripy',
+  planTagPro: 'Pro',
+  planTagFree: 'Free',
+  planSubtitleAutoRenew: '自动续费已开启，下次续费\u00a0\u00a02026-05-17',
+  planSubtitleExpired: '已于 2026-06-17 失效',
+  planSubtitleUpgrade: '升级解锁更多空间',
+  planActionManage: '管理订阅',
+  planActionResubscribe: '重新订阅',
+  planActionUpgrade: '升级Pro',
+  sectionBills: '账单',
+  billNameProMonthly: 'PRO版 - 连续包月',
+  billNamePromo30: 'PRO版 - 新上架30天特惠',
+  billAmount3990: '$19.90',
+  billAmount0: '$0',
+  billTime20260421: '2026-04-21',
+  billTime20260505: '2026-05-05 14:32',
+  billTime20260410: '2026-04-10 09:18',
+  billTime20260501: '2026-05-01 08:01',
+  billStatusPaid: '已支付',
+  billStatusPending: '处理中',
+  billStatusRefunded: '已退款',
+  billStatusFailed: '扣款失败',
+  billActionInvoice: '开发票',
+  contactUs: '如有问题，请联系我们',
+  renewCancelTitle: '如何取消自动续费',
+  renewCancelWechatTitle: '微信取消自动续费',
+  renewCancelWechatBody:
+    '打开微信 -> 我 -> 服务 -> 钱包 -> 支付设置 -> 免密支付/自动扣款 -> 选择「Crspy」-> 关闭服务',
+  renewCancelAlipayTitle: '支付宝取消自动续费',
+  renewCancelAlipayBody:
+    '打开支付宝 -> 我的 -> 右上角设置 -> 支付设置 -> 免密支付/自动扣款 -> 选择「Crspy」-> 关闭服务。',
+  renewCancelConfirm: '我知道了',
+  a11yCurrentPlan: '当前订阅卡片',
+};
+
+export default translation;

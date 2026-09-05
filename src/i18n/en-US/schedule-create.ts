@@ -1,0 +1,71 @@
+const translation = {
+  pageTitle: 'Add Schedule',
+  actions: {
+    close: 'Close',
+    done: 'Done',
+    addAttachment: 'Add Attachment',
+  },
+  common: {
+    enterPlaceholder: 'Please enter',
+  },
+  dateFormats: {
+    short: 'MMM d',
+    full: 'yyyy MMM d',
+  },
+  defaults: {
+    trainingDuration: '1 hour',
+  },
+  scheduleTypes: {
+    normal: { name: 'General', titlePlaceholder: 'Schedule title' },
+    sports: { name: 'Sports', titlePlaceholder: 'Add workout' },
+    meeting: { name: 'Meeting', titlePlaceholder: 'Add meeting' },
+    movie: { name: 'Movie', titlePlaceholder: 'Add movie' },
+    flight: { name: 'Flight', titlePlaceholder: 'Add flight' },
+    train: { name: 'Train', titlePlaceholder: 'Add train' },
+  },
+  repeat: {
+    none: 'Never',
+    daily: 'Daily',
+    weekly: 'Weekly',
+    monthly: 'Monthly',
+    yearly: 'Yearly',
+  },
+  remind: {
+    none: 'No reminder',
+    '5min': '5 minutes before',
+    '15min': '15 minutes before',
+    '30min': '30 minutes before',
+    '1hour': '1 hour before',
+    '1day': '1 day before',
+  },
+  fields: {
+    scheduleType: 'Schedule Type',
+    scheduleTypePicker: 'Choose schedule type',
+    meetingMinutes: { label: 'Meeting Minutes', placeholder: 'Link a record' },
+    meetingLink: { label: 'Meeting Link', placeholder: 'Meeting URL' },
+    cinemaInfo: { label: 'Cinema Info', placeholder: 'Enter cinema info' },
+    movieSeatNumber: { label: 'Seat Number', placeholder: 'Add seat number' },
+    flightNumber: { label: 'Flight Number', placeholder: 'Enter flight number' },
+    flightDepartureDate: { label: 'Departure Date' },
+    flightSeatNumber: { label: 'Seat Number', placeholder: 'Add seat number' },
+    gateNumber: { label: 'Gate' },
+    trainingDuration: { label: 'Training Duration' },
+    heartRateRange: { label: 'Heart Rate', placeholder: 'Enter heart rate range' },
+    trainNumber: { label: 'Train Number' },
+    departureStation: { label: 'Departure Station' },
+    arrivalStation: { label: 'Arrival Station' },
+    startTime: 'Start Time',
+    endTime: 'End Time',
+    repeat: 'Repeat',
+    remind: 'Reminder',
+    participants: { label: 'Participants' },
+    location: { label: 'Location' },
+    note: { placeholder: 'Feeling like taking it easy today?' },
+  },
+  aiSuggestion: {
+    title: 'AI Dynamic Suggestions',
+    description: 'When enabled, suggestions will update dynamically based on your daily schedule.',
+  },
+};
+
+export default translation;

@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440, initial-scale=1.0">
+  <title>桌面端框架</title>
+  <!-- 设计规范：guideline/hojo-oversea-style-guide.html（与 guideline/hojo-oversea-tokens.md 一致） -->
+  <!-- 非工作台预览：项目根目录 npm run preview:html:desktop-framework → http://127.0.0.1:8912/src/pages/desktop/desktop-framework.html -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    p, h1, h2, h3, h4, h5, h6 {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: var(--spaceElementsMin);
+      background: transparent;
+    }
+
+    :root {
+      /* 文字图标颜色 Text Color — guideline/hojo-oversea-style-guide.html */
+      --iconPrimary: #2B2D28;
+      --iconInverseVar: #FFFFFFE6;
+      --textPrimary: #2B2D28;
+      --textTitle: #2B2D28;
+      --textPrimaryDisabled: #2B2D281A;
+      --textInverse: #FFFFFF;
+      --textInverseVar: #FFFFFF;
+      --textSecondary: #2B2D2880;
+      --textErrorDefault: #EF2727;
+      --textInfoDefault: #7280D3;
+      --textWarningDefault: #E08C3A;
+      --textCautionDefault: #F5AA65;
+      --textMethodDefault: #DAF991;
+      --textSuccessDefault: #2A8A5A;
+      --textBtDefault: #997B1B;
+
+      /* 容器色 Container */
+      --containerPrimary: #FFFFFF;
+      --containerPrimaryWeather: #3F71CAB3;
+      --containerSecondary: #2B2D280D;
+      --containerTertiary: #D7E2F9;
+      --containerFifth: #E4F2DD;
+      --containerPrimaryDisabled: #D3D3D3;
+      --containerBpDefault: #2B2D28;
+      --containerBpPress: #2B2D28;
+      --containerBpDisabled: #2B2D28;
+      --containerBsDefault: #0000001A;
+      --containerBsPress: #0000001A;
+      --containerBsDisabled: #FFFFFF66;
+      --containerBpWeakDefault: #D7E2F9;
+      --containerErrorWeakDefault: #D94838;
+      --containerWarningWeakDefault: #F9E291;
+      --containerInfoWeakDefault: #E4F2DD;
+      --containerCautionWeakDefault: #F9E291;
+      --containerSwitchOffDisabled: #FFFFFF66;
+      --containerBtWeakDefault: #EDECE1;
+      --Background: #F4F4F4;
+
+      /* 边框/分割线 Border/Divider */
+      --dividerDefault: #FFFFFF33;
+      --dividerList: #2B2D281A;
+      --dividerBp: #67A78D;
+      --borderWeakDefault: #2B2D281A;
+      --borderBtWeakDefault: #E6E5D9;
+      --borderDefault: #FFFFFF;
+
+      /* 圆角 Radius */
+      --radiusImageS: 4px;
+      --radiusImageM: 8px;
+      --radiusInCard: 10px;
+      --radiusCard: 16px;
+      --radiusComp1: 10px;
+      --radiusComp2: 4px;
+      --radiusChat: 16px;
+      --radiusSheet: 20px;
+      --radiusComp0: 8px;
+
+      /* 间距 Spacing */
+      --spaceElementsMin: 0px;
+      --spaceElementsXxxs: 2px;
+      --spaceElementsXxs: 4px;
+      --spaceElementsXs: 8px;
+      --spaceElementsS: 12px;
+      --spaceElementsM: 16px;
+      --spaceElementsL: 20px;
+      --spaceElementsXl: 24px;
+      --spaceCardPaddingUpdownS: 20px;
+      --spaceCardPaddingLeftRightS: 20px;
+      --spaceCardPaddingUpdownXs: 12px;
+      --spaceCardPaddingLeftRightXs: 16px;
+      --spaceCardPaddingXms: 12px;
+      --spaceCardPaddingLeftRightXxs: 8px;
+      --spaceCardPaddingLeftRightXxxs: 4px;
+
+      /* 图标尺寸 Icon Size */
+      --sizeIconXs: 16px;
+      --sizeIconM: 24px;
+      --sizeIconXl: 36px;
+      --sizeIconXxl: 48px;
+      --sizeIconTab: 36px;
+
+      /* 组件尺寸 Component Size */
+      --sizeCompXxxs: 16px;
+      --sizeComphXxs: 20px;
+      --sizeComphXs: 28px;
+      --sizeComphS: 44px;
+      --sizeComphM: 52px;
+      --sizeSwitch: 22px;
+      --sizeComphMin: 4px;
+      --sizeComphWM: 40px;
+      --sizeComphWXl: 88px;
+      --sizeComphWXxl: 104px;
+      --sizeAvatarL: 100px;
+      --sizeAvatarM: 64px;
+      --sizeAvatarS: 44px;
+      --sizeAvatarXs: 32px;
+      --sizeAvatarXxs: 18px;
+      --sizeButtonXs: 34px;
+    }
+
+    /* 字体样式类 — guideline/hojo-oversea-style-guide.html */
+    .cnHeadlineXxsStrong { font-size: 12px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineXsStrong { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineSStrong { font-size: 24px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMStrong { font-size: 28px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMsStrong { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMs { font-size: 16px; font-weight: 400; line-height: 1.3; }
+    .cnBodyXs { font-size: 10px; font-weight: 400; line-height: 1.3; }
+    .cnBodyS { font-size: 12px; font-weight: 400; line-height: 1.3; }
+    .cnBodyM { font-size: 14px; font-weight: 400; line-height: 1.6; }
+    .cnBodyL { font-size: 16px; font-weight: 400; line-height: 1.6; }
+    .cnBodyXl { font-size: 20px; font-weight: 400; line-height: 1.3; }
+    .cnBodyMTight { font-size: 14px; font-weight: 400; line-height: 1.3; }
+    .cnDisplayXxsStrong { font-size: 20px; font-weight: 600; line-height: 1.3; }
+
+    html, body {
+      width: 100vw;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: var(--spaceElementsL) 0;
+      background-color: var(--Background);
+      font-family: 'Montserrat', 'Noto Sans SC';
+      color: var(--textPrimary);
+    }
+
+    .page-shell {
+      width: 1440px;
+      height: 960px;
+      background: #E5E5E5;
+      border: 1px solid var(--borderWeakDefault);
+      box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: var(--spaceElementsXs) 6px 6px 0;
+    }
+
+    .icon-img {
+      display: block;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .icon-mask {
+      display: inline-block;
+      flex-shrink: 0;
+      background-color: var(--iconPrimary);
+      mask-size: contain;
+      -webkit-mask-size: contain;
+      mask-repeat: no-repeat;
+      -webkit-mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-position: center;
+    }
+
+    .app-shell {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      gap: 0;
+    }
+
+    .sidebar-card {
+      flex-shrink: 0;
+      width: 210px;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: #E5E5E5;
+      border-radius: var(--radiusCard);
+      overflow: hidden;
+      transition: width 0.2s ease;
+    }
+
+    .sidebar-card.is-collapsed {
+      width: 64px;
+    }
+
+    .sidebar-card.is-collapsed .collapse-btn,
+    .sidebar-card.is-collapsed .sidebar-nav-label,
+    .sidebar-card.is-collapsed .history-label,
+    .sidebar-card.is-collapsed .history-list,
+    .sidebar-card.is-collapsed .user-info,
+    .sidebar-card.is-collapsed .sidebar-brand-logo--expanded {
+      display: none;
+    }
+
+    .sidebar-card.is-collapsed .sidebar-brand-logo--collapsed {
+      display: block;
+    }
+
+    .sidebar-card.is-collapsed .window-controls {
+      justify-content: flex-start;
+      padding: 0 var(--spaceElementsXs) var(--spaceElementsS);
+    }
+
+    .sidebar-card.is-collapsed .sidebar-inner {
+      align-items: stretch;
+    }
+
+    .sidebar-card.is-collapsed .sidebar-header {
+      justify-content: center;
+    }
+
+    .sidebar-card.is-collapsed .sidebar-brand {
+      flex: none;
+      justify-content: center;
+    }
+
+    .sidebar-card.is-collapsed .sidebar-nav {
+      width: 100%;
+    }
+
+    .sidebar-card.is-collapsed .sidebar-nav-item {
+      justify-content: center;
+    }
+
+    .sidebar-card.is-collapsed .user-profile {
+      justify-content: center;
+    }
+
+    .window-controls {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--spaceElementsXs);
+      padding: 0 var(--spaceElementsXs) var(--spaceElementsS);
+      flex-shrink: 0;
+      box-sizing: border-box;
+    }
+
+    .dot {
+      display: block;
+      width: var(--spaceElementsS);
+      height: var(--spaceElementsS);
+      flex: 0 0 var(--spaceElementsS);
+      border-radius: 50%;
+      box-sizing: border-box;
+    }
+
+    .dot-red { background: #FF5F56; }
+    .dot-yellow { background: #FFBD2E; }
+    .dot-green { background: #27C93F; }
+
+    .sidebar-inner {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 0 var(--spaceElementsS) var(--spaceElementsS);
+      overflow-y: auto;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spaceElementsXs);
+      padding-bottom: var(--spaceElementsXxs);
+      margin: 24px 0;
+    }
+
+    .sidebar-brand {
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .sidebar-brand-logo--expanded {
+      height: var(--sizeIconM);
+      width: auto;
+      max-height: var(--sizeIconM);
+      aspect-ratio: 75 / 20;
+    }
+
+    .sidebar-brand-logo--collapsed {
+      display: none;
+      height: var(--sizeIconM);
+      width: auto;
+      max-height: var(--sizeIconM);
+      aspect-ratio: 1;
+    }
+
+    .collapse-btn {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      border: none;
+      padding: 0;
+      border-radius: var(--radiusComp0);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .collapse-btn:hover {
+      background: var(--containerSecondary);
+    }
+
+    .collapse-btn .icon-mask {
+      width: 18px;
+      height: 18px;
+    }
+
+    .icon-collapse {
+      mask-image: url('../../../public/assets/pa/icon/system/system-fold.svg');
+      -webkit-mask-image: url('../../../public/assets/pa/icon/system/system-fold.svg');
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsXs);
+    }
+
+    .sidebar-nav-item {
+      width: 100%;
+      border: none;
+      padding: var(--spaceElementsXxs) var(--spaceElementsXs);
+      border-radius: var(--radiusComp0);
+      background: transparent;
+      color: var(--textPrimary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spaceElementsXs);
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .sidebar-nav-item:hover,
+    .sidebar-nav-item.is-active {
+      background: var(--containerPrimary);
+    }
+
+    .sidebar-nav-item.is-active {
+    }
+
+    .sidebar-nav-item .icon-img,
+    .sidebar-nav-item .icon-mask {
+      width: var(--sizeIconXs);
+      height: var(--sizeIconXs);
+    }
+
+    .sidebar-nav-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--textPrimary);
+    }
+
+    .history-label {
+      margin: 40px 0 16px 0 !important;
+      padding: 0 var(--spaceElementsXs);
+      color: var(--textSecondary);
+    }
+
+    .history-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsXxs);
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      width: 100%;
+      border: none;
+      padding: var(--spaceElementsXxs) var(--spaceElementsXs);
+      border-radius: var(--radiusComp0);
+      background: transparent;
+      text-align: left;
+      color: var(--textPrimary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spaceElementsXs);
+      min-width: 0;
+      font-family: inherit;
+    }
+
+    .history-item:hover,
+    .history-item.is-active {
+      background: var(--containerPrimary);
+    }
+
+
+    .history-title {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--textPrimary);
+    }
+
+    .history-time {
+      flex-shrink: 0;
+      color: var(--textSecondary);
+    }
+
+    .user-profile {
+      margin-top: auto;
+      padding-top: var(--spaceElementsXs);
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsXs);
+      min-width: 0;
+    }
+
+    .user-avatar {
+      width: var(--sizeComphXs);
+      height: var(--sizeComphXs);
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsXxxs);
+      min-width: 0;
+    }
+
+    .user-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-points {
+      color: var(--textSecondary);
+    }
+
+    .main-card {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      background: var(--Background);
+      border-radius: var(--radiusComp0);
+      overflow: hidden;
+    }
+
+    .icon-nav-chat {
+      mask-image: url('../../../public/assets/pa/icon/system/system-new-chat.svg');
+      -webkit-mask-image: url('../../../public/assets/pa/icon/system/system-new-chat.svg');
+    }
+
+    .icon-nav-file {
+      mask-image: url('../../../public/assets/pa/icon/system/system-file.svg');
+      -webkit-mask-image: url('../../../public/assets/pa/icon/system/system-file.svg');
+    }
+
+    .icon-nav-cloud {
+      mask-image: url('../../../public/assets/pa/icon/system/system-private-cloud.svg');
+      -webkit-mask-image: url('../../../public/assets/pa/icon/system/system-private-cloud.svg');
+    }
+
+    .icon-nav-meeting {
+      mask-image: url('../../../public/assets/pa/icon/system/system-research.svg');
+      -webkit-mask-image: url('../../../public/assets/pa/icon/system/system-research.svg');
+    }
+
+    .icon-nav-knowledge {
+      mask-image: url('../../../public/assets/pa/icon/system/system-knowledge-state.svg');
+      -webkit-mask-image: url('../../../public/assets/pa/icon/system/system-knowledge-state.svg');
+    }
+
+    .icon-nav-calendar {
+      mask-image: url('../../../public/assets/pa/icon/system/system-calendar.svg');
+      -webkit-mask-image: url('../../../public/assets/pa/icon/system/system-calendar.svg');
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell" data-theme="light">
+    <div class="app-shell">
+      <aside class="sidebar-card" id="sidebar">
+        <div class="window-controls" aria-hidden="true">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+
+        <div class="sidebar-inner">
+          <div class="sidebar-header">
+            <button type="button" class="sidebar-brand" id="sidebarBrand" aria-label="Crspy">
+              <img
+                class="icon-img sidebar-brand-logo sidebar-brand-logo--expanded"
+                src="../../../public/assets/pa/icon/business/business-logo-crspy-text-horizontal.svg"
+                alt="Crspy"
+                decoding="async"
+              >
+              <img
+                class="icon-img sidebar-brand-logo sidebar-brand-logo--collapsed"
+                src="../../../public/assets/pa/icon/business/business-logo-crspy.svg"
+                alt="Crspy"
+                decoding="async"
+              >
+            </button>
+            <button type="button" class="collapse-btn" id="collapseBtn" aria-label="收起侧边栏">
+              <span class="icon-mask icon-collapse" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <nav class="sidebar-nav" aria-label="导航">
+            <button type="button" class="sidebar-nav-item is-active cnBodyM" data-nav-label="Chat">
+              <span class="icon-mask icon-nav-chat" aria-hidden="true"></span>
+              <span class="sidebar-nav-label">Chat</span>
+            </button>
+            <button type="button" class="sidebar-nav-item cnBodyM" data-nav-label="项目">
+              <span class="icon-mask icon-nav-file" aria-hidden="true"></span>
+              <span class="sidebar-nav-label">项目</span>
+            </button>
+            <button type="button" class="sidebar-nav-item cnBodyM" data-nav-label="会议">
+              <span class="icon-mask icon-nav-meeting" aria-hidden="true"></span>
+              <span class="sidebar-nav-label">会议</span>
+            </button>
+            <button type="button" class="sidebar-nav-item cnBodyM" data-nav-label="空间">
+              <span class="icon-mask icon-nav-cloud" aria-hidden="true"></span>
+              <span class="sidebar-nav-label">空间</span>
+            </button>
+            <button type="button" class="sidebar-nav-item cnBodyM" data-nav-label="知识库">
+              <span class="icon-mask icon-nav-knowledge" aria-hidden="true"></span>
+              <span class="sidebar-nav-label">知识库</span>
+            </button>
+            <button type="button" class="sidebar-nav-item cnBodyM" data-nav-label="日历">
+              <span class="icon-mask icon-nav-calendar" aria-hidden="true"></span>
+              <span class="sidebar-nav-label">日历</span>
+            </button>
+          </nav>
+
+          <p class="history-label cnBodyXs">历史对话</p>
+          <ul class="history-list">
+            <li>
+              <button type="button" class="history-item">
+                <span class="history-title cnBodyM">PA-PC-DEMO</span>
+                <span class="history-time cnBodyXs">2小时</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="history-item">
+                <span class="history-title cnBodyM">怎样快速提升职场办事效...</span>
+                <span class="history-time cnBodyXs">5小时</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="history-item is-active">
+                <span class="history-title cnBodyM">适合独处时听的舒缓歌曲</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="history-item">
+                <span class="history-title cnBodyM">朋友圈简约高级文案怎...</span>
+                <span class="history-time cnBodyXs">2天前</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="history-item">
+                <span class="history-title cnBodyM">短途周末出游去哪里</span>
+                <span class="history-time cnBodyXs">2天前</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="history-item">
+                <span class="history-title cnBodyM">小红书卖咖啡</span>
+                <span class="history-time cnBodyXs">5天前</span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="user-profile">
+            <img
+              class="icon-img user-avatar"
+              src="../../../public/assets/my/personal-center-avatar.png"
+              alt=""
+              width="28"
+              height="28"
+              decoding="async"
+            >
+            <div class="user-info">
+              <span class="user-name cnBodyS">Kevinhan</span>
+              <span class="user-points cnBodyXs">1080点</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-card" aria-label="主内容区"></main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var sidebar = document.getElementById('sidebar');
+      var brandBtn = document.getElementById('sidebarBrand');
+      var collapseBtn = document.getElementById('collapseBtn');
+      var navItems = Array.prototype.slice.call(document.querySelectorAll('.sidebar-nav-item'));
+
+      navItems.forEach(function (item) {
+        item.setAttribute('aria-label', item.getAttribute('data-nav-label') || '');
+
+        item.addEventListener('click', function () {
+          navItems.forEach(function (nav) {
+            nav.classList.remove('is-active');
+            nav.removeAttribute('aria-current');
+          });
+          item.classList.add('is-active');
+          item.setAttribute('aria-current', 'page');
+          sidebar.classList.add('is-collapsed');
+        });
+      });
+
+      brandBtn.addEventListener('click', function () {
+        if (sidebar.classList.contains('is-collapsed')) {
+          sidebar.classList.remove('is-collapsed');
+        }
+      });
+
+      collapseBtn.addEventListener('click', function () {
+        sidebar.classList.add('is-collapsed');
+      });
+    })();
+  </script>
+</body>
+</html>

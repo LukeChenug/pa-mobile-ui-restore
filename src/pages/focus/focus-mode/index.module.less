@@ -1,0 +1,293 @@
+// ============ 容器 ============
+.container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #1a1a1a;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+// ============ MeshGradient 背景层 ============
+.meshGradientWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  overflow: hidden;
+  
+  // 确保 canvas 填满容器
+  canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+// ============ 顶部栏 ============
+.topBar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px 20px;
+  padding-top: calc(env(safe-area-inset-top, 21px) + 48px);
+}
+
+.closeButton {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  
+  :global(.anticon) {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 18px;
+  }
+  
+  &:active {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+// ============ 主内容区 ============
+.mainContent {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  padding-top: calc(env(safe-area-inset-top, 21px) + 60px);
+}
+
+// ============ 任务信息 ============
+.taskInfo {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.taskLabel {
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 8px;
+}
+
+.taskTitle {
+  color: #fff;
+  max-width: 280px;
+}
+
+// ============ 计时器区域 ============
+.timerSection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.timerRing {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progressSvg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: rotate(0deg);
+}
+
+.progressBg {
+  stroke: rgba(255, 255, 255, 0.1);
+}
+
+.progressFill {
+  stroke: #D4A84B;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.timerDisplay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.timerText {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 56px;
+  font-weight: 300;
+  color: #fff;
+  letter-spacing: 2px;
+}
+
+.timerStatus {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+// ============ 时长选择 ============
+.durationSection {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.durationLabel {
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 16px;
+}
+
+.durationOptions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.durationButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.2s;
+  color: rgba(255, 255, 255, 0.7);
+  
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.durationButtonActive {
+  background: rgba(212, 168, 75, 0.2);
+  border-color: #D4A84B;
+  color: #D4A84B;
+  
+  .durationUnit {
+    color: rgba(212, 168, 75, 0.7);
+  }
+}
+
+.durationUnit {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 2px;
+}
+
+// ============ 底部操作区 ============
+.bottomActions {
+  position: relative;
+  z-index: 10;
+  padding: 20px;
+  padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 30px);
+  display: flex;
+  justify-content: center;
+}
+
+.primaryButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+  height: 56px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #D4A84B 0%, #C4956A 100%);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #fff;
+  
+  &:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+}
+
+.controlButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 160px;
+  height: 56px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #fff;
+  
+  &:active {
+    transform: scale(0.98);
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+.buttonIcon {
+  font-size: 20px;
+}
+
+// ============ 完成界面 ============
+.completedContent {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.completedIcon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #D4A84B 0%, #C4956A 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  
+  :global(.anticon) {
+    font-size: 36px;
+    color: #fff;
+  }
+}
+
+.completedTitle {
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.completedSubtitle {
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 8px;
+}
+
+.completedTask {
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 48px;
+}

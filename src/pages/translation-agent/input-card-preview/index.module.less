@@ -1,0 +1,219 @@
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 402px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: calc(var(--safe-area-inset-top, 0px) + 16px) 20px calc(var(--safe-area-inset-bottom, 0px) + 16px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+.stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-elements-l);
+  padding-bottom: var(--space-elements-m);
+}
+
+.card {
+  width: 362px;
+  max-width: 100%;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--container-bs-default);
+  background: var(--container-primary);
+  box-sizing: border-box;
+}
+
+.content {
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-l);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.cardTitle {
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.langPanel {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100px;
+  padding: 26px 0;
+  border-radius: var(--radius-comp1);
+  background: var(--container-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.langPanelSimultaneous {
+  align-items: center;
+}
+
+.langRowSimultaneous {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-elements-l);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.langColumnSolo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.langRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.langCell {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  justify-self: stretch;
+  width: 100%;
+}
+
+.langColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-elements-xxs);
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.roleLabel {
+  margin: 0;
+  max-width: 100%;
+  text-align: left;
+  color: var(--text-secondary);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.langValueRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-elements-xxs);
+  max-width: 100%;
+}
+
+.langValue {
+  margin: 0;
+  color: var(--text-primary);
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.langChevron {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  display: block;
+  transform: rotate(90deg);
+  transform-origin: center;
+}
+
+.swapBtn {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  justify-self: center;
+}
+
+.swapIcon {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.cardFooter {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-m);
+  width: 100%;
+}
+
+.featureRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xxs);
+  min-width: 0;
+}
+
+.modeIcon {
+  flex-shrink: 0;
+  display: block;
+}
+
+.featureLabel {
+  margin: 0;
+  color: var(--text-bt-default);
+}
+
+.confirmBtn {
+  flex-shrink: 0;
+  margin: 0;
+  box-sizing: border-box;
+  width: 100px;
+  height: var(--size-button-xs);
+  padding: 4px 17px;
+  border: none;
+  border-radius: var(--radius-comp0);
+  background: var(--icon-primary);
+  color: var(--text-inverse);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

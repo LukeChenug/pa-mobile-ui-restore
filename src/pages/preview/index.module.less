@@ -1,0 +1,122 @@
+// 全屏背景层
+.fullScreenBackground {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #f5f5f5;
+  z-index: -1; // 放在最底层
+}
+
+.previewPage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  padding: 0; // 移除内边距，由子元素控制
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; // 垂直居中
+  box-sizing: border-box;
+  overflow: hidden; // 禁止滚动
+  z-index: 1;
+
+  // 禁止 body 滚动
+  :global {
+    body {
+      overflow: hidden !important;
+    }
+  }
+}
+
+.pageSelector {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-elements-s);
+  margin-bottom: var(--space-elements-l);
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 600px;
+  flex-shrink: 0; // 防止压缩
+  position: absolute; // 绝对定位在顶部
+  top: var(--space-elements-l);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.selectorButton {
+  padding: var(--space-elements-xs) var(--space-elements-l);
+  border: 1px solid rgba(43, 45, 40, 0.1);
+  border-radius: var(--radius-comp1);
+  background: #fff;
+  color: var(--text-primary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  &:hover {
+    background: #fafafa;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.selectorButtonActive {
+  background: var(--text-primary);
+  color: var(--text-inverse);
+  border-color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+// 返回按钮
+.backButton {
+  position: absolute;
+  top: var(--space-elements-l); // 使用 token，20px
+  left: var(--space-elements-l); // 使用 token，20px
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xxs); // 使用 token，4px
+  padding: var(--space-elements-xs) var(--space-elements-m); // 使用 token，8px 16px
+  background: var(--text-inverse);
+  border: 1px solid var(--text-primary-disabled);
+  border-radius: var(--radius-comp1); // 使用 token，16px
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  &:hover {
+    background: #fafafa;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.backIcon {
+  font-size: var(--space-elements-l); // 使用 token，20px
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+}
+
+.backText {
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1;
+}

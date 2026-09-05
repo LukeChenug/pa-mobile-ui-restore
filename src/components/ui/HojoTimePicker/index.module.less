@@ -1,0 +1,11 @@
+.timePickerContainer {
+  width: 100%;
+  height: 100%;
+  // 修复 @use-gesture 的 touch-action 警告
+  :global {
+    .adm-picker-view-column-wheel {
+      touch-action: none;
+    }
+  }
+}
+

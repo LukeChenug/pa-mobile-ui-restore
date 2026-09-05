@@ -1,0 +1,321 @@
+/* Figma dialog-desktop-m — 800×622 桌面端订阅弹窗；Token 对齐 guide.html / theme-token.light.less */
+
+@project-font-stack: var(--font-montserrat-name), var(--font-notosanssc-name), 'Montserrat', 'Noto Sans SC', sans-serif;
+
+.pageRoot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  background: #e5e5e5;
+  font-family: @project-font-stack;
+
+  :global {
+    button {
+      font-family: inherit;
+    }
+  }
+}
+
+.reopenBtn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: var(--space-elements-s) var(--space-elements-l);
+  border: var(--border-width-default) solid var(--border-weak-default);
+  border-radius: var(--radius-comp1);
+  background: var(--container-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-info-default);
+    outline-offset: 2px;
+  }
+}
+
+.modalRootInPreview {
+  pointer-events: auto;
+}
+
+.subscriptionModal {
+  --hojo-modal-max-height: none;
+
+  :global {
+    .h5-omni-modal-content,
+    .ant-modal-content {
+      max-height: none !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+
+    .h5-omni-modal-body,
+    .ant-modal-body {
+      margin-top: 0 !important;
+      flex: 0 0 auto !important;
+      min-height: unset !important;
+      overflow: visible !important;
+    }
+  }
+}
+
+.subscriptionModalProOnly {
+  :global {
+    .h5-omni-modal-body,
+    .ant-modal-body {
+      position: relative;
+    }
+  }
+}
+
+.mobileSubNotice {
+  position: relative;
+  align-self: stretch;
+  width: calc(100% - var(--size-icon-xl) - var(--space-elements-xl));
+  max-width: calc(100% - var(--size-icon-xl) - var(--space-elements-xl));
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-elements-xs);
+  padding: var(--space-elements-xs) var(--space-elements-s);
+  margin-bottom: var(--space-elements-s);
+  border-radius: var(--radius-comp0);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--container-primary);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--text-error-default);
+    opacity: 0.08;
+    pointer-events: none;
+  }
+}
+
+.mobileSubNoticeIcon {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.mobileSubNoticeText {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.modalContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--text-primary);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.heroLogo {
+  flex-shrink: 0;
+}
+
+.heroTitle {
+  margin-top: var(--space-elements-s) !important;
+  color: var(--text-title);
+}
+
+.heroCompact .heroTitle {
+  margin-top: 0 !important;
+}
+
+.billingSwitch {
+  margin-top: var(--space-elements-l);
+  width: min(100%, 288px);
+  height: var(--size-comph-s);
+  box-sizing: border-box;
+  border-radius: var(--radius-comp1);
+  background-color: var(--container-secondary);
+  padding: var(--space-element-xxs);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-elements-xxxs);
+}
+
+.billingTab {
+  height: 100%;
+  min-height: 0;
+  border: none;
+  border-radius: var(--radius-comp0);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-info-default);
+    outline-offset: 2px;
+  }
+}
+
+.billingTabActive {
+  margin: var(--space-elements-xxs);
+  height: calc(100% - 2 * var(--space-elements-xxs));
+  box-sizing: border-box;
+  background-color: var(--container-primary);
+  color: var(--text-title);
+  box-shadow: 0 1px 4px rgba(43, 45, 40, 0.08);
+}
+
+.planGrid {
+  margin-top: var(--space-elements-l);
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: var(--space-elements-m);
+}
+
+.planGridProOnly {
+  grid-template-columns: 1fr;
+}
+
+.planCard {
+  box-sizing: border-box;
+  border: var(--border-width-default) solid var(--border-weak-default);
+  border-radius: var(--radius-card);
+  background: var(--container-primary);
+  padding: var(--space-card-padding-left-right-xs);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.planCardFull {
+  width: 100%;
+}
+
+.planName {
+  margin: 0 !important;
+  color: var(--text-title);
+}
+
+.planPriceRow {
+  margin-top: var(--space-elements-xs);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-elements-xs);
+}
+
+.planPrice {
+  margin: var(--space-elements-xs) 0 0;
+  color: var(--text-title);
+}
+
+.freeTrialTag {
+  height: 24px;
+  padding: var(--space-elements-min) var(--space-card-padding-left-right-xxs);
+  border-radius: 999px;
+  border: 1px solid var(--text-bt-default);
+  background-color: var(--container-bt-weak-default);
+  color: var(--text-bt-default);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.benefitList {
+  margin-top: var(--space-elements-m);
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xs);
+  padding: 0;
+  list-style: none;
+}
+
+.benefitItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-elements-xs);
+}
+
+.benefitCheck {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.benefitText {
+  color: var(--text-primary);
+}
+
+.planCta {
+  flex-shrink: 0;
+  min-height: var(--size-comph-s);
+}
+
+.planBottom {
+  margin-top: auto;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xs);
+  padding-top: var(--space-elements-l);
+}
+
+.renewTip {
+  margin: 0 !important;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.renewTipPlaceholder {
+  visibility: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+
+.footerLinks {
+  margin-top: var(--space-elements-l);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-elements-s);
+}
+
+.footerLink {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text-info-default);
+    outline-offset: 2px;
+    border-radius: var(--radius-comp0);
+  }
+}
+
+.footerDivider {
+  color: var(--text-primary-disabled);
+}

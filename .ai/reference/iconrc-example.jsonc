@@ -1,0 +1,61 @@
+// pa-omni-ui 的 .iconrc.json 示例(带注释)
+// 真正放进项目时,删掉所有 // 注释并改名为 .iconrc.json(不带 .jsonc 后缀)
+{
+  "$schema": "https://internal/iconrc.schema.json",
+
+  // ─── Figma 信源 ───────────────────────────────────────
+  "figma": {
+    // 从 Figma URL 提取:figma.com/design/<fileKey>/<name>
+    "fileKey": "REPLACE_WITH_YOUR_FIGMA_FILE_KEY",
+
+    // 环境变量名,不存 token 明文。Shell 里要先 export:
+    //   export FIGMA_TOKEN=figd_xxxxxx
+    "tokenEnv": "FIGMA_TOKEN",
+
+    // 可选:展示 Board 的 node ID。配置后整批同步会扫这个 Board 下的所有 icon instance
+    "boardNodeId": "1166:4144"
+  },
+
+  // ─── 资源分类(每类一个对象)────────────────────────
+  "categories": [
+    {
+      // ─ System(单色矢量,通常可附 color)──────────
+      "name": "system",
+      "prefix": "system-",
+      "out": "public/assets/pa/icon/system",
+      "registry": "src/pages/ui-component/iconLibrary/registry/system-entries.ts",
+      "registryArrayName": "PA_SYSTEM_ICON_LIBRARY_ENTRIES",
+      "format": "svg",
+      "allowColor": true,
+      "componentNamePrefix": "PaIcon"
+    },
+    {
+      // ─ Business(品牌渐变 + 噪点,不可附 color)───
+      "name": "business",
+      "prefix": "business-",
+      "out": "public/assets/pa/icon/business",
+      "registry": "src/pages/ui-component/iconLibrary/registry/business-entries.ts",
+      "registryArrayName": "PA_BUSINESS_ICON_LIBRARY_ENTRIES",
+      "format": "svg",
+      "allowColor": false,
+      // 噪点参数统一(详见 reference/post-process-noise.md)
+      "postProcess": ["unify-noise-filter"],
+      "componentNamePrefix": "PaBizIcon"
+    },
+    {
+      // ─ Logo(第三方品牌 SVG,与 business 同目录,无注册表)─
+      "name": "logo",
+      "prefix": "business-logo-",
+      "out": "public/assets/pa/icon/business",
+      "registry": null,       // 不入注册表
+      "format": "svg",
+      "allowColor": false     // 品牌彩色,渲染不传 color
+    }
+  ],
+
+  // ─── 项目侧 wrapper 组件(信息性,用于文档/snippet)─
+  "wrapper": {
+    "component": "HojoRemoteSvgIcon",
+    "importPath": "@/components/ui/HojoRemoteSvgIcon"
+  }
+}

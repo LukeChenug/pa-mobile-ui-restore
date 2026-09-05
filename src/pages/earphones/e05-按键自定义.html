@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>按键自定义</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    p, h1, h2, h3, h4, h5, h6 {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: var(--spaceElementsMin);
+      background: transparent;
+    }
+
+    :root {
+      --iconPrimary: #2B2D28;
+      --textPrimary: #2B2D28;
+      --textTitle: #2B2D28;
+      --textSecondary: #2B2D2880;
+      --containerPrimary: #FFFFFF;
+      --containerSecondary: #2B2D280D;
+      --Background: #F4F4F4;
+      --dividerList: #2B2D281A;
+      --radiusComp1: 10px;
+      --radiusComp0: 8px;
+      --spaceElementsMin: 0px;
+      --spaceElementsXxxs: 2px;
+      --spaceElementXxs: 4px;
+      --spaceElementsXs: 8px;
+      --spaceElementsS: 12px;
+      --spaceElementsM: 16px;
+      --spaceElementsL: 20px;
+      --spaceElementsXl: 24px;
+      --sizeIconXs: 16px;
+      --sizeIconM: 24px;
+      --sizeComphS: 44px;
+      --sizeAvatarS: 44px;
+      --app-frame-width: 402px;
+      --app-frame-height: 874px;
+    }
+
+    .cnHeadlineXsStrong { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMsStrong { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMs { font-size: 16px; font-weight: 400; line-height: 1.3; }
+    .cnBodyM { font-size: 14px; font-weight: 400; line-height: 1.6; }
+
+    html, body {
+      background-color: var(--Background);
+      color: var(--textPrimary);
+      font-family: 'Montserrat', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100%;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: var(--spaceElementsM) var(--spaceElementsMin);
+      box-sizing: border-box;
+    }
+
+    .keymap-app {
+      width: var(--app-frame-width);
+      max-width: 100%;
+      height: var(--app-frame-height);
+      max-height: 100dvh;
+      min-height: 0;
+      margin: 0 auto;
+      background-color: var(--Background);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(43, 45, 40, 0.12);
+    }
+
+    .keymap-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+    }
+
+    .keymap-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .floating-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .floating-header::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--sizeAvatarS) * 2);
+      background-color: color-mix(in srgb, var(--Background) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .status-bar {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 var(--spaceElementsL);
+      color: var(--textPrimary);
+    }
+
+    .status-bar-icons {
+      display: flex;
+      gap: var(--spaceElementXxs);
+      margin-bottom: 0;
+    }
+
+    .nav-header {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 var(--spaceElementsL);
+    }
+
+    .nav-back {
+      position: absolute;
+      left: var(--spaceElementsXl);
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .keymap-body {
+      padding: 0 0 var(--spaceElementsXl);
+    }
+
+    .keymap-segment {
+      width: auto;
+      height: 100%;
+      background-color: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spaceElementsXl);
+    }
+
+    .keymap-segment-tab {
+      height: auto;
+      border: none;
+      background: transparent;
+      color: var(--textSecondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    .keymap-segment-tab.is-active {
+      color: var(--textTitle);
+      font-weight: 600;
+    }
+
+    .keymap-list {
+      display: flex;
+      flex-direction: column;
+      padding: 0 var(--spaceElementsL);
+      background-color: transparent;
+    }
+
+    .keymap-row {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spaceElementsM);
+      border-bottom: 0.5px solid var(--dividerList);
+    }
+
+    .keymap-row-label {
+      color: var(--textTitle);
+    }
+
+    .keymap-row-right {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spaceElementsXs);
+      color: var(--textSecondary);
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .keymap-row-value {
+      color: var(--textSecondary);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .keymap-icon-arrow-down {
+      width: var(--sizeIconXs);
+      height: var(--sizeIconXs);
+      background-color: var(--textSecondary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-swap.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-swap.svg');
+      mask-size: contain;
+      -webkit-mask-size: contain;
+      mask-repeat: no-repeat;
+      -webkit-mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-position: center;
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="keymap-app">
+    <div class="keymap-scroll">
+      <header class="floating-header" aria-label="页面顶部">
+        <div class="status-bar">
+          <span class="cnHeadlineXsStrong">9:41</span>
+          <div class="status-bar-icons">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M1 10H3V7H1V10ZM5 10H7V5H5V10ZM9 10H11V3H9V10ZM13 10H15V1H13V10Z" fill="var(--iconPrimary)"/></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="2.5" stroke="var(--iconPrimary)"/><rect x="3" y="3" width="16" height="6" rx="1" fill="var(--iconPrimary)"/></svg>
+          </div>
+        </div>
+        <div class="nav-header">
+          <a href="./002耳机控制.html" class="nav-back" aria-label="返回">
+            <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-back.svg" alt="" width="24" height="24">
+          </a>
+          <div class="keymap-segment" role="tablist" aria-label="耳机选择">
+            <button type="button" class="keymap-segment-tab cnHeadlineMsStrong is-active" role="tab" aria-selected="true">左耳</button>
+            <button type="button" class="keymap-segment-tab cnHeadlineMs" role="tab" aria-selected="false">右耳</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="keymap-body">
+        <section class="keymap-list" aria-label="按键自定义列表">
+          <div class="keymap-row">
+            <span class="cnHeadlineMs keymap-row-label">按压 1 次</span>
+            <span class="keymap-row-right">
+              <span class="cnBodyM keymap-row-value">无</span>
+              <span class="keymap-icon-arrow-down" aria-hidden="true"></span>
+            </span>
+          </div>
+          <div class="keymap-row">
+            <span class="cnHeadlineMs keymap-row-label">按压 2 次</span>
+            <span class="keymap-row-right">
+              <span class="cnBodyM keymap-row-value">上一首</span>
+              <span class="keymap-icon-arrow-down" aria-hidden="true"></span>
+            </span>
+          </div>
+          <div class="keymap-row">
+            <span class="cnHeadlineMs keymap-row-label">按压 3 次</span>
+            <span class="keymap-row-right">
+              <span class="cnBodyM keymap-row-value">下一首</span>
+              <span class="keymap-icon-arrow-down" aria-hidden="true"></span>
+            </span>
+          </div>
+          <div class="keymap-row">
+            <span class="cnHeadlineMs keymap-row-label">按压 4 次</span>
+            <span class="keymap-row-right">
+              <span class="cnBodyM keymap-row-value">无</span>
+              <span class="keymap-icon-arrow-down" aria-hidden="true"></span>
+            </span>
+          </div>
+          <div class="keymap-row">
+            <span class="cnHeadlineMs keymap-row-label">按压 5 次</span>
+            <span class="keymap-row-right">
+              <span class="cnBodyM keymap-row-value">无</span>
+              <span class="keymap-icon-arrow-down" aria-hidden="true"></span>
+            </span>
+          </div>
+          <div class="keymap-row">
+            <span class="cnHeadlineMs keymap-row-label">长按</span>
+            <span class="keymap-row-right">
+              <span class="cnBodyM keymap-row-value">语音助手</span>
+              <span class="keymap-icon-arrow-down" aria-hidden="true"></span>
+            </span>
+          </div>
+          <div class="keymap-row">
+            <span class="cnHeadlineMs keymap-row-label">超长按</span>
+            <span class="keymap-row-right">
+              <span class="cnBodyM keymap-row-value">开始录音</span>
+              <span class="keymap-icon-arrow-down" aria-hidden="true"></span>
+            </span>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var tabs = document.querySelectorAll('.keymap-segment-tab');
+      tabs.forEach(function(tab) {
+        tab.addEventListener('click', function() {
+          tabs.forEach(function(item) {
+            var active = item === tab;
+            item.classList.toggle('is-active', active);
+            item.classList.toggle('cnHeadlineMsStrong', active);
+            item.classList.toggle('cnHeadlineMs', !active);
+            item.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

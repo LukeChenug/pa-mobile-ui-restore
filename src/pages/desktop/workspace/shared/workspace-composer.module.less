@@ -1,0 +1,182 @@
+.composerWrap {
+  flex-shrink: 0;
+  margin-top: auto;
+  padding: 0 var(--space-elements-l) 38px 0;
+}
+
+.composer {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 750px;
+  height: 138px;
+  padding: var(--space-elements-m);
+  border: 1px solid var(--border-weak-default);
+  border-radius: 20px;
+  background: var(--container-primary);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.composerInputRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-elements-xxs);
+  flex: 1;
+  min-height: 0;
+}
+
+.composerCaret {
+  width: 1px;
+  height: 19px;
+  margin-top: 1px;
+  background: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.composerPlaceholder {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+.composerToolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.composerIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+
+  :global(.anticon) {
+    display: inline-flex;
+    line-height: 0;
+    font-size: inherit;
+  }
+}
+
+.iconAdd {
+  .composerIcon();
+  width: 18.286px;
+  height: 18.286px;
+  font-size: 13.333px;
+}
+
+.iconModel {
+  .composerIcon();
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+}
+
+.iconChevron {
+  .composerIcon();
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+}
+
+.iconMic {
+  .composerIcon();
+  width: 18.286px;
+  height: 18.286px;
+  font-size: 18.286px;
+}
+
+.iconSend {
+  .composerIcon();
+  width: 19.692px;
+  height: 19.692px;
+  font-size: 19.692px;
+}
+
+.composerAddBtn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 32px;
+  padding: 0;
+  border: 0.5px solid #f8f8f8;
+  border-radius: 22.857px;
+  background: var(--container-secondary);
+  color: var(--icon-primary);
+  cursor: pointer;
+}
+
+.modelPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-xxs);
+  width: 113px;
+  height: 32px;
+  padding: 0 8px 0 10px;
+  border: none;
+  border-radius: 22.857px;
+  background: var(--icon-primary);
+  color: var(--text-inverse);
+  cursor: pointer;
+  font-family: inherit;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.modelPillMain {
+  display: inline-flex;
+  align-items: center;
+  gap: 4.571px;
+  min-width: 0;
+}
+
+.modelLabel {
+  color: var(--text-inverse);
+  white-space: nowrap;
+  font-size: 13.714px;
+  line-height: 1.3;
+}
+
+.composerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  margin-left: auto;
+}
+
+.micBtn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 32px;
+  padding: 0;
+  border: 0.5px solid #f8f8f8;
+  border-radius: 22.857px;
+  background: #f0f0f0;
+  color: var(--icon-primary);
+  cursor: pointer;
+}
+
+.sendBtn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 32px;
+  padding: 0;
+  border: 0.5px solid #f8f8f8;
+  border-radius: 24.615px;
+  background: #cacac9;
+  color: var(--text-inverse);
+  cursor: not-allowed;
+}

@@ -1,0 +1,71 @@
+const translation = {
+  pageTitle: '予定を追加',
+  actions: {
+    close: '閉じる',
+    done: '完了',
+    addAttachment: '添付を追加',
+  },
+  common: {
+    enterPlaceholder: '入力してください',
+  },
+  dateFormats: {
+    short: 'M月d日',
+    full: 'yyyy年M月d日',
+  },
+  defaults: {
+    trainingDuration: '1時間',
+  },
+  scheduleTypes: {
+    normal: { name: '通常', titlePlaceholder: '予定タイトル' },
+    sports: { name: '運動', titlePlaceholder: '運動を追加' },
+    meeting: { name: '会議', titlePlaceholder: '会議を追加' },
+    movie: { name: '映画', titlePlaceholder: '映画を追加' },
+    flight: { name: 'フライト', titlePlaceholder: 'フライトを追加' },
+    train: { name: '電車', titlePlaceholder: '電車を追加' },
+  },
+  repeat: {
+    none: '繰り返さない',
+    daily: '毎日',
+    weekly: '毎週',
+    monthly: '毎月',
+    yearly: '毎年',
+  },
+  remind: {
+    none: '通知しない',
+    '5min': '5分前',
+    '15min': '15分前',
+    '30min': '30分前',
+    '1hour': '1時間前',
+    '1day': '1日前',
+  },
+  fields: {
+    scheduleType: '予定タイプ',
+    scheduleTypePicker: '予定タイプを選択',
+    meetingMinutes: { label: '議事録', placeholder: '関連付けてください' },
+    meetingLink: { label: '会議リンク', placeholder: '会議URL' },
+    cinemaInfo: { label: '映画館情報', placeholder: '映画館情報を入力してください' },
+    movieSeatNumber: { label: '座席番号', placeholder: '座席番号を追加' },
+    flightNumber: { label: '便名', placeholder: '便名を入力してください' },
+    flightDepartureDate: { label: '出発日' },
+    flightSeatNumber: { label: '座席番号', placeholder: '座席番号を追加' },
+    gateNumber: { label: '搭乗口' },
+    trainingDuration: { label: '運動時間' },
+    heartRateRange: { label: '心拍数', placeholder: '心拍数の範囲を入力してください' },
+    trainNumber: { label: '列車番号' },
+    departureStation: { label: '出発駅' },
+    arrivalStation: { label: '到着駅' },
+    startTime: '開始時間',
+    endTime: '終了時間',
+    repeat: '繰り返し',
+    remind: '通知',
+    participants: { label: '参加者' },
+    location: { label: '場所' },
+    note: { placeholder: '今日は少しのんびりしたいですか?' },
+  },
+  aiSuggestion: {
+    title: 'AI動的提案',
+    description: '有効にすると、毎日の予定に応じて提案が動的に更新されます。',
+  },
+};
+
+export default translation;

@@ -1,0 +1,34 @@
+/* Figma 3040:6243「设置-一级分类」：顶栏 50px 区 + px20 py13；组标题 pt20 pb10 px20；行间 p20；组间细分割线（稿 3040:6280–6281） */
+.container {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: var(--space-elements-xl);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.sectionTitle {
+  padding: var(--space-elements-l) var(--space-elements-l) 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sectionTitleText {
+  color: var(--text-secondary);
+}

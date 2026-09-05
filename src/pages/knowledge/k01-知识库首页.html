@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库首页</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* CSS重置 - 必须放在样式表最开头 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* 特别重要：p和h标签必须重置 */
+    p, h1, h2, h3, h4, h5, h6 {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    /* 隐藏滚动条但允许滚动 */
+    ::-webkit-scrollbar {
+      width: var(--spaceElementsMin);
+      background: transparent;
+    }
+
+    :root {
+      /* 文字图标颜色 Text Color */
+      --iconPrimary: #2B2D28;
+      --iconInverseVar: #FFFFFFE6;
+      --textPrimary: #2B2D28;
+      --textTitle: #2B2D28;
+      --textPrimaryDisabled: #2B2D281A;
+      --textInverse: #FFFFFF;
+      --textInverseVar: #FFFFFF;
+      --textSecondary: #2B2D2880;
+      --textErrorDefault: #EF2727;
+      --textInfoDefault: #7280D3;
+      --textWarningDefault: #E08C3A;
+      --textCautionDefault: #F5AA65;
+      --textMethodDefault: #DAF991;
+      --textSuccessDefault: #2A8A5A;
+      --textBtDefault: #997B1B;
+
+      /* 容器色 Container */
+      --containerPrimary: #FFFFFF;
+      --containerPrimaryWeather: #3F71CAB3;
+      --containerSecondary: #2B2D280D;
+      --containerTertiary: #D7E2F9;
+      --containerFifth: #E4F2DD;
+      --containerPrimaryDisabled: #D3D3D3;
+      --containerBpDefault: #2B2D28;
+      --containerBpPress: #2B2D28;
+      --containerBpDisabled: #2B2D28;
+      --containerBsDefault: #0000001A;
+      --containerBsPress: #0000001A;
+      --containerBsDisabled: #FFFFFF66;
+      --containerBpWeakDefault: #D7E2F9;
+      --containerErrorWeakDefault: #D94838;
+      --containerWarningWeakDefault: #F9E291;
+      --containerInfoWeakDefault: #E4F2DD;
+      --containerCautionWeakDefault: #F9E291;
+      --containerSwitchOffDisabled: #FFFFFF66;
+      --containerBtWeakDefault: #EDECE1;
+      --Background: #F4F4F4;
+
+      /* 边框/分割线 Border/Divider */
+      --dividerDefault: #FFFFFF33;
+      --dividerList: #2B2D281A;
+      --dividerBp: #67A78D;
+      --borderWeakDefault: #2B2D281A;
+      --borderBtWeakDefault: #E6E5D9;
+      --borderDefault: #FFFFFF;
+
+      /* 图表色 */
+      --chartBorderRain: #AEE0CC;
+      --chartBgRain: #AEE0CC1A;
+
+      /* 圆角 Radius */
+      --radiusImageS: 4px;
+      --radiusImageM: 8px;
+      --radiusInCard: 10px;
+      --radiusCard: 16px;
+      --radiusComp1: 10px;
+      --radiusComp2: 4px;
+      --radiusChat: 16px;
+      --radiusSheet: 20px;
+      --radiusComp0: 8px;
+
+      /* 间距 Spacing */
+      --spaceElementsMin: 0px;
+      --spaceElementsXxxs: 2px;
+      --spaceElementXxs: 4px;
+      --spaceElementsXs: 8px;
+      --spaceElementsS: 12px;
+      --spaceElementsM: 16px;
+      --spaceElementsL: 20px;
+      --spaceElementsXl: 24px;
+      --spaceCardPaddingUpdownS: 20px;
+      --spaceCardPaddingLeftRightS: 20px;
+      --spaceCardPaddingUpdownXs: 12px;
+      --spaceCardPaddingLeftRightXs: 16px;
+      --spaceCardPaddingXms: 12px;
+      --spaceCardPaddingLeftRightXxs: 8px;
+      --spaceCardPaddingLeftRightXxxs: 4px;
+
+      /* 图标尺寸 Icon Size */
+      --sizeIconXs: 16px;
+      --sizeIconM: 24px;
+      --sizeIconXl: 36px;
+      --sizeIconXxl: 48px;
+      --sizeIconTab: 36px;
+
+      /* 组件尺寸 Component Size */
+      --sizeCompXxxs: 16px;
+      --sizeComphXxs: 20px;
+      --sizeComphXs: 28px;
+      --sizeComphS: 44px;
+      --sizeComphM: 52px;
+      --sizeSwitch: 22px;
+      --sizeComphMin: 4px;
+      --sizeComphWM: 40px;
+      --sizeComphWXl: 88px;
+      --sizeComphWXxl: 104px;
+      --sizeAvatarL: 100px;
+      --sizeAvatarM: 64px;
+      --sizeAvatarS: 44px;
+      --sizeAvatarXs: 32px;
+      --sizeAvatarXxs: 18px;
+      --sizeButtonXs: 34px;
+
+      /* 渐变蒙层 */
+      --containerLinearGradient: linear-gradient(0deg, #ECECEC 0%, rgba(236,236,236,0.00) 50%);
+    }
+
+    /* 字体样式类 */
+    .cnHeadlineXxsStrong { font-size: 12px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineXsStrong { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineSStrong { font-size: 24px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMStrong { font-size: 28px; font-weight: 600; line-height: 1.3; }
+    .cnBodyXs { font-size: 10px; font-weight: 400; line-height: 1.3; }
+    .cnBodyS { font-size: 12px; font-weight: 400; line-height: 1.3; }
+    .cnBodyM { font-size: 14px; font-weight: 400; line-height: 1.6; }
+    .cnBodyL { font-size: 16px; font-weight: 400; line-height: 1.6; }
+    .cnDisplayLStrong { font-size: 60px; font-weight: 600; line-height: 1.3; }
+    .cnDisplayMStrong { font-size: 48px; font-weight: 600; line-height: 1.3; }
+    .cnDisplayXsStrong { font-size: 28px; font-weight: 600; line-height: 1.3; }
+    .cnDisplayXxsStrong { font-size: 20px; font-weight: 600; line-height: 1.3; }
+    .cnDisplayXxs { font-size: 20px; font-weight: 400; line-height: 1.3; }
+    .cnDisplayXxxsStrong { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMsStrong { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMs { font-size: 16px; font-weight: 400; line-height: 1.3; }
+    .cnHeadlineCustom { font-size: 20px; font-weight: 600; line-height: 1.6; }
+    .cnBodyXl { font-size: 20px; font-weight: 400; line-height: 1.3; }
+    .cnAiHeadlineXsStrong { font-family: JetBrains Mono; font-size: 14px; font-weight: 600; line-height: 1.3; letter-spacing: -0.03em; }
+    .cnAiHeadlineXxs { font-family: JetBrains Mono; font-size: 12px; font-weight: 600; line-height: 1.3; letter-spacing: -0.03em; }
+    .cnBodyMTight { font-size: 14px; font-weight: 400; line-height: 1.3; }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--Background);
+      font-family: 'Montserrat', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--textPrimary);
+    }
+
+    .card-container {
+      width: 402px;
+      height: 874px;
+      max-height: 874px;
+      background-color: var(--Background);
+      background-size: cover;
+      border: 1px solid var(--borderWeakDefault);
+      overflow-x: hidden;
+      overflow-y: auto;
+      display: block;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+    }
+
+    .header-section {
+      background-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/knowledge/kg-background.png');
+      background-size: cover;
+      background-position: center;
+      width: 100%;
+      height: 364px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: var(--spaceElementsL);
+      margin-top: calc(-2 * var(--sizeAvatarS));
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 悬浮头部：状态栏 + 标题栏，严格遵循 guide 组件 */
+    .floating-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .floating-header::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--sizeAvatarS) * 2);
+      background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--Background) 85%, transparent) 0%,
+        color-mix(in srgb, var(--Background) 60%, transparent) 70%,
+        color-mix(in srgb, var(--Background) 20%, transparent) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .floating-header .status-bar {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 var(--spaceElementsL);
+      color: var(--textPrimary);
+    }
+
+    .floating-header .nav-header {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      position: relative;
+      padding: 0 var(--spaceElementsL);
+
+    }
+
+    .floating-header .nav-back {
+      position: absolute;
+      left: var(--spaceElementsXl);
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      cursor: pointer;
+    }
+
+    .floating-header .nav-title {
+      color: var(--textTitle);
+    }
+
+    .floating-header .nav-upload {
+      position: absolute;
+      right: var(--spaceElementsXl);
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .floating-header .nav-upload-icon {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      flex-shrink: 0;
+      background-color: var(--iconPrimary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-upload.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-upload.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .floating-header .nav-upload-badge {
+      position: absolute;
+      left: 100%;
+      top: 0;
+      transform: translate(-50%, -50%);
+      min-width: var(--sizeComphXxs);
+      height: var(--sizeComphXxs);
+      padding: 0 var(--spaceElementXxs);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--textBtDefault);
+      color: var(--textInverse);
+      border-radius: var(--sizeComphXxs);
+      border: 2px solid var(--Background);
+      cursor: pointer;
+    }
+
+    /* 底部浮层：固定吸附页面底部，不随滚动 */
+    .bottom-sheet-overlay {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 402px;
+      height: 874px;
+      /* background-color: rgba(43, 45, 40, 0.4); */
+      z-index: 200;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .bottom-sheet-overlay.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .bottom-sheet {
+      width: 100%;
+      background-color: var(--containerPrimary);
+      border-radius: var(--radiusSheet) var(--radiusSheet) 0 0;
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      box-shadow: 0 -4px 20px rgba(43, 45, 40, 0.08);
+      transform: translateY(100%);
+      transition: transform 0.25s ease;
+    }
+
+    .bottom-sheet-overlay.is-visible .bottom-sheet {
+      transform: translateY(0);
+    }
+
+    .bottom-sheet-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsM);
+    }
+
+    .bottom-sheet-icon-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--spaceElementsXs);
+      background-color: var(--containerSecondary);
+      border-radius: var(--radiusInCard);
+      flex-shrink: 0;
+    }
+
+    .bottom-sheet-icon {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+
+    .bottom-sheet-text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementXxs);
+    }
+
+    .bottom-sheet-title {
+      color: var(--textTitle);
+    }
+
+    .bottom-sheet-subtitle {
+      color: var(--textSecondary);
+    }
+
+    .bottom-sheet-header {
+      cursor: pointer;
+    }
+
+    .bottom-sheet-chevron {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      flex-shrink: 0;
+      background-color: var(--iconPrimary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-arraw.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-arraw.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      transform: rotate(-90deg);
+      transition: transform 0.25s ease;
+    }
+
+    .bottom-sheet.is-expanded .bottom-sheet-chevron {
+      transform: rotate(90deg);
+    }
+
+    /* 进度步骤条：严格遵循 guide 规范，折叠/展开与浮层弹起动效一致 */
+    .bottom-sheet-detail {
+      max-height: 0;
+      margin-top: 0;
+      padding-top: 0;
+      overflow: hidden;
+      border-top: 0.5px solid transparent;
+      transition: max-height 0.25s ease, margin-top 0.25s ease, padding-top 0.25s ease, border-color 0.25s ease;
+    }
+
+    .bottom-sheet.is-expanded .bottom-sheet-detail {
+      max-height: 480px;
+      margin-top: var(--spaceElementsL);
+      padding-top: var(--spaceElementsL);
+      border-top-color: var(--dividerList);
+    }
+
+    .bottom-sheet-stepper {
+      display: flex;
+      flex-direction: column;
+      padding-left: 8px;
+    }
+
+    .bottom-sheet-step {
+      display: flex;
+      gap: var(--spaceElementsL);
+      padding: var(--spaceElementsXs) 0;
+    }
+
+    .bottom-sheet-step:last-child {
+      border-bottom: none;
+    }
+
+    .bottom-sheet-step-indicator {
+      flex-shrink: 0;
+      width: var(--spaceElementsXl);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      top:6px;
+    }
+
+    .bottom-sheet-step-indicator::before {
+      content: '';
+      position: absolute;
+      top: 12px;
+      bottom: calc(-1 * var(--spaceElementsM));
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      background-color: var(--containerBtWeakDefault);
+    }
+
+    .bottom-sheet-step:last-child .bottom-sheet-step-indicator::before {
+      display: none;
+    }
+
+    .bottom-sheet-step-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--textBtDefault);
+      position: relative;
+      z-index: 1;
+    }
+
+    .bottom-sheet-step-dot.pending {
+      width: 16px;
+      height: 16px;
+      border-radius: 0;
+      background-color: transparent;
+      background-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-loading.svg');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      animation: bottom-sheet-loading-spin 1s linear infinite;
+    }
+
+    @keyframes bottom-sheet-loading-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .bottom-sheet-step-dot.active {
+      width: var(--sizeComphXxs);
+      height: var(--sizeComphXxs);
+      background-color: var(--textBtDefault);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bottom-sheet-step-dot.active .step-check-icon {
+      display: block;
+      width: 12px;
+      height: 12px;
+      background-color: var(--textInverse);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-success.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-success.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .bottom-sheet-step-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementXxs);
+    }
+
+    .bottom-sheet-step-title {
+      color: var(--textPrimary);
+    }
+
+    .bottom-sheet-step-subtitle {
+      color: var(--textSecondary);
+    }
+
+    .bottom-sheet-step.active .bottom-sheet-step-title {
+      color: var(--textBtDefault);
+    }
+
+    .bottom-sheet-step.active .bottom-sheet-step-subtitle {
+      color: var(--textSecondary);
+      opacity: 0.8;
+    }
+
+    .bottom-sheet-step.pending .bottom-sheet-step-title,
+    .bottom-sheet-step.pending .bottom-sheet-step-subtitle {
+      color: var(--textSecondary);
+    }
+
+    /* 底部进度条：贴齐浮层下沿，未完成轨道 + 已完成填充 */
+    .bottom-sheet-progress {
+      height: 2px;
+      margin-top: var(--spaceElementsL);
+      margin-left: calc(-1 * var(--spaceCardPaddingLeftRightS));
+      margin-right: calc(-1 * var(--spaceCardPaddingLeftRightS));
+      margin-bottom: calc(-1 * var(--spaceCardPaddingUpdownS));
+      width: calc(100% + 2 * var(--spaceCardPaddingLeftRightS));
+      background-color: var(--containerBtWeakDefault);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .bottom-sheet-progress-fill {
+      height: 100%;
+      width: var(--bottom-sheet-progress-pct, 62.5%);
+      background-color: var(--textBtDefault);
+      transition: width 0.35s ease;
+    }
+
+    .scroll-content {
+      padding: var(--spaceElementsL);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsM);
+    }
+
+    .top-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spaceElementsM);
+      padding: 0 var(--spaceElementsL);
+      margin-top: auto;
+    }
+
+    .action-card {
+      color: var(--textPrimary);
+      background: var(--containerPrimary);
+      /* border: 1px solid var(--borderBtWeakDefault); */
+      border-radius: var(--radiusComp1);
+      padding: var(--spaceElementsL);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .action-icon-box {
+      width: var(--sizeComphWM);
+      height: var(--sizeComphWM);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--spaceElementsXs);
+    }
+
+    .action-icon-box img {
+      width: 36px;
+      height: 36px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: -8px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsS);
+      color: var(--textPrimary);
+    }
+
+    .filter-toggle {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementXxs);
+      cursor: pointer;
+    }
+
+    .radio-circle {
+      width: var(--sizeIconXs);
+      height: var(--sizeIconXs);
+      border: 1px solid var(--textBtDefault);
+      border-radius: 50%;
+      background-color: transparent;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .radio-circle::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--textBtDefault);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .radio-circle.checked {
+      background-color: var(--containerBtWeakDefault);
+      border-color: var(--textBtDefault);
+    }
+
+    .radio-circle.checked::after {
+      opacity: 1;
+    }
+
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsM);
+    }
+
+    .content-card {
+      background: var(--containerPrimary);
+      border-radius: var(--radiusComp1);
+      padding: var(--spaceElementsL);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsS);
+      border: 1px solid var(--borderWeakDefault);
+    }
+
+    .card-tags {
+      display: flex;
+      gap: var(--spaceElementsXs);
+      align-items: center;
+    }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: var(--sizeComphXxs);
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingLeftRightXxs);
+      border-radius: var(--radiusComp2);
+      white-space: nowrap;
+    }
+
+    .tag-type {
+      border: 1px solid var(--borderBtWeakDefault);
+      background-color: var(--containerBtWeakDefault);
+      color: var(--textBtDefault);
+    }
+
+    .tag-status {
+      background-color: var(--containerFifth);
+      color: var(--textSuccessDefault);
+    }
+
+    .tag-processing {
+      background-color: var(--containerSecondary);
+      color: var(--textBtDefault);
+    }
+
+    .tag-stopped {
+      background-color: var(--containerSecondary);
+      color: var(--textSecondary);
+    }
+
+    .card-stats {
+      display: flex;
+      gap: var(--spaceElementsM);
+      margin-top: var(--spaceElementXxs);
+    }
+
+    .stat-item {
+      flex: 1 1 0;
+      min-width: 88px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsXxxs);
+      align-items: flex-start;
+    }
+
+    .stat-label {
+      color: var(--textSecondary);
+    }
+
+    .stat-value {
+      color: var(--textPrimary);
+    }
+
+    .card-footer {
+      margin-top: var(--spaceElementXxs);
+      border-top: 0.5px solid var(--dividerList);
+      padding-top: var(--spaceElementsS);
+    }
+
+    .card-main {
+      display: flex;
+      gap: var(--radiusComp1);
+    }
+
+    .file-icon {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsXxxs);
+      color: var(--textPrimary);
+    }
+
+    .content-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spaceCardPaddingUpdownXs);
+      margin-top: var(--spaceElementsXs);
+      border-radius: var(--radiusInCard);
+      background-color: var(--containerSecondary);
+      border: 1px solid var(--borderWeakDefault);
+      gap: var(--spaceElementsS);
+    }
+
+    .status-tag {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: var(--spaceElementXxs) var(--spaceCardPaddingXms);
+      border-radius: var(--radiusComp0);
+    }
+
+    .bg-success .status-tag {
+      background-color: var(--textSuccessDefault);
+    }
+
+    .bg-success .status-tag .icon-mask,
+    .bg-success .status-tag span {
+      color: var(--textInverse) !important;
+      background-color: var(--textInverse) !important;
+    }
+
+    .bg-process .status-tag {
+      background-color: var(--containerBpDefault);
+    }
+
+    .bg-process .status-tag .icon-mask,
+    .bg-process .status-tag span {
+      color: var(--textInverse) !important;
+      background-color: var(--textInverse) !important;
+    }
+
+    .bg-warning .status-tag {
+      background-color: var(--textBtDefault);
+    }
+
+    .bg-warning .status-tag .icon-mask,
+    .bg-warning .status-tag span {
+      color: var(--textInverse) !important;
+      background-color: var(--textInverse) !important;
+    }
+
+    .status-bar-left {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsS);
+      flex: 1;
+    }
+
+    .status-bar-right {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .status-arrow-icon {
+      width: var(--sizeIconXs);
+      height: var(--sizeIconXs);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--textSecondary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-arraw.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-arraw.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .manual-archive-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementXxs);
+      padding: var(--spaceElementXxs) var(--radiusInCard);
+      border-radius: var(--radiusComp0);
+      border: 1px solid var(--borderBtWeakDefault);
+      background-color: var(--containerPrimary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .manual-archive-container {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: var(--spaceElementsXs);
+    }
+
+    .manual-archive-btn:hover {
+      opacity: 0.85;
+    }
+
+    .bg-success {
+      background-color: var(--containerFifth);
+    }
+
+    .bg-process {
+      background-color: var(--containerSecondary);
+    }
+
+    .bg-warning {
+      background-color: var(--containerWarningWeakDefault);
+    }
+
+    .icon-mask {
+      background-color: var(--iconPrimary);
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .icon-24 { width: var(--sizeIconM); height: var(--sizeIconM); }
+    .icon-20 { width: var(--sizeComphXxs); height: var(--sizeComphXxs); }
+    .icon-16 { width: var(--sizeIconXs); height: var(--sizeIconXs); }
+
+    .icon-img {
+      width: var(--sizeIconXl);
+      height: var(--sizeIconXl);
+      display: block;
+      object-fit: contain;
+    }
+
+    /* 上传弹窗：从下向上升起，严格遵循 guide 规范 */
+    .upload-popup-overlay {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 402px;
+      height: 874px;
+      background-color: rgba(43, 45, 40, 0.4);
+      z-index: 201;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .upload-popup-overlay.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .upload-popup-sheet {
+      width: 100%;
+      background-color: var(--containerPrimary);
+      border-radius: var(--radiusSheet) var(--radiusSheet) 0 0;
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      box-shadow: 0 -4px 20px rgba(43, 45, 40, 0.08);
+      transform: translateY(100%);
+      transition: transform 0.25s ease;
+    }
+
+    .upload-popup-overlay.is-visible .upload-popup-sheet {
+      transform: translateY(0);
+    }
+
+    .upload-popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: var(--spaceElementsL);
+    }
+
+    .upload-popup-title {
+      color: var(--textTitle);
+    }
+
+    .upload-popup-close {
+      position: absolute;
+      right: 0;
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--iconPrimary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .upload-popup-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsM);
+    }
+
+    .upload-popup-card {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spaceElementsS);
+      padding: var(--spaceElementsL);
+      background-color: var(--containerSecondary);
+      border-radius: var(--radiusInCard);
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .upload-popup-card:hover {
+      background-color: var(--containerBtWeakDefault);
+    }
+
+    .upload-popup-card-icon {
+      width: var(--sizeComphWM);
+      height: var(--sizeComphWM);
+      padding: var(--spaceElementsXs);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--containerPrimary);
+      border-radius: var(--radiusInCard);
+      flex-shrink: 0;
+    }
+
+    .upload-popup-card-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .upload-popup-card-text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementXxs);
+    }
+
+    .upload-popup-card-title {
+      color: var(--textTitle);
+    }
+
+    .upload-popup-card-desc {
+      color: var(--textSecondary);
+    }
+
+    /* 网页链接上传弹窗：复用上传弹窗组件结构，1:1 复刻交互稿 */
+    .web-link-popup-overlay {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 402px;
+      height: 874px;
+      background-color: rgba(43, 45, 40, 0.4);
+      z-index: 202;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .web-link-popup-overlay.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .web-link-popup-sheet {
+      width: 100%;
+      background-color: var(--containerPrimary);
+      border-radius: var(--radiusSheet) var(--radiusSheet) 0 0;
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      box-shadow: 0 -4px 20px rgba(43, 45, 40, 0.08);
+      transform: translateY(100%);
+      transition: transform 0.25s ease;
+    }
+
+    .web-link-popup-overlay.is-visible .web-link-popup-sheet {
+      transform: translateY(0);
+    }
+
+    .web-link-popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: var(--spaceElementsL);
+    }
+
+    .web-link-popup-title {
+      color: var(--textTitle);
+    }
+
+    .web-link-popup-close {
+      position: absolute;
+      right: 0;
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--iconPrimary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    /* 下划线输入框：仅底部细线，无边框框 */
+    .web-link-input-wrap {
+      margin-bottom: 40px;
+    }
+
+    .web-link-input {
+      width: 100%;
+      padding: var(--spaceElementsS) 0;
+      border: none;
+      border-bottom: 1px solid var(--textPrimary);
+      background: transparent;
+      outline: none;
+      color: var(--textPrimary);
+    }
+
+    .web-link-input::placeholder {
+      color: var(--textSecondary);
+    }
+
+    /* 提交按钮：引用 guide 小按钮组件，正常态用 btn-small-primary，不可用态用 btn-small-disabled */
+    .btn-small-primary {
+      height: var(--sizeComphS);
+      min-width: var(--sizeComphWXl);
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingXms);
+      background-color: var(--containerBpDefault);
+      color: var(--textInverse);
+      border-radius: var(--radiusComp1);
+    }
+    /* 引用 guide 小按钮不可用态组件 */
+    .btn-small-disabled {
+      height: var(--sizeComphS);
+      min-width: var(--sizeComphWXl);
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingXms);
+      background-color: var(--containerSecondary);
+      color: var(--textPrimaryDisabled);
+      border-radius: var(--radiusComp1);
+      cursor: not-allowed;
+    }
+    .btn-full { width: 100%; }
+    .web-link-submit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .web-link-submit:hover:not(:disabled) { opacity: 0.9; }
+    .web-link-submit:active:not(:disabled) { opacity: 0.85; }
+
+    .view-more-action {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: var(--spaceElementsMin) 0;
+      cursor: pointer;
+    }
+
+    .view-more-action:hover span {
+      color: var(--textBtDefault);
+    }
+
+    /* 代码规范：样式类替代 inline style */
+    .text-primary { color: var(--textPrimary); }
+    .text-secondary { color: var(--textSecondary); }
+    .status-bar-icons { display: flex; gap: var(--spaceElementXxs); margin-bottom: 0; }
+    .action-card-title { margin-bottom: var(--spaceElementXxs); }
+    .icon-arrow { mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-arraw.svg'); -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-arraw.svg'); background-color: var(--textSecondary); }
+    .spacer-l { height: var(--spaceElementsL); }
+  </style>
+</head>
+<body>
+  <div class="card-container">
+    <!-- 状态栏 + 标题栏：严格使用 guide 浮动头部组件 -->
+    <div class="floating-header">
+      <div class="status-bar">
+        <span class="cnHeadlineXsStrong text-primary">9:41</span>
+        <div class="status-bar-icons">
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10H3V7H1V10ZM5 10H7V5H5V10ZM9 10H11V3H9V10ZM13 10H15V1H13V10Z" fill="var(--iconPrimary)"/></svg>
+          <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="20" height="10" rx="2.5" stroke="var(--iconPrimary)"/><rect x="3" y="3" width="16" height="6" rx="1" fill="var(--iconPrimary)"/></svg>
+        </div>
+      </div>
+      <div class="nav-header">
+        <!--<img class="nav-back" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-back.svg" alt="返回"> -->
+        <div class="nav-title cnHeadlineCustom">知识库</div>
+        <div class="nav-upload">
+          <span class="nav-upload-icon" role="img" aria-label="上传"></span>
+          <span class="nav-upload-badge cnBodyXs">4</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-section">
+      <!-- 顶部功能入口 -->
+      <div class="top-actions">
+        <!-- 知识管理 -->
+        <div class="action-card">
+          <div class="action-icon-box">
+            <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-file.svg" alt="文件管理">
+          </div>
+          <div>
+            <div class="cnHeadlineMsStrong action-card-title">上传</div>
+            <div class="cnBodyS text-secondary">上传图片、文件等</div>
+          </div>
+        </div>
+
+        <!-- 文件管理 -->
+        <div class="action-card">
+          <div class="action-icon-box">
+            <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-knowledge.svg" alt="知识管理">
+         </div>
+          <div>
+            <div class="cnHeadlineMsStrong action-card-title">碎片站</div>
+            <div class="cnBodyS text-secondary">有4个待处理</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-content">
+      
+      <!-- 动态标题 -->
+      <div class="section-header">
+        <div class="user-info">
+          <div>
+            <div class="cnHeadlineMsStrong">最近活跃</div>
+          </div>
+        </div>
+        <div class="filter-toggle" id="filterToggle">
+          <span class="cnBodyS text-secondary">查看知识库</span>
+          <div class="icon-mask icon-16 icon-arrow"></div>
+        </div>
+      </div>
+
+      <!-- 列表内容 -->
+      <div class="feed-list">
+        
+        <!-- 卡片 1: 技能与方法 -->
+        <div class="content-card">
+          <div class="card-tags">
+            <span class="card-tag tag-type cnBodyS">任务型</span>
+            <span class="card-tag tag-processing cnBodyS">进行中</span>
+          </div>
+          <div class="card-text">
+            <div class="cnHeadlineMsStrong">典型的水洗处理豆，通常带有浓郁的茉莉花香和明亮的柠檬酸质。</div>
+          </div>
+          <div class="card-stats">
+            <div class="stat-item">
+              <span class="stat-label cnBodyS">碎片数</span>
+              <span class="stat-value cnHeadlineSStrong">45</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label cnBodyS">脉络数</span>
+              <span class="stat-value cnHeadlineSStrong">5</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label cnBodyS">归档率</span>
+              <span class="stat-value cnHeadlineSStrong">5%</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="cnBodyS text-secondary">更新于 2026-03-11 11:11</div>
+          </div>
+        </div>
+
+        <!-- 卡片 2: 文件类 -->
+        <div class="content-card">
+          <div class="card-tags">
+            <span class="card-tag tag-type cnBodyS">主题型</span>
+            <span class="card-tag tag-stopped cnBodyS">已停止</span>
+          </div>
+            <div class="card-text">
+              <div class="cnHeadlineMsStrong">SCA定义的理想可溶物质萃取比例区间，平衡的酸感与苦感。</div>
+            </div>
+          <div class="card-stats">
+            <div class="stat-item">
+              <span class="stat-label cnBodyS">碎片数</span>
+              <span class="stat-value cnHeadlineSStrong">12</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label cnBodyS">脉络数</span>
+              <span class="stat-value cnHeadlineSStrong">2</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label cnBodyS">归档率</span>
+              <span class="stat-value cnHeadlineSStrong">100%</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="cnBodyS text-secondary">更新于 2026-03-10 15:30</div>
+          </div>
+        </div>
+
+        <!-- 卡片 3: 知识体系 -->
+        <div class="content-card">
+          <div class="card-tags">
+            <span class="card-tag tag-type cnBodyS">任务型</span>
+            <span class="card-tag tag-processing cnBodyS">进行中</span>
+          </div>
+          <div class="card-text">
+            <div class="cnHeadlineMsStrong">SCA定义的理想可溶物质萃取比例区间，平衡的酸感与苦感。</div>
+          </div>
+          <div class="card-stats">
+            <div class="stat-item">
+              <span class="stat-label cnBodyS">碎片数</span>
+              <span class="stat-value cnHeadlineSStrong">28</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label cnBodyS">脉络数</span>
+              <span class="stat-value cnHeadlineSStrong">3</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label cnBodyS">归档率</span>
+              <span class="stat-value cnHeadlineSStrong">65%</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="cnBodyS text-secondary">更新于 2026-03-09 09:45</div>
+          </div>
+        </div>
+
+        <!-- 卡片 4: 异常状态 -->
+        <div class="content-card">
+          <div class="card-tags">
+            <span class="card-tag tag-type cnBodyS">主题型</span>
+            <span class="card-tag tag-stopped cnBodyS">已停止</span>
+          </div>
+          <div class="card-text">
+            <div class="cnHeadlineMsStrong">低温抑制甜感放大酸感，故手冲应比热冲深一度烘焙。</div>
+          </div>
+          <div class="card-stats">
+            <div class="stat-item">
+              <span class="stat-label cnBodyS">碎片数</span>
+              <span class="stat-value cnHeadlineSStrong">8</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label cnBodyS">脉络数</span>
+              <span class="stat-value cnHeadlineSStrong">1</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label cnBodyS">归档率</span>
+              <span class="stat-value cnHeadlineSStrong">0%</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="cnBodyS text-secondary">更新于 2026-03-08 18:20</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="view-more-action" id="viewMoreActive">
+        <span class="cnBodyS text-secondary">查看更多</span>
+      </div>
+
+      <!-- 底部留白 -->
+      <div class="spacer-l"></div>
+    </div>
+
+  </div>
+
+  <!-- 上传弹窗：点击加号从下向上升起，4 种上传方式 -->
+  <div class="upload-popup-overlay" id="uploadPopupOverlay">
+    <div class="upload-popup-sheet" id="uploadPopupSheet">
+      <div class="upload-popup-header">
+        <h3 class="upload-popup-title cnHeadlineMsStrong">上传</h3>
+        <div class="upload-popup-close" id="uploadPopupClose" aria-label="关闭"></div>
+      </div>
+      <div class="upload-popup-grid">
+        <div class="upload-popup-card">
+          <div class="upload-popup-card-icon">
+            <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-type.svg" alt="文档">
+          </div>
+          <div class="upload-popup-card-text">
+            <div class="upload-popup-card-title cnHeadlineXsStrong">文档上传</div>
+            <div class="upload-popup-card-desc cnBodyS">支持Word/TXT/PDF，单文件≤5MB</div>
+          </div>
+        </div>
+        <div class="upload-popup-card">
+          <div class="upload-popup-card-icon">
+            <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-type-image.svg" alt="图片">
+          </div>
+          <div class="upload-popup-card-text">
+            <div class="upload-popup-card-title cnHeadlineXsStrong">图片上传</div>
+            <div class="upload-popup-card-desc cnBodyS">支持JPG/PNG，分辨率≥800×600</div>
+          </div>
+        </div>
+        <div class="upload-popup-card" id="webLinkUploadCard" data-trigger="web-link-popup">
+          <div class="upload-popup-card-icon">
+            <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-link-type.svg" alt="链接">
+          </div>
+          <div class="upload-popup-card-text">
+            <div class="upload-popup-card-title cnHeadlineXsStrong">网页链接上传</div>
+            <div class="upload-popup-card-desc cnBodyS">可访问 URL，支持主流网站</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 网页链接上传弹窗：点击「网页链接上传」从下向上升起，使用上传弹窗组件 -->
+  <div class="web-link-popup-overlay" id="webLinkPopupOverlay">
+    <div class="web-link-popup-sheet" id="webLinkPopupSheet">
+      <div class="web-link-popup-header">
+        <h3 class="web-link-popup-title cnHeadlineMsStrong">网页链接上传</h3>
+        <div class="web-link-popup-close" id="webLinkPopupClose" aria-label="关闭"></div>
+      </div>
+      <div class="web-link-input-wrap">
+        <input type="url" class="web-link-input cnBodyM" id="webLinkInput" placeholder="请输入链接地址" />
+      </div>
+      <button type="button" class="web-link-submit cnHeadlineXsStrong btn-full btn-small-disabled" id="webLinkSubmit" disabled>提交</button>
+    </div>
+  </div>
+
+  <!-- 底部浮层：独立于 card-container，固定吸附视口底部 -->
+  <div class="bottom-sheet-overlay" id="bottomSheetOverlay">
+    <div class="bottom-sheet" id="bottomSheet">
+      <div class="bottom-sheet-row bottom-sheet-header" id="bottomSheetHeader">
+        <div class="bottom-sheet-icon-wrap">
+          <img class="bottom-sheet-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-file-type-pdf.svg" alt="文档">
+        </div>
+        <div class="bottom-sheet-text">
+          <div class="bottom-sheet-title cnHeadlineXsStrong">430 MVP相关需求</div>
+          <div class="bottom-sheet-subtitle cnBodyS">正在聚合脉络...</div>
+        </div>
+        <div class="bottom-sheet-chevron"></div>
+      </div>
+      <div class="bottom-sheet-detail">
+        <div class="bottom-sheet-stepper">
+          <div class="bottom-sheet-step">
+            <div class="bottom-sheet-step-indicator">
+              <div class="bottom-sheet-step-dot"></div>
+            </div>
+            <div class="bottom-sheet-step-content">
+              <div class="bottom-sheet-step-title cnHeadlineXsStrong">将文件保存至您的云空间</div>
+              <div class="bottom-sheet-step-subtitle cnBodyS">保存后自动开始解析</div>
+            </div>
+          </div>
+          <div class="bottom-sheet-step">
+            <div class="bottom-sheet-step-indicator">
+              <div class="bottom-sheet-step-dot"></div>
+            </div>
+            <div class="bottom-sheet-step-content">
+              <div class="bottom-sheet-step-title cnHeadlineXsStrong">读取文档内容</div>
+              <div class="bottom-sheet-step-subtitle cnBodyS">我已收到文件，正在理解内容</div>
+            </div>
+          </div>
+          <div class="bottom-sheet-step">
+            <div class="bottom-sheet-step-indicator">
+              <div class="bottom-sheet-step-dot"></div>
+            </div>
+            <div class="bottom-sheet-step-content">
+              <div class="bottom-sheet-step-title cnHeadlineXsStrong">知识碎片提取</div>
+              <div class="bottom-sheet-step-subtitle cnBodyS">我已理解内容，正在进行内容切片</div>
+            </div>
+          </div>
+          <div class="bottom-sheet-step active">
+            <div class="bottom-sheet-step-indicator">
+              <div class="bottom-sheet-step-dot active"><span class="step-check-icon"></span></div>
+            </div>
+            <div class="bottom-sheet-step-content">
+              <div class="bottom-sheet-step-title cnHeadlineXsStrong">聚合脉络</div>
+              <div class="bottom-sheet-step-subtitle cnBodyS">我已经完成知识切片，正在为聚合脉络</div>
+            </div>
+          </div>
+          <div class="bottom-sheet-step pending">
+            <div class="bottom-sheet-step-indicator">
+              <div class="bottom-sheet-step-dot pending"></div>
+            </div>
+            <div class="bottom-sheet-step-content">
+              <div class="bottom-sheet-step-title cnHeadlineXsStrong">输出知识库</div>
+              <div class="bottom-sheet-step-subtitle cnBodyS">我已经完成脉络聚合，正在关联知识库</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-sheet-progress" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="处理进度" style="--bottom-sheet-progress-pct: 62.5%;">
+        <div class="bottom-sheet-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // 加号点击：升起上传弹窗（4 种上传方式）
+    const navUpload = document.querySelector('.nav-upload');
+    const uploadPopupOverlay = document.getElementById('uploadPopupOverlay');
+    const uploadPopupClose = document.getElementById('uploadPopupClose');
+    if (navUpload && uploadPopupOverlay) {
+      navUpload.addEventListener('click', (e) => {
+        if (e.target.closest('.nav-upload-badge')) return;
+        e.stopPropagation();
+        uploadPopupOverlay.classList.add('is-visible');
+      });
+      uploadPopupOverlay.addEventListener('click', (e) => {
+        if (e.target === uploadPopupOverlay) {
+          uploadPopupOverlay.classList.remove('is-visible');
+        }
+      });
+      if (uploadPopupClose) {
+        uploadPopupClose.addEventListener('click', (e) => {
+          e.stopPropagation();
+          uploadPopupOverlay.classList.remove('is-visible');
+        });
+      }
+    }
+
+    // 网页链接上传卡片点击：关闭上传弹窗，升起网页链接上传底部弹窗
+    const webLinkUploadCard = document.getElementById('webLinkUploadCard');
+    const webLinkPopupOverlay = document.getElementById('webLinkPopupOverlay');
+    const webLinkPopupClose = document.getElementById('webLinkPopupClose');
+    const webLinkInput = document.getElementById('webLinkInput');
+    const webLinkSubmit = document.getElementById('webLinkSubmit');
+    if (webLinkUploadCard && webLinkPopupOverlay) {
+      webLinkUploadCard.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (uploadPopupOverlay) uploadPopupOverlay.classList.remove('is-visible');
+        webLinkPopupOverlay.classList.add('is-visible');
+        if (webLinkInput) {
+          webLinkInput.value = '';
+          setTimeout(() => webLinkInput.focus(), 300);
+        }
+        if (webLinkSubmit) {
+          webLinkSubmit.disabled = true;
+          webLinkSubmit.classList.remove('btn-small-primary');
+          webLinkSubmit.classList.add('btn-small-disabled');
+        }
+      });
+      webLinkPopupOverlay.addEventListener('click', (e) => {
+        if (e.target === webLinkPopupOverlay) {
+          webLinkPopupOverlay.classList.remove('is-visible');
+        }
+      });
+      if (webLinkPopupClose) {
+        webLinkPopupClose.addEventListener('click', (e) => {
+          e.stopPropagation();
+          webLinkPopupOverlay.classList.remove('is-visible');
+        });
+      }
+      if (webLinkSubmit) {
+        webLinkSubmit.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (webLinkSubmit.disabled) return;
+          const url = webLinkInput ? webLinkInput.value.trim() : '';
+          console.log('提交网页链接', url);
+          webLinkPopupOverlay.classList.remove('is-visible');
+        });
+      }
+      function updateSubmitState() {
+        if (!webLinkSubmit || !webLinkInput) return;
+        const disabled = webLinkInput.value.trim().length === 0;
+        webLinkSubmit.disabled = disabled;
+        webLinkSubmit.classList.toggle('btn-small-primary', !disabled);
+        webLinkSubmit.classList.toggle('btn-small-disabled', disabled);
+      }
+      if (webLinkInput) {
+        webLinkInput.addEventListener('input', updateSubmitState);
+        webLinkInput.addEventListener('paste', () => setTimeout(updateSubmitState, 0));
+      }
+    }
+
+    // 红色角标点击：升起底部浮层（进度步骤条）
+    const navUploadBadge = document.querySelector('.nav-upload-badge');
+    const bottomSheetOverlay = document.getElementById('bottomSheetOverlay');
+    const bottomSheet = document.getElementById('bottomSheet');
+    const bottomSheetHeader = document.getElementById('bottomSheetHeader');
+    if (navUploadBadge && bottomSheetOverlay) {
+      navUploadBadge.addEventListener('click', (e) => {
+        e.stopPropagation();
+        bottomSheetOverlay.classList.add('is-visible');
+      });
+      bottomSheetOverlay.addEventListener('click', (e) => {
+        if (e.target === bottomSheetOverlay) {
+          bottomSheetOverlay.classList.remove('is-visible');
+          if (bottomSheet) bottomSheet.classList.remove('is-expanded');
+        }
+      });
+    }
+    // 底部浮层头部点击：展开/收起详情
+    if (bottomSheetHeader && bottomSheet) {
+      bottomSheetHeader.addEventListener('click', (e) => {
+        e.stopPropagation();
+        bottomSheet.classList.toggle('is-expanded');
+      });
+    }
+
+    // 导航返回功能
+    const navBack = document.querySelector('.nav-back');
+    if (navBack) {
+      navBack.addEventListener('click', () => {
+        console.log('返回上一页');
+        // history.back();
+      });
+    }
+
+    // 查看知识库点击功能
+    const filterToggle = document.getElementById('filterToggle');
+    if (filterToggle) {
+      filterToggle.addEventListener('click', function() {
+        console.log('跳转至知识库详情');
+      });
+    }
+
+    // 查看更多点击功能
+    const viewMoreActive = document.getElementById('viewMoreActive');
+    if (viewMoreActive) {
+      viewMoreActive.addEventListener('click', function() {
+        console.log('加载更多活跃数据');
+      });
+    }
+
+    // 手动归档功能
+    function handleManualArchive(cardIndex) {
+      console.log('手动归档卡片', cardIndex);
+      // 这里可以添加实际的归档逻辑
+      alert('手动归档功能：卡片 ' + cardIndex);
+    }
+  </script>
+</body>
+</html>
+</body>
+</html>

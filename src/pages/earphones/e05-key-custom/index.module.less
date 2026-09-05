@@ -1,0 +1,115 @@
+/* e05 按键自定义 — HTML 转页面；状态栏由 MobilePreview 承接 */
+
+@project-font-stack: var(--font-montserrat-name), var(--font-notosanssc-name), 'Montserrat', 'Noto Sans SC', sans-serif;
+
+.root {
+  width: 100%;
+  max-width: 402px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  flex: 1 1 auto !important;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background);
+  border: 1px solid var(--border-weak-default);
+  position: relative;
+  box-shadow: 0 20px 40px rgba(43, 45, 40, 0.12);
+  font-family: @project-font-stack;
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+  }
+
+  :global(#hojo-header) {
+    flex-shrink: 0;
+  }
+}
+
+.segment {
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-xl);
+}
+
+.headerTitle {
+  pointer-events: auto !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  white-space: normal !important;
+}
+
+.segmentTab {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0;
+}
+
+.segmentTabActive {
+  color: var(--text-title);
+}
+
+.body {
+  padding: var(--space-elements-xs) var(--space-card-padding-left-right-s) var(--space-elements-xl);
+}
+
+.keyList {
+  background-color: transparent;
+}
+
+.keyRow {
+  width: 100%;
+  height: 72px;
+  border: none;
+  border-bottom: 0.5px solid var(--divider-list);
+  background: transparent;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-m);
+  cursor: pointer;
+}
+
+.keyLabel {
+  color: var(--text-title);
+}
+
+.keyRight {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.keyValue {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.dropdownIcon {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  flex-shrink: 0;
+  display: block;
+  background-color: var(--text-secondary);
+  mask-image: var(--key-custom-dropdown-mask-url);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-image: var(--key-custom-dropdown-mask-url);
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}

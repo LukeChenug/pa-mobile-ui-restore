@@ -1,0 +1,170 @@
+.hojoModalRoot {
+  :global {
+    .h5-omni-modal-mask,
+    .ant-modal-mask {
+      background: rgba(0, 0, 0, 0.3) !important;
+    }
+  }
+}
+
+.hojoModalRoot.fitContainer {
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none;
+
+  :global {
+    .h5-omni-modal-mask,
+    .ant-modal-mask,
+    .h5-omni-modal-wrap,
+    .ant-modal-wrap {
+      position: absolute !important;
+      inset: 0 !important;
+    }
+
+    .h5-omni-modal-wrap,
+    .ant-modal-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+    }
+
+    .h5-omni-modal-mask,
+    .ant-modal-mask {
+      pointer-events: auto;
+    }
+  }
+}
+
+.hojoModal {
+  --hojo-modal-padding: 32px;
+  --hojo-modal-max-height: 600px;
+  max-width: calc(100vw - 80px) !important;
+  padding-bottom: 0;
+
+  :global {
+    .h5-omni-modal-content,
+    .ant-modal-content {
+      background: var(--container-primary);
+      border-radius: var(--radius-card);
+      padding: var(--hojo-modal-padding);
+      box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+      display: flex;
+      flex-direction: column;
+      max-height: min(var(--hojo-modal-max-height), calc(100vh - 80px));
+      overflow: hidden;
+    }
+
+    .h5-omni-modal-header,
+    .ant-modal-header {
+      flex-shrink: 0;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      border-bottom: none;
+    }
+
+    .h5-omni-modal-title,
+    .ant-modal-title,
+    .h5-omni-modal-confirm-title,
+    .ant-modal-confirm-title {
+      color: var(--text-primary);
+      padding-right: calc(var(--size-icon-xl) + var(--space-elements-s));
+      margin: 0;
+    }
+
+    .h5-omni-modal-body,
+    .ant-modal-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 0;
+      margin-top: var(--space-elements-l);
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .h5-omni-modal-body::-webkit-scrollbar,
+    .ant-modal-body::-webkit-scrollbar {
+      display: none;
+    }
+
+    .h5-omni-modal-footer,
+    .ant-modal-footer {
+      flex-shrink: 0;
+      margin: 0;
+      padding: 0;
+      border-top: none;
+    }
+
+    .h5-omni-modal-close,
+    .ant-modal-close {
+      top: var(--hojo-modal-padding);
+      inset-inline-end: var(--hojo-modal-padding);
+      width: var(--size-icon-xl);
+      height: var(--size-icon-xl);
+      color: var(--icon-primary);
+      background: var(--container-secondary) !important;
+      border-radius: 50%;
+      transition: background-color 0.15s ease;
+
+      &:hover {
+        background: var(--container-secondary) !important;
+        color: var(--icon-primary);
+      }
+    }
+
+    .h5-omni-modal-close-x,
+    .ant-modal-close-x {
+      width: var(--size-icon-xl);
+      height: var(--size-icon-xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+  }
+}
+
+.sizeSmall {
+  --hojo-modal-padding: var(--space-elements-l);
+}
+
+.staticModal {
+  :global {
+    .h5-omni-modal-body,
+    .ant-modal-body {
+      margin-top: var(--space-elements-xxs);
+    }
+
+    .h5-omni-modal-footer,
+    .ant-modal-footer,
+    .h5-omni-modal-confirm-btns,
+    .ant-modal-confirm-btns {
+      margin-top: var(--space-elements-l);
+    }
+  }
+}
+
+.footerActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-elements-s);
+  margin-top: var(--space-elements-l);
+}
+
+.footerBtn {
+  width: 120px;
+  min-width: 120px;
+}
+
+.closeIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+}

@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识采集</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* CSS重置 - 必须放在样式表最开头 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    p, h1, h2, h3, h4, h5, h6 {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: var(--spaceElementsMin);
+      background: transparent;
+    }
+
+    :root {
+      --iconPrimary: #2B2D28;
+      --iconInverseVar: #FFFFFFE6;
+      --textPrimary: #2B2D28;
+      --textTitle: #2B2D28;
+      --textPrimaryDisabled: #2B2D281A;
+      --textInverse: #FFFFFF;
+      --textInverseVar: #FFFFFF;
+      --textSecondary: #2B2D2880;
+      --textErrorDefault: #EF2727;
+      --textInfoDefault: #7280D3;
+      --textWarningDefault: #E08C3A;
+      --textCautionDefault: #F5AA65;
+      --textMethodDefault: #DAF991;
+      --textSuccessDefault: #2A8A5A;
+      --textBtDefault: #997B1B;
+
+      --containerPrimary: #FFFFFF;
+      --containerSecondary: #2B2D280D;
+      --containerTertiary: #D7E2F9;
+      --containerFifth: #E4F2DD;
+      --containerBpDefault: #2B2D28;
+      --containerBsDefault: #0000001A;
+      --containerBpWeakDefault: #D7E2F9;
+      --containerBtWeakDefault: #EDECE1;
+      --Background: #F4F4F4;
+
+      --dividerList: #2B2D281A;
+      --borderWeakDefault: #2B2D281A;
+      --borderBtWeakDefault: #E6E5D9;
+      --dividerBp: #67A78D;
+
+      --radiusImageS: 4px;
+      --radiusInCard: 10px;
+      --radiusCard: 16px;
+      --radiusComp1: 10px;
+      --radiusComp2: 4px;
+      --radiusSheet: 20px;
+      --radiusComp0: 8px;
+
+      --spaceElementsMin: 0px;
+      --spaceElementXxs: 4px;
+      --spaceElementsXs: 8px;
+      --spaceElementsS: 12px;
+      --spaceElementsM: 16px;
+      --spaceElementsL: 20px;
+      --spaceElementsXl: 24px;
+      --spaceCardPaddingUpdownS: 20px;
+      --spaceCardPaddingLeftRightS: 20px;
+      --spaceCardPaddingXms: 12px;
+      --spaceCardPaddingLeftRightXxs: 8px;
+
+      --sizeIconXs: 16px;
+      --sizeIconM: 24px;
+      --sizeIconXl: 36px;
+      --sizeComphXxs: 20px;
+      --sizeComphWM: 40px;
+      --sizeAvatarS: 44px;
+      --sizeButtonXs: 34px;
+    }
+
+    /* 字体样式类 - 与首页一致 */
+    .cnHeadlineXxsStrong { font-size: 12px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineXsStrong { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMsStrong { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .cnBodyS { font-size: 12px; font-weight: 400; line-height: 1.3; }
+    .cnBodyM { font-size: 14px; font-weight: 400; line-height: 1.6; }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--Background);
+      font-family: 'Montserrat', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--textPrimary);
+    }
+
+    .card-container {
+      width: 402px;
+      height: 874px;
+      max-height: 874px;
+      background-color: var(--Background);
+      border: 1px solid var(--borderWeakDefault);
+      overflow-x: hidden;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+    }
+
+    .card-container-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 悬浮头部：状态栏 + 标题栏（与 k09 / guideline/hojo-oversea-style-guide.html「悬浮头部」一致） */
+    .floating-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .floating-header::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--sizeAvatarS) * 2);
+      background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--Background) 85%, transparent) 0%,
+        color-mix(in srgb, var(--Background) 60%, transparent) 70%,
+        color-mix(in srgb, var(--Background) 20%, transparent) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .floating-header .status-bar {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 var(--spaceElementsL);
+      color: var(--textPrimary);
+    }
+
+    .status-bar-icons {
+      display: flex;
+      gap: var(--spaceElementXxs);
+      align-items: center;
+    }
+
+    .floating-header .nav-header {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 var(--spaceElementsL);
+    }
+
+    .floating-header .nav-back {
+      position: absolute;
+      left: var(--spaceElementsXl);
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      cursor: pointer;
+    }
+
+    .floating-header .nav-title {
+      max-width: 60%;
+      text-align: center;
+      color: var(--textTitle);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .floating-header .nav-more {
+      position: absolute;
+      right: var(--spaceElementsXl);
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      min-width: 32px;
+      padding: 0;
+      cursor: pointer;
+      border-radius: 16px;
+      background-color: transparent;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .floating-header .nav-more.is-expanded {
+      background-color: var(--containerSecondary);
+      padding: 0 12px 0 8px;
+      gap: 4px;
+    }
+
+    .floating-header .nav-more.is-processing {
+      background: linear-gradient(120deg, 
+        var(--containerSecondary) 25%, 
+        color-mix(in srgb, var(--textBtDefault) 20%, transparent) 50%, 
+        var(--containerSecondary) 75%
+      );
+      background-size: 200% 100%;
+      animation: processing-shimmer 1.5s infinite linear;
+    }
+
+    /* 仅在处理中且未展开时强制缩小为圆形 */
+    .floating-header .nav-more.is-processing:not(.is-expanded) {
+      width: 32px;
+      padding: 0;
+      gap: 0;
+    }
+
+    @keyframes processing-shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .floating-header .nav-more-icon {
+      width: 24px;
+      height: 24px;
+      background-color: var(--iconPrimary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-kg-s.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-kg-s.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      flex-shrink: 0;
+    }
+
+    .floating-header .nav-more-label {
+      color: var(--textPrimary);
+      max-width: 0;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      flex-shrink: 0;
+    }
+
+    .floating-header .nav-more.is-expanded .nav-more-label {
+      max-width: 60px;
+      opacity: 1;
+    }
+
+    .floating-header .nav-more.is-completed {
+      background-color: var(--containerSecondary);
+      padding: 0 10px 0 8px;
+      gap: 2px;
+    }
+
+    .floating-header .nav-more.is-completed .nav-more-icon {
+      background-color: var(--iconPrimary);
+      width: 20px;
+      height: 20px;
+    }
+
+    .floating-header .nav-more.is-completed .nav-more-label {
+      color: var(--textPrimary);
+      max-width: 40px;
+      opacity: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 触发按钮：用于打开弹窗 */
+    .open-modal-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: var(--sizeComphWM);
+      padding: 0 var(--spaceElementsXl);
+      background-color: var(--containerBpDefault);
+      color: var(--textInverse);
+      border-radius: var(--radiusComp1);
+      cursor: pointer;
+    }
+
+    .open-modal-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* 上传弹窗组件框架（来自 guide.html） */
+    .upload-popup-overlay {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 402px;
+      height: 874px;
+      background-color: rgba(43, 45, 40, 0.4);
+      z-index: 200;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .upload-popup-overlay.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .upload-popup-sheet {
+      width: 100%;
+      max-height: 80%;
+      overflow-y: auto;
+      background-color: var(--containerPrimary);
+      border-radius: var(--radiusSheet) var(--radiusSheet) 0 0;
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      box-shadow: 0 -4px 20px rgba(43, 45, 40, 0.08);
+      transform: translateY(100%);
+      transition: transform 0.25s ease;
+    }
+
+    .upload-popup-overlay.is-visible .upload-popup-sheet {
+      transform: translateY(0);
+    }
+
+    .upload-popup-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      position: relative;
+      margin-bottom: var(--spaceElementsL);
+      text-align: center;
+    }
+
+    .upload-popup-header .modal-header-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .upload-popup-header .upload-popup-title {
+      color: var(--textTitle);
+      margin-bottom: var(--spaceElementXxs);
+    }
+
+    .upload-popup-header .modal-subtitle {
+      color: var(--textSecondary);
+    }
+
+    .upload-popup-close {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--iconPrimary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    /* 任务项卡片：包裹 task-item-header 与 modal-stepper */
+    .upload-popup-sheet .task-item-card {
+      border: 1px solid var(--borderWeakDefault);
+      border-radius: var(--radiusInCard);
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      overflow: hidden;
+    }
+
+    /* 知识采集内容 - Tab 切换 */
+    .upload-popup-sheet .modal-tabs {
+      display: flex;
+      background-color: var(--containerSecondary);
+      border-radius: var(--radiusComp0);
+      margin-bottom: var(--spaceElementsL);
+
+    }
+
+    .upload-popup-sheet .modal-tab {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: var(--sizeComphXxs);
+      border-radius: var(--radiusComp0);
+      cursor: pointer;
+      color: var(--textSecondary);
+      transition: all 0.2s ease;
+      height: var(--sizeButtonXs);
+    }
+
+    .upload-popup-sheet .modal-tab.active {
+      background-color: var(--containerBpDefault);
+      color: var(--textInverse);
+    }
+
+    .upload-popup-sheet .tab-panel {
+      display: none;
+    }
+
+    .upload-popup-sheet .tab-panel.is-active {
+      display: block;
+    }
+
+    /* 已完成：仅头部卡片，去掉头部分割线（下方无 stepper） */
+    .upload-popup-sheet .task-item-card--header-only .task-item-header {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .upload-popup-sheet .task-item-card--header-only .task-item-status {
+      color: var(--textBtDefault);
+    }
+
+    .upload-popup-sheet .task-item-card--header-only .task-item-status.task-item-status--error {
+      color: var(--textErrorDefault);
+    }
+
+    /* 知识采集内容 - 任务项头部 */
+    .upload-popup-sheet .task-item-header {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsS);
+      padding-bottom: var(--spaceElementsM);
+      border-bottom: 0.5px solid var(--dividerList);
+    }
+
+    /* 折叠状态：不显示分割线 */
+    .upload-popup-sheet:not(.is-expanded) .task-item-header {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .upload-popup-sheet .task-item-icon-wrap {
+      width: var(--sizeComphWM);
+      height: var(--sizeComphWM);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--containerSecondary);
+      border-radius: var(--radiusInCard);
+    }
+
+    .upload-popup-sheet .task-item-icon-wrap img {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      object-fit: contain;
+    }
+
+    .upload-popup-sheet .task-item-text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementXxs);
+    }
+
+    .upload-popup-sheet .task-item-title {
+      color: var(--textTitle);
+    }
+
+    .upload-popup-sheet .task-item-status {
+      color: var(--textSecondary);
+    }
+
+    .upload-popup-sheet .task-item-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsXs);
+      flex-shrink: 0;
+    }
+
+    /* 停止按钮 */
+    .upload-popup-sheet .task-stop-btn {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--containerBpDefault);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .upload-popup-sheet .task-stop-btn::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background-color: var(--textInverse);
+      border-radius: 2px;
+    }
+
+    /* 排队中任务行（无 border-bottom，无 stepper） */
+    .upload-popup-sheet .task-item-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsS);
+    }
+
+    /* 删除图标：24px 全圆背景 + system-close 图标 */
+    .upload-popup-sheet .task-delete-btn {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      flex-shrink: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: var(--containerSecondary);
+      position: relative;
+    }
+
+    .upload-popup-sheet .task-delete-btn::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: var(--sizeIconXs);
+      height: var(--sizeIconXs);
+      background-color: var(--iconPrimary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    /* 任务卡片列表容器：三个卡片间距一致 */
+    .upload-popup-sheet .task-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsS);
+    }
+
+    /* 展开箭头 */
+    .upload-popup-sheet .task-chevron {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      flex-shrink: 0;
+      background-color: var(--iconPrimary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-arraw.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-arraw.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      transform: rotate(-90deg);
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .upload-popup-sheet.is-expanded .task-chevron {
+      transform: rotate(90deg);
+    }
+
+    /* 已完成列表：箭头仅装饰，固定 0°（与采集中 -90°/展开 90° 不同） */
+    .upload-popup-sheet .task-chevron--static {
+      transform: rotate(0deg);
+      cursor: default;
+      pointer-events: none;
+      transition: none;
+    }
+
+    .upload-popup-sheet.is-expanded .task-chevron--static {
+      transform: rotate(0deg);
+    }
+
+    .upload-popup-sheet .task-item-action-icon {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      flex-shrink: 0;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* 知识采集内容 - 进度步骤条 */
+    .upload-popup-sheet .modal-stepper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+    }
+
+    .upload-popup-sheet.is-expanded .modal-stepper {
+      max-height: 560px;
+      padding-top: var(--spaceElementsL);
+    }
+
+    .upload-popup-sheet .modal-stepper-inner {
+      display: flex;
+      flex-direction: column;
+      padding-left: 8px;
+    }
+
+    .upload-popup-sheet .modal-step {
+      display: flex;
+      gap: var(--spaceElementsL);
+      padding: var(--spaceElementsXs) 0;
+    }
+
+    .upload-popup-sheet .modal-step-indicator {
+      flex-shrink: 0;
+      width: var(--spaceElementsXl);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      top: 6px;
+    }
+
+    .upload-popup-sheet .modal-step-indicator::before {
+      content: '';
+      position: absolute;
+      top: 12px;
+      bottom: calc(-1 * var(--spaceElementsM));
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      background-color: var(--textBtDefault);
+    }
+
+    .upload-popup-sheet .modal-step:last-child .modal-step-indicator::before {
+      display: none;
+    }
+
+    .upload-popup-sheet .modal-step-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--textBtDefault);
+      position: relative;
+      z-index: 1;
+    }
+
+    .upload-popup-sheet .modal-step-dot.pending {
+      width: 16px;
+      height: 16px;
+      border-radius: 0;
+      background-color: transparent;
+      background-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-loading.svg');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      animation: modal-loading-spin 1s linear infinite;
+    }
+
+    @keyframes modal-loading-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .upload-popup-sheet .modal-step-dot.active {
+      width: var(--sizeComphXxs);
+      height: var(--sizeComphXxs);
+      background-color: var(--textBtDefault);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .upload-popup-sheet .modal-step-dot.active .step-check-icon {
+      display: block;
+      width: 10px;
+      height: 8px;
+      background-color: var(--textInverse);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-success.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-success.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .upload-popup-sheet .modal-step-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementXxs);
+    }
+
+    .upload-popup-sheet .modal-step-title {
+      color: var(--textPrimary);
+    }
+
+    .upload-popup-sheet .modal-step-subtitle {
+      color: var(--textSecondary);
+    }
+
+    .upload-popup-sheet .modal-step.active .modal-step-title {
+      color: var(--textBtDefault);
+    }
+
+    .upload-popup-sheet .modal-step.pending .modal-step-title,
+    .upload-popup-sheet .modal-step.pending .modal-step-subtitle {
+      color: var(--textSecondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="card-container">
+    <div class="floating-header">
+      <div class="status-bar">
+        <span class="cnHeadlineXsStrong">9:41</span>
+        <div class="status-bar-icons" aria-hidden="true">
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M1 10H3V7H1V10ZM5 10H7V5H5V10ZM9 10H11V3H9V10ZM13 10H15V1H13V10Z" fill="var(--iconPrimary)"/></svg>
+          <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="20" height="10" rx="2.5" stroke="var(--iconPrimary)"/><rect x="3" y="3" width="16" height="6" rx="1" fill="var(--iconPrimary)"/></svg>
+        </div>
+      </div>
+      <div class="nav-header">
+        <img class="nav-back" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-back.svg" alt="返回">
+        <h1 class="nav-title cnHeadlineMsStrong">主对话</h1>
+        <div class="nav-more" id="navMoreBtn" role="button" aria-label="更多">
+          <div class="nav-more-icon"></div>
+          <span class="nav-more-label cnBodyM">知识处理</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-container-body">
+      <button class="open-modal-btn cnHeadlineXsStrong" id="openModalBtn">打开知识采集</button>
+    </div>
+  </div>
+
+  <!-- 知识采集弹窗：使用上传弹窗组件框架 -->
+  <div class="upload-popup-overlay" id="knowledgeAcquisitionOverlay">
+    <div class="upload-popup-sheet is-expanded" id="knowledgeAcquisitionModal">
+      <div class="upload-popup-header">
+        <div class="modal-header-text">
+          <h3 class="upload-popup-title cnHeadlineMsStrong">知识采集</h3>
+          <p class="modal-subtitle cnBodyS">本次对话中上传的触发的知识库自动采集进程</p>
+        </div>
+        <div class="upload-popup-close" id="modalClose" aria-label="关闭"></div>
+      </div>
+
+      <!-- Tab 切换 -->
+      <div class="modal-tabs" id="modalTabs">
+        <div class="modal-tab active cnBodyS" data-tab="collecting" role="tab" aria-selected="true">采集中（4）</div>
+        <div class="modal-tab cnBodyS" data-tab="completed" role="tab" aria-selected="false">已完成（1）</div>
+      </div>
+
+      <div class="tab-panel is-active" id="tabPanelCollecting" data-panel="collecting" role="tabpanel">
+      <div class="task-card-list">
+      <div class="task-item-card">
+        <!-- 任务项头部 -->
+        <div class="task-item-header" id="taskItemHeader">
+          <div class="task-item-icon-wrap">
+            <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-file-type-pdf.svg" alt="文档">
+          </div>
+          <div class="task-item-text">
+            <div class="task-item-title cnHeadlineXsStrong">430 MVP相关需求</div>
+            <div class="task-item-status cnBodyS">正在聚合脉络...</div>
+          </div>
+          <div class="task-item-actions">
+            <div class="task-stop-btn" aria-label="停止"></div>
+            <div class="task-chevron"></div>
+          </div>
+        </div>
+
+        <!-- 进度步骤条 -->
+        <div class="modal-stepper">
+          <div class="modal-stepper-inner">
+          <div class="modal-step">
+            <div class="modal-step-indicator">
+              <div class="modal-step-dot"></div>
+            </div>
+            <div class="modal-step-content">
+              <div class="modal-step-title cnHeadlineXsStrong">将文件保存至您的云空间</div>
+              <div class="modal-step-subtitle cnBodyS">保存后自动开始解析</div>
+            </div>
+          </div>
+          <div class="modal-step">
+            <div class="modal-step-indicator">
+              <div class="modal-step-dot"></div>
+            </div>
+            <div class="modal-step-content">
+              <div class="modal-step-title cnHeadlineXsStrong">读取文档内容</div>
+              <div class="modal-step-subtitle cnBodyS">我已收到文件，正在理解内容</div>
+            </div>
+          </div>
+          <div class="modal-step">
+            <div class="modal-step-indicator">
+              <div class="modal-step-dot"></div>
+            </div>
+            <div class="modal-step-content">
+              <div class="modal-step-title cnHeadlineXsStrong">知识碎片提取</div>
+              <div class="modal-step-subtitle cnBodyS">我已理解内容，正在进行内容切片</div>
+            </div>
+          </div>
+          <div class="modal-step active">
+            <div class="modal-step-indicator">
+              <div class="modal-step-dot active"><span class="step-check-icon"></span></div>
+            </div>
+            <div class="modal-step-content">
+              <div class="modal-step-title cnHeadlineXsStrong">聚合脉络</div>
+              <div class="modal-step-subtitle cnBodyS">我已经完成知识切片，正在为聚合脉络</div>
+            </div>
+          </div>
+          <div class="modal-step pending">
+            <div class="modal-step-indicator">
+              <div class="modal-step-dot pending"></div>
+            </div>
+            <div class="modal-step-content">
+              <div class="modal-step-title cnHeadlineXsStrong">输出知识库</div>
+              <div class="modal-step-subtitle cnBodyS">我已经完成脉络聚合，正在关联知识库</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <!-- 排队中任务 -->
+        <div class="task-item-card">
+          <div class="task-item-row">
+            <div class="task-item-icon-wrap">
+              <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-file-type-pdf.svg" alt="文档">
+            </div>
+            <div class="task-item-text">
+              <div class="task-item-title cnHeadlineXsStrong">咖啡知识图谱需求文档</div>
+              <div class="task-item-status cnBodyS">等待开始</div>
+            </div>
+            <div class="task-delete-btn" aria-label="删除"></div>
+          </div>
+        </div>
+        <div class="task-item-card">
+          <div class="task-item-row">
+            <div class="task-item-icon-wrap">
+              <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-file-type-pdf.svg" alt="文档">
+            </div>
+            <div class="task-item-text">
+              <div class="task-item-title cnHeadlineXsStrong">产品设计规范 v2</div>
+              <div class="task-item-status cnBodyS">等待开始</div>
+            </div>
+            <div class="task-delete-btn" aria-label="删除"></div>
+          </div>
+        </div>
+        <div class="task-item-card task-item-card--header-only">
+          <div class="task-item-header">
+            <div class="task-item-icon-wrap">
+              <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-file-type-pdf.svg" alt="文档">
+            </div>
+            <div class="task-item-text">
+              <div class="task-item-title cnHeadlineXsStrong">430 MVP相关需求</div>
+              <div class="task-item-status cnBodyS task-item-status--error">抱歉，知识库解析失败，请重试</div>
+            </div>
+            <div class="task-item-actions">
+              <img class="task-item-action-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-update.svg" alt="" aria-hidden="true">
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <div class="tab-panel" id="tabPanelCompleted" data-panel="completed" role="tabpanel" aria-hidden="true">
+        <div class="task-card-list">
+          <div class="task-item-card task-item-card--header-only">
+            <div class="task-item-header">
+              <div class="task-item-icon-wrap">
+                <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-file-type-pdf.svg" alt="文档">
+              </div>
+              <div class="task-item-text">
+                <div class="task-item-title cnHeadlineXsStrong">430 MVP相关需求</div>
+                <div class="task-item-status cnBodyS">已加入知识库《430产品需求相关》...</div>
+              </div>
+              <div class="task-item-actions">
+                <div class="task-chevron task-chevron--static" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const overlay = document.getElementById('knowledgeAcquisitionOverlay');
+    const sheet = document.getElementById('knowledgeAcquisitionModal');
+    const openBtn = document.getElementById('openModalBtn');
+    const closeBtn = document.getElementById('modalClose');
+    const taskHeader = document.getElementById('taskItemHeader');
+    const modalTabs = document.getElementById('modalTabs');
+    const tabPanelCollecting = document.getElementById('tabPanelCollecting');
+    const tabPanelCompleted = document.getElementById('tabPanelCompleted');
+
+    if (modalTabs && tabPanelCollecting && tabPanelCompleted) {
+      modalTabs.querySelectorAll('.modal-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.dataset.tab;
+          modalTabs.querySelectorAll('.modal-tab').forEach((t) => {
+            t.classList.toggle('active', t === tab);
+            t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+          });
+          if (key === 'collecting') {
+            if (sheet) sheet.style.minHeight = '';
+            tabPanelCollecting.classList.add('is-active');
+            tabPanelCollecting.setAttribute('aria-hidden', 'false');
+            tabPanelCompleted.classList.remove('is-active');
+            tabPanelCompleted.setAttribute('aria-hidden', 'true');
+          } else if (key === 'completed') {
+            if (sheet) {
+              const h = sheet.offsetHeight;
+              sheet.style.minHeight = `${h}px`;
+            }
+            tabPanelCollecting.classList.remove('is-active');
+            tabPanelCollecting.setAttribute('aria-hidden', 'true');
+            tabPanelCompleted.classList.add('is-active');
+            tabPanelCompleted.setAttribute('aria-hidden', 'false');
+          }
+        });
+      });
+    }
+
+    if (openBtn && overlay) openBtn.addEventListener('click', (e) => { e.stopPropagation(); overlay.classList.add('is-visible'); });
+    const clearSheetMinHeight = () => { if (sheet) sheet.style.minHeight = ''; };
+    if (closeBtn && overlay) closeBtn.addEventListener('click', () => { clearSheetMinHeight(); overlay.classList.remove('is-visible'); });
+    if (overlay) overlay.addEventListener('click', (e) => { if (e.target === overlay) { clearSheetMinHeight(); overlay.classList.remove('is-visible'); } });
+    if (sheet) sheet.addEventListener('click', (e) => e.stopPropagation());
+
+    if (taskHeader && sheet) {
+      taskHeader.addEventListener('click', (e) => {
+        if (!e.target.closest('.task-stop-btn')) sheet.classList.toggle('is-expanded');
+      });
+    }
+
+    const navMoreBtn = document.getElementById('navMoreBtn');
+    if (navMoreBtn) {
+      const navMoreLabel = navMoreBtn.querySelector('.nav-more-label');
+      let navMoreShrinkTimeout;
+      let hasBeenExpandedInProc = false;
+
+      navMoreBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        clearTimeout(navMoreShrinkTimeout);
+
+        const isExp = navMoreBtn.classList.contains('is-expanded');
+        const isProc = navMoreBtn.classList.contains('is-processing');
+        const isComp = navMoreBtn.classList.contains('is-completed');
+
+        if (!isExp && !isProc && !isComp) {
+          // 状态 1 -> 2: 静态展开
+          navMoreBtn.classList.add('is-expanded');
+          hasBeenExpandedInProc = false; // 重置标记
+        } else if (isExp && !isProc && !isComp) {
+          // 状态 2 -> 3: 缩回圆形并开始处理
+          navMoreBtn.classList.remove('is-expanded');
+          navMoreBtn.classList.add('is-processing');
+        } else if (!isExp && isProc) {
+          if (!hasBeenExpandedInProc) {
+            // 第一次在处理中点击：状态 3 -> 4
+            navMoreBtn.classList.add('is-expanded');
+            hasBeenExpandedInProc = true;
+            // 2秒后自动缩回圆形 (状态 4 -> 3)
+            navMoreShrinkTimeout = setTimeout(() => {
+              navMoreBtn.classList.remove('is-expanded');
+            }, 2000);
+          } else {
+            // 第二次回到状态 3 后的点击：直接过渡到状态 5
+            navMoreBtn.classList.remove('is-processing');
+            navMoreBtn.classList.add('is-completed');
+            if (navMoreLabel) navMoreLabel.textContent = '99+';
+          }
+        } else if (isExp && isProc) {
+          // 状态 4 -> 5: 处理中手动点击直接完成
+          navMoreBtn.classList.remove('is-processing', 'is-expanded');
+          navMoreBtn.classList.add('is-completed');
+          if (navMoreLabel) navMoreLabel.textContent = '99+';
+        } else {
+          // 状态 5 -> 1: 重置
+          navMoreBtn.classList.remove('is-expanded', 'is-processing', 'is-completed');
+          if (navMoreLabel) navMoreLabel.textContent = '知识处理';
+          hasBeenExpandedInProc = false;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

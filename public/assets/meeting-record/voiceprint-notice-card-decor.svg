@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -85 216 247" width="216" height="247" fill="none" aria-hidden="true">
+  <desc>Figma Frame 2147209746 (2215-6894). Export SVG from Figma to replace.</desc>
+  <defs>
+    <linearGradient id="vpDecorG145" gradientUnits="objectBoundingBox" x1="0.5" y1="0" x2="0.5" y2="1" gradientTransform="rotate(34.658 0.5 0.5)">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="59%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#2b2d28" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="vpDecorG156" gradientUnits="objectBoundingBox" x1="0.5" y1="0" x2="0.5" y2="1" gradientTransform="rotate(23.257 0.5 0.5)">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="59%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#2b2d28" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <rect x="38.61" y="-80.06" width="104.957" height="241.173" fill="url(#vpDecorG145)" opacity="0.85"/>
+    <rect x="74.8" y="11.18" width="104.957" height="149.929" fill="url(#vpDecorG156)" opacity="0.85"/>
+    <rect x="110.99" y="11.18" width="104.957" height="149.93" fill="url(#vpDecorG156)" opacity="0.85"/>
+    <rect x="0" y="11.18" width="104.957" height="149.929" fill="url(#vpDecorG156)" opacity="0.85"/>
+  </g>
+</svg>

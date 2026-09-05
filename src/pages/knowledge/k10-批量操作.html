@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>批量操作</title>
+  <!-- 设计规范：guideline/hojo-oversea-style-guide.html（与 guideline/hojo-oversea-tokens.md 一致） -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    p, h1, h2, h3, h4, h5, h6 {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: var(--spaceElementsMin);
+      background: transparent;
+    }
+
+    :root {
+      --iconPrimary: #2B2D28;
+      --iconInverseVar: #FFFFFFE6;
+      --textPrimary: #2B2D28;
+      --textTitle: #2B2D28;
+      --textInverse: #FFFFFF;
+      --textSecondary: #2B2D2880;
+      --textPrimaryDisabled: #2B2D281A;
+      --textErrorDefault: #EF2727;
+      --textInfoDefault: #7280D3;
+      --textBtDefault: #997B1B;
+      --containerPrimary: #FFFFFF;
+      --containerSecondary: #2B2D280D;
+      --containerBpDefault: #2B2D28;
+      --containerBtWeakDefault: #EDECE1;
+      --Background: #F4F4F4;
+      --dividerList: #2B2D281A;
+      --borderWeakDefault: #2B2D281A;
+      --borderBtWeakDefault: #E6E5D9;
+      --radiusImageM: 8px;
+      --radiusComp0: 8px;
+      --radiusComp1: 10px;
+      --radiusComp2: 4px;
+      --radiusInCard: 10px;
+      --radiusCard: 16px;
+      --radiusSheet: 20px;
+      --spaceElementsMin: 0px;
+      --spaceElementXxs: 4px;
+      --spaceElementsXxxs: 2px;
+      --spaceElementsXs: 8px;
+      --spaceElementsS: 12px;
+      --spaceElementsM: 16px;
+      --spaceElementsL: 20px;
+      --spaceElementsXl: 24px;
+      --spaceCardPaddingUpdownS: 20px;
+      --spaceCardPaddingLeftRightS: 20px;
+      --spaceCardPaddingLeftRightXs: 16px;
+      --spaceCardPaddingLeftRightXxs: 8px;
+      --spaceCardPaddingLeftRightXxxs: 4px;
+      --spaceCardPaddingXms: 12px;
+      --sizeIconXs: 16px;
+      --sizeIconM: 24px;
+      --sizeIconXl: 36px;
+      --sizeComphS: 44px;
+      --sizeComphWXl: 88px;
+      --sizeComphXxs: 20px;
+      --sizeAvatarS: 44px;
+    }
+
+    .cnHeadlineXsStrong { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMsStrong { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMs { font-size: 16px; font-weight: 400; line-height: 1.3; }
+    .cnBodyS { font-size: 12px; font-weight: 400; line-height: 1.3; }
+    .cnBodyM { font-size: 14px; font-weight: 400; line-height: 1.6; }
+
+    html, body {
+      width: 100vw;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: var(--spaceElementsL) 0;
+      background-color: var(--Background);
+      font-family: 'Montserrat', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--textPrimary);
+    }
+
+    .page-shell {
+      width: 402px;
+      min-height: 874px;
+      max-height: 874px;
+      background-color: var(--Background);
+      border: 1px solid var(--borderWeakDefault);
+      box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .floating-header {
+      flex-shrink: 0;
+      background-color: var(--containerPrimary);
+    }
+
+    .status-bar {
+      height: var(--sizeAvatarS);
+      padding: 0 var(--spaceElementsL);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status-bar .cnHeadlineXsStrong {
+      color: var(--textTitle);
+    }
+
+    .status-icons {
+      display: flex;
+      gap: var(--spaceElementXxs);
+      align-items: center;
+    }
+
+    .status-signal path {
+      fill: var(--iconPrimary);
+    }
+
+    .status-battery-outline {
+      stroke: var(--iconPrimary);
+      fill: none;
+    }
+
+    .status-battery-fill {
+      fill: var(--iconPrimary);
+    }
+
+    .sort-edit-header {
+      height: var(--sizeAvatarS);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--spaceElementsL);
+      background-color: var(--containerPrimary);
+    }
+
+    .sort-select-all {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sort-select-all__circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--borderWeakDefault);
+      box-sizing: border-box;
+      display: block;
+    }
+
+    .sort-select-all.is-checked .sort-select-all__circle {
+      border: none;
+      background-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-checkbox.svg');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .sort-select-all:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+      border-radius: var(--radiusComp0);
+    }
+
+    .sort-edit-title {
+      color: var(--textTitle);
+    }
+
+    .sort-edit-done {
+      border: none;
+      padding: 0;
+      background: transparent;
+      color: var(--textBtDefault);
+      cursor: pointer;
+      font: inherit;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sort-edit-done:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+      border-radius: var(--radiusComp0);
+    }
+
+    .sort-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsM);
+      padding: var(--spaceElementsM) var(--spaceElementsL) var(--spaceElementsXl);
+    }
+
+    .sort-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spaceElementsM);
+    }
+
+    .sort-row__body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sort-row__check {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      border: none;
+      padding: 0;
+      margin-top: var(--spaceElementsS);
+      background: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sort-row__check-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--borderWeakDefault);
+      box-sizing: border-box;
+      display: block;
+    }
+
+    .sort-row__check.is-checked .sort-row__check-circle {
+      border: none;
+      background-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-checkbox.svg');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .sort-row__check:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+      border-radius: var(--radiusComp0);
+    }
+
+    .knowledge-card {
+      background-color: var(--containerPrimary);
+      border: 1px solid var(--borderWeakDefault);
+      border-radius: var(--radiusInCard);
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsS);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--spaceElementsXs);
+    }
+
+    .card-header-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsXs);
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spaceElementsXs);
+    }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      height: var(--sizeComphXxs);
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingLeftRightXxs);
+      border-radius: var(--radiusComp2);
+      background-color: var(--containerSecondary);
+      color: var(--textSecondary);
+    }
+
+    .card-tag-type {
+      border: 1px solid var(--borderBtWeakDefault);
+      background-color: var(--containerBtWeakDefault);
+      color: var(--textBtDefault);
+    }
+
+    .card-header h2 {
+      flex: 1;
+      word-wrap: break-word;
+      color: var(--textPrimary);
+    }
+
+    .card-meta {
+      color: var(--textSecondary);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--textPrimary);
+      background: var(--containerSecondary);
+      padding: var(--spaceElementsXs);
+      border-radius: var(--radiusComp0);
+    }
+
+    .icon-link {
+      width: var(--sizeIconXs);
+      height: var(--sizeIconXs);
+      flex-shrink: 0;
+      display: inline-block;
+      background-color: var(--textSecondary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-speak-16.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-speak-16.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .sort-toolbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-around;
+      padding: var(--spaceElementsS) var(--spaceElementsL) calc(var(--spaceElementsS) + var(--spaceElementsXs));
+      background-color: var(--containerPrimary);
+      border-top: 0.5px solid var(--dividerList);
+    }
+
+    .sort-toolbar__action {
+      min-width: 72px;
+      border: none;
+      padding: 0;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--spaceElementsXs);
+      cursor: pointer;
+      color: var(--textTitle);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sort-toolbar__action:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+      border-radius: var(--radiusComp0);
+    }
+
+    .sort-toolbar__action:disabled {
+      cursor: not-allowed;
+    }
+
+    .sort-toolbar__action:disabled .sort-toolbar__label {
+      color: var(--textPrimaryDisabled);
+    }
+
+    .sort-toolbar__action:disabled .sort-toolbar__icon-glyph {
+      background-color: var(--textPrimaryDisabled);
+    }
+
+    .sort-toolbar__icon {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sort-toolbar__icon-glyph {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: block;
+      background-color: var(--iconPrimary);
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .sort-toolbar__icon-glyph--delete {
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-feedback-delete.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-feedback-delete.svg');
+    }
+
+    .sort-toolbar__icon-glyph--move {
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-move.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-move.svg');
+    }
+
+    .sort-toolbar__icon-glyph--archive {
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-kg-s.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-kg-s.svg');
+    }
+
+    .sort-toolbar__label {
+      color: var(--textTitle);
+    }
+
+    .page-shell > .upload-popup-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(43, 45, 40, 0.4);
+      z-index: 201;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .page-shell > .upload-popup-overlay.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .page-shell > .upload-popup-overlay .upload-popup-sheet {
+      width: 100%;
+      background-color: var(--containerPrimary);
+      border-radius: var(--radiusSheet) var(--radiusSheet) 0 0;
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      box-shadow: 0 -4px 20px rgba(43, 45, 40, 0.08);
+      transform: translateY(100%);
+      transition: transform 0.25s ease;
+      max-height: 80%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .move-hub-popup-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .move-hub-popup-footer {
+      flex-shrink: 0;
+      padding-top: var(--spaceElementsL);
+      background-color: var(--containerPrimary);
+    }
+
+    .page-shell > .upload-popup-overlay.is-visible .upload-popup-sheet {
+      transform: translateY(0);
+    }
+
+    .upload-popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+      min-height: var(--sizeIconXl);
+      margin-bottom: var(--spaceElementsL);
+    }
+
+    .upload-popup-title {
+      color: var(--textTitle);
+    }
+
+    .upload-popup-close {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: var(--sizeIconXl);
+      height: var(--sizeIconXl);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 50%;
+      padding: 0;
+      -webkit-appearance: none;
+      appearance: none;
+      background-color: var(--containerSecondary);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .upload-popup-close::before {
+      content: '';
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      background-color: var(--iconPrimary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .upload-popup-close:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+    }
+
+    .move-hub-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      margin-bottom: var(--spaceElementsL);
+    }
+
+    .move-hub-breadcrumb__parent {
+      border: none;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .move-hub-breadcrumb__parent:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+      border-radius: var(--radiusComp2);
+    }
+
+    .move-popup-panel {
+      min-height: 0;
+    }
+
+    .move-popup-panel--kb {
+      display: none;
+    }
+
+    .upload-popup-sheet.is-kb-layer .move-popup-panel--hub {
+      display: none;
+    }
+
+    .upload-popup-sheet.is-kb-layer .move-popup-panel--kb {
+      display: block;
+    }
+
+    .upload-popup-sheet.is-kb-layer .move-hub-breadcrumb {
+      display: none;
+    }
+
+    .upload-popup-sheet.is-kb-layer .move-hub-popup-footer {
+      display: none;
+    }
+
+    .move-hub-row.is-current-kb .move-hub-row__title {
+      color: var(--textBtDefault);
+    }
+
+    .move-kb-row .move-hub-row__check {
+      display: none;
+    }
+
+    .move-hub-breadcrumb__parent,
+    .move-hub-breadcrumb__sep {
+      color: var(--textSecondary);
+    }
+
+    .move-hub-breadcrumb__sep {
+      margin-left: var(--spaceElementXxs);
+      margin-right: var(--spaceElementXxs);
+    }
+
+    .move-hub-breadcrumb__current {
+      color: var(--textTitle);
+    }
+
+    .move-hub-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsL);
+      padding-bottom: var(--spaceElementsXl);
+    }
+
+    .move-hub-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsM);
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .move-hub-row:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+      border-radius: var(--radiusComp0);
+    }
+
+    .move-hub-row:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* 列表图标：复用 k08-知识加工动态 dyn-icon-wrap / dyn-icon-wrap--pa-type-plate */
+    .move-hub-row__icon-wrap {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--containerSecondary);
+      border-radius: var(--radiusImageM);
+    }
+
+    .move-hub-row__icon {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: block;
+      object-fit: contain;
+    }
+
+    .move-hub-row__text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsXxxs);
+    }
+
+    .move-hub-row__title {
+      color: var(--textTitle);
+    }
+
+    .move-hub-row__meta {
+      color: var(--textSecondary);
+    }
+
+    .move-hub-row.is-selected .move-hub-row__title {
+      color: var(--textBtDefault);
+    }
+
+    /* 选中对勾：复用 音乐推荐-发现.html 排序弹窗 type-filter-popup-option__check */
+    .move-hub-row__check {
+      flex-shrink: 0;
+      width: var(--sizeComphXxs);
+      height: var(--sizeComphXxs);
+      background-color: var(--textBtDefault);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-selected.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-selected.svg');
+      mask-size: contain;
+      -webkit-mask-size: contain;
+      mask-repeat: no-repeat;
+      -webkit-mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-position: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .move-hub-row.is-selected .move-hub-row__check {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* 完成按钮：复用 k05 修改脉络名称弹窗 new-playlist-submit */
+    .btn-small-primary {
+      height: var(--sizeComphS);
+      min-width: var(--sizeComphWXl);
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingXms);
+      background-color: var(--containerBpDefault);
+      color: var(--textInverse);
+      border-radius: var(--radiusComp1);
+    }
+
+    .btn-small-disabled {
+      height: var(--sizeComphS);
+      min-width: var(--sizeComphWXl);
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingXms);
+      background-color: var(--containerSecondary);
+      color: var(--textPrimaryDisabled);
+      border-radius: var(--radiusComp1);
+      cursor: not-allowed;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .move-hub-submit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .move-hub-submit:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+
+    .move-hub-submit:active:not(:disabled) {
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="floating-header">
+      <div class="status-bar">
+        <span class="cnHeadlineXsStrong">9:41</span>
+        <div class="status-icons">
+          <svg class="status-signal" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 10H3V7H1V10ZM5 10H7V5H5V10ZM9 10H11V3H9V10ZM13 10H15V1H13V10Z"/></svg>
+          <svg width="24" height="12" viewBox="0 0 24 12" aria-hidden="true"><rect class="status-battery-outline" x="1" y="1" width="20" height="10" rx="2.5"/><rect class="status-battery-fill" x="3" y="3" width="16" height="6" rx="1"/></svg>
+        </div>
+      </div>
+      <div class="sort-edit-header">
+        <button type="button" class="sort-select-all is-checked" id="selectAllBtn" aria-label="取消全选" aria-pressed="true">
+          <span class="sort-select-all__circle" aria-hidden="true"></span>
+        </button>
+        <h1 class="sort-edit-title cnHeadlineMsStrong" id="selectedCountTitle">已选定5个</h1>
+        <a href="k05-知识脉络-碎片.html" class="sort-edit-done cnHeadlineMs" id="doneBtn">完成</a>
+      </div>
+    </header>
+
+    <main class="sort-list" id="sortList" aria-label="知识碎片批量选择列表">
+      <article class="sort-row">
+        <button type="button" class="sort-row__check is-checked" aria-label="选择碎片：学习目标之一是了解牧羊人的故事和阿拉伯酋长的故事" aria-pressed="true">
+          <span class="sort-row__check-circle" aria-hidden="true"></span>
+        </button>
+        <div class="sort-row__body">
+          <div class="knowledge-card">
+            <div class="card-header">
+              <div class="card-header-main">
+                <div class="card-tags">
+                  <span class="card-tag card-tag-type cnBodyS">观点与洞察</span>
+                  <span class="card-tag cnBodyS">观点</span>
+                </div>
+                <h2 class="cnBodyM">学习目标之一是了解牧羊人的故事和阿拉伯酋长的故事。</h2>
+                <div class="card-meta cnBodyS">最近使用 2016-09-12 23:00</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="icon-link" aria-hidden="true"></span>
+              <span class="cnBodyS">数据来源：《世界咖啡地图》</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sort-row">
+        <button type="button" class="sort-row__check is-checked" aria-label="选择碎片：关于咖啡的起源传说中，牧羊人的故事和阿拉伯酋长的故事传播最广" aria-pressed="true">
+          <span class="sort-row__check-circle" aria-hidden="true"></span>
+        </button>
+        <div class="sort-row__body">
+          <div class="knowledge-card">
+            <div class="card-header">
+              <div class="card-header-main">
+                <div class="card-tags">
+                  <span class="card-tag card-tag-type cnBodyS">观点与洞察</span>
+                  <span class="card-tag cnBodyS">观点</span>
+                </div>
+                <h2 class="cnBodyM">关于咖啡的起源传说中，牧羊人的故事和阿拉伯酋长的故事传播最广。</h2>
+                <div class="card-meta cnBodyS">最近使用 2016-09-12 23:00</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="icon-link" aria-hidden="true"></span>
+              <span class="cnBodyS">数据来源：《世界咖啡地图》</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sort-row">
+        <button type="button" class="sort-row__check is-checked" aria-label="选择碎片：1671年，黎巴嫩语言学家浮士德·内罗尼在其著作《不知道睡觉的修道院》中记载了关于咖啡被发现的故事" aria-pressed="true">
+          <span class="sort-row__check-circle" aria-hidden="true"></span>
+        </button>
+        <div class="sort-row__body">
+          <div class="knowledge-card">
+            <div class="card-header">
+              <div class="card-header-main">
+                <div class="card-tags">
+                  <span class="card-tag card-tag-type cnBodyS">观点与洞察</span>
+                  <span class="card-tag cnBodyS">观点</span>
+                </div>
+                <h2 class="cnBodyM">1671年，黎巴嫩语言学家浮士德·内罗尼在其著作《不知道睡觉的修道院》中记载了关于咖啡被发现的故事。</h2>
+                <div class="card-meta cnBodyS">最近使用 2016-09-12 23:00</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="icon-link" aria-hidden="true"></span>
+              <span class="cnBodyS">数据来源：《世界咖啡地图》</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sort-row">
+        <button type="button" class="sort-row__check is-checked" aria-label="选择碎片：大约在公元6世纪，一位名叫卡尔迪的埃塞俄比亚牧羊人发现他的羊群在吃了山丘灌木丛中的红色小果实后变得异常兴奋" aria-pressed="true">
+          <span class="sort-row__check-circle" aria-hidden="true"></span>
+        </button>
+        <div class="sort-row__body">
+          <div class="knowledge-card">
+            <div class="card-header">
+              <div class="card-header-main">
+                <div class="card-tags">
+                  <span class="card-tag card-tag-type cnBodyS">观点与洞察</span>
+                  <span class="card-tag cnBodyS">观点</span>
+                </div>
+                <h2 class="cnBodyM">大约在公元6世纪，一位名叫卡尔迪的埃塞俄比亚牧羊人发现他的羊群在吃了山丘灌木丛中的红色小果实后变得异常兴奋。</h2>
+                <div class="card-meta cnBodyS">最近使用 2016-09-12 23:00</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="icon-link" aria-hidden="true"></span>
+              <span class="cnBodyS">数据来源：《世界咖啡地图》</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sort-row">
+        <button type="button" class="sort-row__check is-checked" aria-label="选择碎片：牧羊人卡尔迪亲自品尝了红色的果实，发现它们酸甜可口，并且能让他倦意全无、充满活力" aria-pressed="true">
+          <span class="sort-row__check-circle" aria-hidden="true"></span>
+        </button>
+        <div class="sort-row__body">
+          <div class="knowledge-card">
+            <div class="card-header">
+              <div class="card-header-main">
+                <div class="card-tags">
+                  <span class="card-tag card-tag-type cnBodyS">观点与洞察</span>
+                  <span class="card-tag cnBodyS">观点</span>
+                </div>
+                <h2 class="cnBodyM">牧羊人卡尔迪亲自品尝了红色的果实，发现它们酸甜可口，并且能让他倦意全无、充满活力。</h2>
+                <div class="card-meta cnBodyS">最近使用 2016-09-12 23:00</div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="icon-link" aria-hidden="true"></span>
+              <span class="cnBodyS">数据来源：《世界咖啡地图》</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="sort-toolbar" aria-label="批量操作">
+      <button type="button" class="sort-toolbar__action" aria-label="删除">
+        <span class="sort-toolbar__icon" aria-hidden="true">
+          <span class="sort-toolbar__icon-glyph sort-toolbar__icon-glyph--delete"></span>
+        </span>
+        <span class="sort-toolbar__label cnBodyS">删除</span>
+      </button>
+      <button type="button" class="sort-toolbar__action" id="addToToolbarBtn" aria-label="移动">
+        <span class="sort-toolbar__icon" aria-hidden="true">
+          <span class="sort-toolbar__icon-glyph sort-toolbar__icon-glyph--move"></span>
+        </span>
+        <span class="sort-toolbar__label cnBodyS">移动</span>
+      </button>
+      <button type="button" class="sort-toolbar__action" aria-label="归档">
+        <span class="sort-toolbar__icon" aria-hidden="true">
+          <span class="sort-toolbar__icon-glyph sort-toolbar__icon-glyph--archive"></span>
+        </span>
+        <span class="sort-toolbar__label cnBodyS">归档</span>
+      </button>
+    </footer>
+
+    <div class="upload-popup-overlay" id="addToDestinationOverlay" aria-hidden="true">
+      <div class="upload-popup-sheet" role="dialog" aria-modal="true" aria-labelledby="addToDestinationTitle">
+        <header class="upload-popup-header">
+          <h2 class="upload-popup-title cnHeadlineMsStrong" id="addToDestinationTitle">已选定5个移动到</h2>
+          <button type="button" class="upload-popup-close" id="addToDestinationClose" aria-label="关闭"></button>
+        </header>
+        <div class="move-hub-popup-body">
+        <div id="moveHubPanel" class="move-popup-panel move-popup-panel--hub">
+        <nav class="move-hub-breadcrumb cnBodyS" aria-label="当前位置">
+          <button type="button" class="move-hub-breadcrumb__parent" id="moveKbLayerTrigger" aria-label="查看知识库列表" aria-expanded="false" aria-controls="moveKbPanel">430知识智能体产品规划</button>
+          <span class="move-hub-breadcrumb__sep" aria-hidden="true">/</span>
+          <span class="move-hub-breadcrumb__current" id="moveHubBreadcrumbCurrent">增长模型与客群前提</span>
+        </nav>
+        <div class="move-hub-list" role="list">
+          <button type="button" class="move-hub-row" role="listitem">
+            <span class="move-hub-row__icon-wrap" aria-hidden="true">
+              <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-tag.svg" alt="">
+            </span>
+            <span class="move-hub-row__text">
+              <span class="move-hub-row__title cnHeadlineMs">增长智能体</span>
+              <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+            </span>
+            <span class="move-hub-row__check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="move-hub-row" role="listitem">
+            <span class="move-hub-row__icon-wrap" aria-hidden="true">
+              <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-tag.svg" alt="">
+            </span>
+            <span class="move-hub-row__text">
+              <span class="move-hub-row__title cnHeadlineMs">技术壁垒与生态依赖</span>
+              <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+            </span>
+            <span class="move-hub-row__check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="move-hub-row" role="listitem">
+            <span class="move-hub-row__icon-wrap" aria-hidden="true">
+              <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-tag.svg" alt="">
+            </span>
+            <span class="move-hub-row__text">
+              <span class="move-hub-row__title cnHeadlineMs">用户心智与交互预设</span>
+              <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+            </span>
+            <span class="move-hub-row__check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="move-hub-row" role="listitem">
+            <span class="move-hub-row__icon-wrap" aria-hidden="true">
+              <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-tag.svg" alt="">
+            </span>
+            <span class="move-hub-row__text">
+              <span class="move-hub-row__title cnHeadlineMs">隐私信任与架构冲突</span>
+              <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+            </span>
+            <span class="move-hub-row__check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="move-hub-row" role="listitem">
+            <span class="move-hub-row__icon-wrap" aria-hidden="true">
+              <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-tag.svg" alt="">
+            </span>
+            <span class="move-hub-row__text">
+              <span class="move-hub-row__title cnHeadlineMs">隐私信任与架构冲突</span>
+              <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+            </span>
+            <span class="move-hub-row__check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="move-hub-row" role="listitem">
+            <span class="move-hub-row__icon-wrap" aria-hidden="true">
+              <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-tag.svg" alt="">
+            </span>
+            <span class="move-hub-row__text">
+              <span class="move-hub-row__title cnHeadlineMs">隐私信任与架构冲突</span>
+              <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+            </span>
+            <span class="move-hub-row__check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="move-hub-row" role="listitem" disabled aria-disabled="true">
+            <span class="move-hub-row__icon-wrap" aria-hidden="true">
+              <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-tag.svg" alt="">
+            </span>
+            <span class="move-hub-row__text">
+              <span class="move-hub-row__title cnHeadlineMs">增长模型与客群前提</span>
+              <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+            </span>
+            <span class="move-hub-row__check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="move-hub-row" role="listitem">
+            <span class="move-hub-row__icon-wrap" aria-hidden="true">
+              <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-tag.svg" alt="">
+            </span>
+            <span class="move-hub-row__text">
+              <span class="move-hub-row__title cnHeadlineMs">隐私信任与架构冲突</span>
+              <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+            </span>
+            <span class="move-hub-row__check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="move-hub-row" role="listitem">
+            <span class="move-hub-row__icon-wrap" aria-hidden="true">
+              <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-tag.svg" alt="">
+            </span>
+            <span class="move-hub-row__text">
+              <span class="move-hub-row__title cnHeadlineMs">隐私信任与架构冲突</span>
+              <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+            </span>
+            <span class="move-hub-row__check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="move-hub-row" role="listitem">
+            <span class="move-hub-row__icon-wrap" aria-hidden="true">
+              <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-tag.svg" alt="">
+            </span>
+            <span class="move-hub-row__text">
+              <span class="move-hub-row__title cnHeadlineMs">隐私信任与架构冲突</span>
+              <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+            </span>
+            <span class="move-hub-row__check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="move-hub-row" role="listitem">
+            <span class="move-hub-row__icon-wrap" aria-hidden="true">
+              <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-tag.svg" alt="">
+            </span>
+            <span class="move-hub-row__text">
+              <span class="move-hub-row__title cnHeadlineMs">隐私信任与架构冲突</span>
+              <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+            </span>
+            <span class="move-hub-row__check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="move-hub-row" role="listitem">
+            <span class="move-hub-row__icon-wrap" aria-hidden="true">
+              <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-tag.svg" alt="">
+            </span>
+            <span class="move-hub-row__text">
+              <span class="move-hub-row__title cnHeadlineMs">隐私信任与架构冲突</span>
+              <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+            </span>
+            <span class="move-hub-row__check" aria-hidden="true"></span>
+          </button>
+        </div>
+        </div>
+        <div id="moveKbPanel" class="move-popup-panel move-popup-panel--kb">
+          <div class="move-hub-list" role="list" aria-label="知识库列表">
+            <button type="button" class="move-hub-row move-kb-row is-current-kb" role="listitem" data-kb-title="Thinkaloud智能体思考">
+              <span class="move-hub-row__icon-wrap" aria-hidden="true">
+                <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-folder.svg" alt="">
+              </span>
+              <span class="move-hub-row__text">
+                <span class="move-hub-row__title cnHeadlineMs">Thinkaloud智能体思考</span>
+                <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+              </span>
+            </button>
+            <button type="button" class="move-hub-row move-kb-row" role="listitem" data-kb-title="知识库2">
+              <span class="move-hub-row__icon-wrap" aria-hidden="true">
+                <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-folder.svg" alt="">
+              </span>
+              <span class="move-hub-row__text">
+                <span class="move-hub-row__title cnHeadlineMs">知识库2</span>
+                <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+              </span>
+            </button>
+            <button type="button" class="move-hub-row move-kb-row" role="listitem" data-kb-title="知识库22">
+              <span class="move-hub-row__icon-wrap" aria-hidden="true">
+                <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-folder.svg" alt="">
+              </span>
+              <span class="move-hub-row__text">
+                <span class="move-hub-row__title cnHeadlineMs">知识库22</span>
+                <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+              </span>
+            </button>
+            <button type="button" class="move-hub-row move-kb-row" role="listitem" data-kb-title="知识库42">
+              <span class="move-hub-row__icon-wrap" aria-hidden="true">
+                <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-folder.svg" alt="">
+              </span>
+              <span class="move-hub-row__text">
+                <span class="move-hub-row__title cnHeadlineMs">知识库42</span>
+                <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+              </span>
+            </button>
+            <button type="button" class="move-hub-row move-kb-row" role="listitem" data-kb-title="知识库52">
+              <span class="move-hub-row__icon-wrap" aria-hidden="true">
+                <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-folder.svg" alt="">
+              </span>
+              <span class="move-hub-row__text">
+                <span class="move-hub-row__title cnHeadlineMs">知识库52</span>
+                <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+              </span>
+            </button>
+            <button type="button" class="move-hub-row move-kb-row" role="listitem" data-kb-title="知识库72">
+              <span class="move-hub-row__icon-wrap" aria-hidden="true">
+                <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-folder.svg" alt="">
+              </span>
+              <span class="move-hub-row__text">
+                <span class="move-hub-row__title cnHeadlineMs">知识库72</span>
+                <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+              </span>
+            </button>
+            <button type="button" class="move-hub-row move-kb-row" role="listitem" data-kb-title="知识库2">
+              <span class="move-hub-row__icon-wrap" aria-hidden="true">
+                <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-folder.svg" alt="">
+              </span>
+              <span class="move-hub-row__text">
+                <span class="move-hub-row__title cnHeadlineMs">知识库2</span>
+                <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+              </span>
+            </button>
+            <button type="button" class="move-hub-row move-kb-row" role="listitem" data-kb-title="知识库02">
+              <span class="move-hub-row__icon-wrap" aria-hidden="true">
+                <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-folder.svg" alt="">
+              </span>
+              <span class="move-hub-row__text">
+                <span class="move-hub-row__title cnHeadlineMs">知识库02</span>
+                <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+              </span>
+            </button>
+            <button type="button" class="move-hub-row move-kb-row" role="listitem" data-kb-title="知识库92">
+              <span class="move-hub-row__icon-wrap" aria-hidden="true">
+                <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-folder.svg" alt="">
+              </span>
+              <span class="move-hub-row__text">
+                <span class="move-hub-row__title cnHeadlineMs">知识库92</span>
+                <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+              </span>
+            </button>
+            <button type="button" class="move-hub-row move-kb-row" role="listitem" data-kb-title="知识库D2">
+              <span class="move-hub-row__icon-wrap" aria-hidden="true">
+                <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-folder.svg" alt="">
+              </span>
+              <span class="move-hub-row__text">
+                <span class="move-hub-row__title cnHeadlineMs">知识库D2</span>
+                <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+              </span>
+            </button>
+            <button type="button" class="move-hub-row move-kb-row" role="listitem" data-kb-title="知识库F2">
+              <span class="move-hub-row__icon-wrap" aria-hidden="true">
+                <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-folder.svg" alt="">
+              </span>
+              <span class="move-hub-row__text">
+                <span class="move-hub-row__title cnHeadlineMs">知识库F2</span>
+                <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+              </span>
+            </button>
+            <button type="button" class="move-hub-row move-kb-row" role="listitem" data-kb-title="知识库FD2">
+              <span class="move-hub-row__icon-wrap" aria-hidden="true">
+                <img class="move-hub-row__icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-file-folder.svg" alt="">
+              </span>
+              <span class="move-hub-row__text">
+                <span class="move-hub-row__title cnHeadlineMs">知识库FD2</span>
+                <span class="move-hub-row__meta cnBodyS">更新于 2026-03-23</span>
+              </span>
+            </button>
+          </div>
+        </div>
+        </div>
+        <footer class="move-hub-popup-footer">
+          <button type="button" class="move-hub-submit new-playlist-submit cnHeadlineXsStrong btn-full btn-small-disabled" id="moveHubSubmit" disabled>完成</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sortList = document.getElementById('sortList');
+      var selectAllBtn = document.getElementById('selectAllBtn');
+      var selectedCountTitle = document.getElementById('selectedCountTitle');
+      var toolbarActions = document.querySelectorAll('.sort-toolbar__action');
+      var rowChecks = sortList.querySelectorAll('.sort-row__check');
+      var totalCount = rowChecks.length;
+
+      function updateSelectedCount() {
+        var selectedCount = sortList.querySelectorAll('.sort-row__check.is-checked').length;
+        selectedCountTitle.textContent = '已选定' + selectedCount + '个';
+
+        var allChecked = selectedCount === totalCount;
+        selectAllBtn.classList.toggle('is-checked', allChecked);
+        selectAllBtn.setAttribute('aria-pressed', allChecked ? 'true' : 'false');
+        selectAllBtn.setAttribute('aria-label', allChecked ? '取消全选' : '全选');
+
+        var hasSelection = selectedCount > 0;
+        toolbarActions.forEach(function (actionBtn) {
+          actionBtn.disabled = !hasSelection;
+        });
+      }
+
+      rowChecks.forEach(function (checkBtn) {
+        checkBtn.addEventListener('click', function () {
+          var isChecked = checkBtn.classList.toggle('is-checked');
+          checkBtn.setAttribute('aria-pressed', isChecked ? 'true' : 'false');
+          updateSelectedCount();
+        });
+      });
+
+
+      selectAllBtn.addEventListener('click', function () {
+        var shouldSelectAll = selectAllBtn.getAttribute('aria-pressed') !== 'true';
+        sortList.querySelectorAll('.sort-row__check').forEach(function (checkBtn) {
+          checkBtn.classList.toggle('is-checked', shouldSelectAll);
+          checkBtn.setAttribute('aria-pressed', shouldSelectAll ? 'true' : 'false');
+        });
+        updateSelectedCount();
+      });
+
+      updateSelectedCount();
+
+      var addToToolbarBtn = document.getElementById('addToToolbarBtn');
+      var addToDestinationOverlay = document.getElementById('addToDestinationOverlay');
+      var addToDestinationClose = document.getElementById('addToDestinationClose');
+      var addToDestinationTitle = document.getElementById('addToDestinationTitle');
+      var addToDestinationSheet = addToDestinationOverlay ? addToDestinationOverlay.querySelector('.upload-popup-sheet') : null;
+      var moveHubSubmit = document.getElementById('moveHubSubmit');
+      var moveHubBreadcrumbCurrent = document.getElementById('moveHubBreadcrumbCurrent');
+      var moveHubPanel = document.getElementById('moveHubPanel');
+      var moveKbLayerTrigger = document.getElementById('moveKbLayerTrigger');
+      var moveKbPanel = document.getElementById('moveKbPanel');
+      var moveKbRows = moveKbPanel ? moveKbPanel.querySelectorAll('.move-kb-row') : [];
+      var moveHubRows = moveHubPanel ? moveHubPanel.querySelectorAll('.move-hub-row:not(.move-kb-row)') : [];
+      var moveHubCurrentRow = moveHubPanel ? moveHubPanel.querySelector('.move-hub-row:disabled') : null;
+
+      function getMoveHubDefaultTitle() {
+        if (!moveHubCurrentRow) return '';
+        var titleEl = moveHubCurrentRow.querySelector('.move-hub-row__title');
+        return titleEl ? titleEl.textContent.trim() : '';
+      }
+
+      function updateMoveHubBreadcrumb() {
+        if (!moveHubBreadcrumbCurrent) return;
+        var selectedRow = moveHubPanel ? moveHubPanel.querySelector('.move-hub-row.is-selected') : null;
+        if (selectedRow) {
+          var selectedTitleEl = selectedRow.querySelector('.move-hub-row__title');
+          moveHubBreadcrumbCurrent.textContent = selectedTitleEl ? selectedTitleEl.textContent.trim() : getMoveHubDefaultTitle();
+        } else {
+          moveHubBreadcrumbCurrent.textContent = getMoveHubDefaultTitle();
+        }
+      }
+
+      function resetMoveHubSelection() {
+        moveHubRows.forEach(function (row) {
+          row.classList.remove('is-selected');
+          row.setAttribute('aria-pressed', 'false');
+        });
+        updateMoveHubBreadcrumb();
+        updateMoveHubSubmitState();
+      }
+
+      function scrollMovePopupBodyToTop() {
+        var bodyEl = addToDestinationSheet ? addToDestinationSheet.querySelector('.move-hub-popup-body') : null;
+        if (bodyEl) bodyEl.scrollTop = 0;
+      }
+
+      function updateMoveHubSubmitState() {
+        if (!moveHubSubmit) return;
+        var inKbLayer = addToDestinationSheet && addToDestinationSheet.classList.contains('is-kb-layer');
+        var hasSelected = !inKbLayer && addToDestinationOverlay && addToDestinationOverlay.querySelector('#moveHubPanel .move-hub-row.is-selected');
+        var disabled = !hasSelected;
+        moveHubSubmit.disabled = disabled;
+        moveHubSubmit.classList.toggle('btn-small-primary', !disabled);
+        moveHubSubmit.classList.toggle('btn-small-disabled', disabled);
+      }
+
+      function showMoveKbLayer() {
+        if (!addToDestinationSheet) return;
+        addToDestinationSheet.classList.add('is-kb-layer');
+        if (moveKbLayerTrigger) moveKbLayerTrigger.setAttribute('aria-expanded', 'true');
+        scrollMovePopupBodyToTop();
+        updateMoveHubSubmitState();
+      }
+
+      function showMoveHubLayer() {
+        if (!addToDestinationSheet) return;
+        addToDestinationSheet.classList.remove('is-kb-layer');
+        if (moveKbLayerTrigger) moveKbLayerTrigger.setAttribute('aria-expanded', 'false');
+        scrollMovePopupBodyToTop();
+        updateMoveHubSubmitState();
+      }
+
+      function setCurrentKbFromRow(row) {
+        if (!moveKbPanel) return;
+        moveKbPanel.querySelectorAll('.move-kb-row').forEach(function (r) {
+          r.classList.remove('is-current-kb');
+        });
+        if (row) row.classList.add('is-current-kb');
+      }
+
+      function openAddToDestinationPopup() {
+        if (!addToDestinationOverlay || !addToDestinationTitle) return;
+        addToDestinationTitle.textContent = '移动到';
+        showMoveHubLayer();
+        resetMoveHubSelection();
+        scrollMovePopupBodyToTop();
+        addToDestinationOverlay.classList.add('is-visible');
+        addToDestinationOverlay.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeAddToDestinationPopup() {
+        if (!addToDestinationOverlay) return;
+        addToDestinationOverlay.classList.remove('is-visible');
+        addToDestinationOverlay.setAttribute('aria-hidden', 'true');
+        showMoveHubLayer();
+        resetMoveHubSelection();
+      }
+
+      moveHubRows.forEach(function (row) {
+        row.setAttribute('aria-pressed', 'false');
+        row.addEventListener('click', function () {
+          if (row.disabled) return;
+          var wasSelected = row.classList.contains('is-selected');
+          moveHubRows.forEach(function (otherRow) {
+            otherRow.classList.remove('is-selected');
+            otherRow.setAttribute('aria-pressed', 'false');
+          });
+          if (!wasSelected) {
+            row.classList.add('is-selected');
+            row.setAttribute('aria-pressed', 'true');
+          }
+          updateMoveHubBreadcrumb();
+          updateMoveHubSubmitState();
+        });
+      });
+
+      if (moveKbLayerTrigger) {
+        moveKbLayerTrigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          showMoveKbLayer();
+        });
+      }
+
+      moveKbRows.forEach(function (kbRow) {
+        kbRow.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setCurrentKbFromRow(kbRow);
+          showMoveHubLayer();
+          resetMoveHubSelection();
+        });
+      });
+
+      if (addToToolbarBtn) {
+        addToToolbarBtn.addEventListener('click', function () {
+          if (addToToolbarBtn.disabled) return;
+          openAddToDestinationPopup();
+        });
+      }
+
+      if (addToDestinationClose) {
+        addToDestinationClose.addEventListener('click', closeAddToDestinationPopup);
+      }
+
+      if (moveHubSubmit) {
+        moveHubSubmit.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (moveHubSubmit.disabled) return;
+          closeAddToDestinationPopup();
+        });
+      }
+
+      if (addToDestinationOverlay) {
+        addToDestinationOverlay.addEventListener('click', function (e) {
+          if (e.target === addToDestinationOverlay) closeAddToDestinationPopup();
+        });
+      }
+
+      if (addToDestinationSheet) {
+        addToDestinationSheet.addEventListener('click', function (e) {
+          e.stopPropagation();
+        });
+      }
+
+      updateMoveHubBreadcrumb();
+      updateMoveHubSubmitState();
+    })();
+  </script>
+</body>
+</html>

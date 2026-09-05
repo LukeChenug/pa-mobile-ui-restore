@@ -1,0 +1,224 @@
+// 全屏背景层
+.fullScreenBackground {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(160.237deg, rgb(252, 252, 252) 1.9853%, rgb(241, 241, 241) 88.848%);
+  z-index: -1; // 放在最底层
+}
+
+.container {
+  position: relative;
+  min-height: 100vh;
+  width: 100vw;
+  max-width: 100vw !important; // 覆盖全局 max-width 限制
+  margin-left: calc((100vw - 100%) / -2); // 突破父容器宽度限制，实现全屏
+  margin-right: calc((100vw - 100%) / -2);
+  padding: var(--space-elements-xl); // 使用 token，24px
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; // 内容从顶部开始
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+.header {
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: var(--space-elements-xl); // 使用 token，24px
+  text-align: center;
+}
+
+.title {
+  // 使用字体 token className，不在这里设置字体大小
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: center;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.content {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px; // 固定10px间距
+  margin-bottom: var(--space-elements-xl); // 使用 token，24px
+}
+
+.categoryGroup {
+  display: flex;
+  flex-direction: column;
+  background: var(--text-inverse);
+  border-radius: var(--radius-comp1); // 使用 token，16px
+  border: 1px solid rgba(0, 0, 0, 0.05); // 黑色5%透明度
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.categoryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-elements-m) var(--space-elements-l); // 使用 token，16px 20px
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.categoryTitle {
+  color: var(--text-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs); // 使用 token，8px
+}
+
+.categoryCount {
+  font-weight: 400;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.expandIcon {
+  font-size: var(--size-icon-xs); // 使用 token，16px
+  color: var(--text-secondary);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.categoryContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0; // 减小间距，从8px改为0
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+  padding: 0; // 移除左右padding，避免缩进
+}
+
+.categoryExpanded {
+  max-height: 2000px; // 足够大的值以容纳所有内容
+  opacity: 1;
+  padding-bottom: var(--space-elements-l); // 使用 token，20px
+}
+
+.categoryCollapsed {
+  max-height: 0;
+  opacity: 0;
+  padding: 0; // 移除padding
+}
+
+.routeCard {
+  background: transparent;
+  padding: var(--space-elements-s) 0; // 使用 token，上下12px（减小间距），左右0（由cardContent控制间距）
+  border-radius: var(--radius-comp2); // 使用 token，4px
+  border: 1px solid var(--border-weak-default);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 0; // 减小间距，从8px改为0
+
+  &:hover {
+    .routeTitle {
+      color: #997B1B; // hover时文字高亮
+    }
+
+    .arrow {
+      color: #997B1B; // hover时箭头高亮
+    }
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.cardContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-m); // 使用 token，16px
+  padding: 0 var(--space-elements-l); // 左右padding 20px
+}
+
+.cardInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.routeTitle {
+  // 使用字体 token className，不在这里设置字体大小
+  font-weight: 400;
+  color: var(--text-primary);
+  margin: 0;
+  margin-bottom: var(--space-elements-xxxs); // 使用 token，2px（标题和描述之间的间距）
+  line-height: 1.4;
+  flex: 1;
+  min-width: 0;
+  transition: color 0.3s ease; // 添加颜色过渡效果
+}
+
+.description {
+  // 使用字体 token className，不在这里设置字体大小
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.5;
+  margin-top: var(--space-elements-xxxs); // 使用 token，2px
+}
+
+.arrow {
+  font-size: 12px; // 固定12px
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition: transform 0.3s ease, color 0.3s ease; // 添加颜色过渡效果
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+
+.footer {
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+  padding: var(--space-elements-l); // 使用 token，20px
+}
+
+.footerText {
+  // 使用字体 token className，不在这里设置字体大小
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+// 移动端适配
+@media (max-width: 768px) {
+  .container {
+    padding: var(--space-elements-m); // 使用 token，16px
+  }
+
+  .header {
+    margin-bottom: var(--space-elements-l); // 使用 token，20px
+  }
+
+  .content {
+    gap: var(--space-elements-s); // 使用 token，12px
+  }
+
+  .categoryGroup {
+    margin-bottom: var(--space-elements-m); // 使用 token，16px
+  }
+
+  .categoryHeader {
+    padding: var(--space-elements-s) var(--space-elements-m); // 使用 token，12px 16px
+  }
+
+  .routeCard {
+    padding: var(--space-elements-m); // 使用 token，16px
+  }
+}

@@ -1,0 +1,57 @@
+.container {
+  padding: var(--space-elements-l);
+  background: var(--container-primary);
+  min-height: 100vh;
+}
+
+.section {
+  margin-bottom: var(--space-elements-xl);
+
+  h2 {
+    margin-bottom: var(--space-elements-xs);
+    color: var(--text-title);
+  }
+}
+
+.description {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-elements-m);
+}
+
+.demoCard {
+  composes: previewCard from '../_shared/ui-component-doc.module.less';
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-l);
+}
+
+.demoItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xs);
+  width: 100%;
+
+  span {
+    color: var(--text-secondary);
+  }
+}
+
+.headerWrap {
+  width: 100%;
+  background: var(--container-primary);
+  border-radius: var(--radius-comp0);
+  overflow: hidden;
+}
+
+.headerWrapDark {
+  width: 100%;
+  background: var(--container-bp-default);
+  border-radius: var(--radius-comp0);
+  overflow: hidden;
+}
+
+.logList {
+  margin: 0;
+  padding-left: var(--space-elements-m);
+  color: var(--text-secondary);
+}

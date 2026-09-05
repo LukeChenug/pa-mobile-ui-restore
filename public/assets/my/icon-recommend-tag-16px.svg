@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 2147209721" clip-path="url(#clip0_3148_13757)">
+<g id="Union">
+<path d="M8.75 11.7871H7.25V6.78714H8.75V11.7871Z" fill="var(--fill-0, #2B2D28)" fill-opacity="0.5"/>
+<path d="M8.75 5.7139H7.25V4.2139H8.75V5.7139Z" fill="var(--fill-0, #2B2D28)" fill-opacity="0.5"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8 0.250031C12.2779 0.250031 15.75 3.7221 15.75 8.00003C15.75 12.278 12.2779 15.75 8 15.75C3.72207 15.75 0.25 12.278 0.25 8.00003C0.25 3.7221 3.72207 0.250031 8 0.250031ZM8 1.52737C4.42415 1.52737 1.52734 4.42418 1.52734 8.00003C1.52734 11.5759 4.42415 14.4727 8 14.4727C11.5758 14.4727 14.4727 11.5759 14.4727 8.00003C14.4727 4.42418 11.5758 1.52737 8 1.52737Z" fill="var(--fill-0, #2B2D28)" fill-opacity="0.5"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_3148_13757">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>

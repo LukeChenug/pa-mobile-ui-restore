@@ -1,0 +1,23 @@
+.wrap {
+  width: 100%;
+  min-height: 100%;
+  padding: var(--space-elements-l);
+  padding-bottom: var(--space-elements-xl);
+  background: var(--background);
+  box-sizing: border-box;
+}
+
+.hint {
+  color: var(--text-secondary);
+  margin: 0 0 var(--space-elements-m);
+}
+
+.demoBlock {
+  composes: previewCard from '../_shared/ui-component-doc.module.less';
+  margin-bottom: var(--space-elements-m);
+  color: var(--text-secondary);
+}
+
+.demoLabel {
+  margin-bottom: var(--space-elements-xs);
+}

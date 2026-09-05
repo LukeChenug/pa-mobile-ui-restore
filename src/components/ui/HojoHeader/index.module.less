@@ -1,0 +1,71 @@
+.hojoHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(40px + var(--safe-area-inset-top));
+  padding: 0 16px;
+  background-color: var(--background);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  position: sticky;
+  padding-top: var(--safe-area-inset-top);
+  z-index: 100;
+  top: 0;
+
+  .backButton {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+
+    // &:hover {
+    //   background-color: #f5f5f5;
+    // }
+
+    // &:active {
+    //   background-color: #e6e6e6;
+    // }
+
+    .backIcon {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  .title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-primary);
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: calc(100% - 120px);
+    pointer-events: none;
+  }
+
+  .placeholder {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+
+  .rightContent {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    color: var(--text-primary);
+    min-width: 40px;
+  }
+}

@@ -1,0 +1,30 @@
+import React from 'react';
+import classNames from 'classnames';
+import { PA_SYSTEM_ICON_DEFAULT_SIZE } from './defaults';
+import rootStyles from './PaSystemIconRoot.module.less';
+import type { IPaSystemIconProps } from './types';
+
+export const PaIconCameraOutline: React.FC<IPaSystemIconProps> = ({
+  size = PA_SYSTEM_ICON_DEFAULT_SIZE,
+  className,
+  style,
+  ...rest
+}) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    width={size}
+    height={size}
+    className={classNames(rootStyles.svg, className)}
+    style={style}
+    aria-hidden
+    focusable={false}
+    {...rest}
+  >
+    <path fillRule="evenodd" clipRule="evenodd" d="M15.0037 3.15015L17.0032 5.14966H21.0652C21.5346 5.14976 21.9155 5.53062 21.9155 6V20.0002C21.9154 20.4695 21.5345 20.8498 21.0652 20.8499H3.06519C2.59594 20.8497 2.21571 20.4695 2.21558 20.0002V6C2.21558 5.53064 2.59586 5.14979 3.06519 5.14966H7.1272L9.12744 3.15015H15.0037ZM9.83203 4.8501L7.83179 6.85034H3.91553V19.1499H20.2156V6.85034H16.2993L14.2991 4.8501H9.83203Z" fill="currentColor" />
+    <path d="M2.08447 20.1951C2.08834 20.2146 2.0934 20.2338 2.09839 20.2529C2.09395 20.2359 2.08876 20.219 2.08521 20.2017L2.08447 20.1951Z" fill="currentColor" />
+    <path d="M13.9712 12.5709C13.9712 11.4821 13.0884 10.5998 12 10.5996C10.9114 10.5996 10.0287 11.482 10.0287 12.5709C10.0287 13.6598 10.9114 14.5421 12 14.5421V15.9994L11.8233 15.9953C10.0119 15.9035 8.57139 14.4053 8.57139 12.5709C8.57139 10.6773 10.1066 9.1423 12 9.1423L12.1757 9.14648C13.9873 9.23812 15.4277 10.7364 15.4277 12.5709C15.4277 14.4643 13.8932 15.9993 12 15.9994V14.5421C13.0884 14.542 13.9712 13.6597 13.9712 12.5709Z" fill="currentColor" />
+    <path d="M18.7901 9.14229C18.7901 9.66005 18.3704 10.0798 17.8527 10.0798C17.335 10.0798 16.9153 9.66005 16.9153 9.14229C16.9153 8.62452 17.335 8.20479 17.8527 8.20479C18.3704 8.20479 18.7901 8.62452 18.7901 9.14229Z" fill="currentColor" />
+  </svg>
+);

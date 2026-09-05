@@ -1,0 +1,176 @@
+/* k07 更多知识库 — HTML 转页面，Token kebab-case；无内嵌状态栏（由 MobilePreview 承接） */
+
+/* 与 global.less body、k04 知识页一致 */
+@project-font-stack: var(--font-montserrat-name), var(--font-notosanssc-name), 'Montserrat', 'Noto Sans SC', sans-serif;
+
+.cardContainer {
+  width: 100%;
+  max-width: 402px;
+  margin: 0 auto;
+  position: relative;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background-color: var(--background);
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto !important;
+  min-height: 0;
+  border: 1px solid var(--border-weak-default);
+  overflow-x: clip;
+  box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+  font-family: @project-font-stack;
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+  }
+
+  :global(::-webkit-scrollbar) {
+    width: var(--space-elements-min);
+    background: transparent;
+  }
+
+  :global(#hojo-header) {
+    flex-shrink: 0;
+  }
+
+  :global(#hojo-header .title) {
+    pointer-events: auto;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    max-width: calc(100% - 100px);
+  }
+}
+
+.navTitleSegment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-elements-xl);
+}
+
+.navSegmentItem {
+  margin: 0;
+  padding: var(--space-elements-xxs) var(--space-elements-min);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-secondary);
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.navSegmentItemActive {
+  color: var(--text-title);
+}
+
+.scrollContent {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: var(--space-elements-s) var(--space-elements-l) var(--space-elements-l);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.feedList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+}
+
+.contentCard {
+  background: var(--container-primary);
+  border-radius: var(--radius-comp1);
+  padding: var(--space-elements-l);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-s);
+  border: 1px solid var(--border-weak-default);
+}
+
+.cardTags {
+  display: flex;
+  gap: var(--space-elements-xs);
+  align-items: center;
+}
+
+.cardTag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-comph-xxs);
+  padding: var(--space-elements-min) var(--space-card-padding-left-right-xxs);
+  border-radius: var(--radius-comp2);
+  white-space: nowrap;
+}
+
+.tagType {
+  border: 1px solid var(--border-bt-weak-default);
+  background-color: var(--container-bt-weak-default);
+  color: var(--text-bt-default);
+}
+
+.tagProcessing {
+  background-color: var(--container-secondary);
+  color: var(--text-bt-default);
+}
+
+.tagStopped {
+  background-color: var(--container-secondary);
+  color: var(--text-secondary);
+}
+
+.cardStats {
+  display: flex;
+  gap: var(--space-elements-m);
+  margin-top: var(--space-elements-xxs);
+}
+
+.statItem {
+  flex: 1 1 0;
+  min-width: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xxxs);
+  align-items: flex-start;
+}
+
+.statLabel {
+  color: var(--text-secondary);
+}
+
+.statValue {
+  color: var(--text-primary);
+}
+
+.cardFooter {
+  margin-top: var(--space-elements-xxs);
+  border-top: 0.5px solid var(--divider-list);
+  padding-top: var(--space-elements-s);
+}
+
+.cardText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xxxs);
+  color: var(--text-primary);
+}
+
+.textSecondary {
+  color: var(--text-secondary);
+}

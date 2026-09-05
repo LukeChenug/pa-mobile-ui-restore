@@ -1,0 +1,34 @@
+.wrap {
+  width: 100%;
+  min-height: 100%;
+  padding: var(--space-elements-l);
+  padding-bottom: var(--space-elements-xl);
+  background: var(--background);
+  box-sizing: border-box;
+}
+
+.hint {
+  color: var(--text-secondary);
+  margin: 0 0 var(--space-elements-m);
+}
+
+.group {
+  composes: previewCard from '../_shared/ui-component-doc.module.less';
+  margin-bottom: var(--space-elements-m);
+}
+
+.groupTitle {
+  margin: 0 0 var(--space-elements-m);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-s);
+  padding: var(--space-elements-s) 0;
+}
+
+.label {
+  color: var(--text-primary);
+}

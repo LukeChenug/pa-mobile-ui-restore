@@ -1,0 +1,33 @@
+<svg width="402" height="546" viewBox="0 0 402 546" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_3621_10497)">
+<g filter="url(#filter0_fn_3621_10497)">
+<path d="M372.647 -12.7995C406.7 64.5876 446.484 119.724 341.284 166.016C236.084 212.307 81.7108 161.216 47.658 83.8288C13.6052 6.4417 71.2812 -93.8194 176.481 -140.111C281.681 -186.402 338.594 -90.1867 372.647 -12.7995Z" fill="url(#paint0_linear_3621_10497)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_fn_3621_10497" x="-105.227" y="-295.297" width="657.559" height="622.022" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="71.55" result="effect1_foregroundBlur_3621_10497"/>
+<feTurbulence type="fractalNoise" baseFrequency="2 2" stitchTiles="stitch" numOctaves="3" result="noise" seed="5386" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="effect1_foregroundBlur_3621_10497" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(0, 0, 0, 0.13)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect2_noise_3621_10497">
+<feMergeNode in="effect1_foregroundBlur_3621_10497" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_3621_10497" x1="209.966" y1="34.1075" x2="303.77" y2="206.996" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E3E3E3"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<clipPath id="clip0_3621_10497">
+<rect width="402" height="546" fill="white"/>
+</clipPath>
+</defs>
+</svg>

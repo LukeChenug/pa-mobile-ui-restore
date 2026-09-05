@@ -1,0 +1,39 @@
+.container {
+  min-height: 100vh;
+  background: var(--container-primary);
+  padding: var(--space-elements-l);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-elements-xl);
+}
+
+.title {
+  color: var(--text-title);
+  margin-bottom: var(--space-elements-xs);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+  margin-bottom: 30px;
+}
+
+.sectionTitle {
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.previewCard {
+  composes: previewCardCentered from '../_shared/ui-component-doc.module.less';
+}
+
+.calendarWrapper {
+  width: 400px;
+  max-width: 100%;
+}

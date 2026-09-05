@@ -1,0 +1,38 @@
+const translation = {
+  pageTitle: 'サブスクと請求',
+  brandName: 'Cripy',
+  planTagPro: 'Pro',
+  planTagFree: 'Free',
+  planSubtitleAutoRenew: '自動更新オン。次回請求\u00a0\u00a02026/5/17',
+  planSubtitleExpired: '2026/6/17 に失効',
+  planSubtitleUpgrade: 'アップグレードで容量拡大',
+  planActionManage: 'プラン管理',
+  planActionResubscribe: '再登録',
+  planActionUpgrade: 'Proにアップグレード',
+  sectionBills: '請求',
+  billNameProMonthly: 'Pro — 月額',
+  billNamePromo30: 'Pro — 30日間キャンペーン',
+  billAmount3990: '$19.90',
+  billAmount0: '$0',
+  billTime20260421: '2026/4/21',
+  billTime20260505: '2026/5/5 14:32',
+  billTime20260410: '2026/4/10 09:18',
+  billTime20260501: '2026/5/1 08:01',
+  billStatusPaid: '支払済',
+  billStatusPending: '処理中',
+  billStatusRefunded: '返金済',
+  billStatusFailed: '決済失敗',
+  billActionInvoice: '領収書',
+  contactUs: 'お問い合わせ',
+  renewCancelTitle: '自動更新の解除',
+  renewCancelWechatTitle: 'WeChat Pay',
+  renewCancelWechatBody:
+    'WeChat → 自分 → サービス → ウォレット → 支払い設定 → 自動引き落とし → Crspy → 停止',
+  renewCancelAlipayTitle: 'Alipay',
+  renewCancelAlipayBody:
+    'Alipay → マイページ → 設定 → 支払い設定 → 自動引き落とし → Crspy → 停止',
+  renewCancelConfirm: '了解',
+  a11yCurrentPlan: '現在のサブスク',
+};
+
+export default translation;

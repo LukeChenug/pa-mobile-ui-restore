@@ -1,0 +1,588 @@
+/* 与 global.less body 一致；表单控件默认字体常为 Arial，需显式 inherit */
+@project-font-stack: var(--font-montserrat-name), var(--font-notosanssc-name), 'Montserrat', 'Noto Sans SC', sans-serif;
+
+.pageRoot {
+  width: 100%;
+  position: relative;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background-color: var(--background);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+  font-family: @project-font-stack;
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+  }
+
+  :global(#hojo-header) {
+    flex-shrink: 0;
+  }
+}
+
+/** 本页 HojoPopup 可能挂到 workbench 等非 .pageRoot 容器，单独套一层字体栈 */
+.mergeFragmentsPopupFont {
+  font-family: @project-font-stack;
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+  }
+}
+
+:global(::-webkit-scrollbar) {
+  width: var(--space-elements-min);
+  background: transparent;
+}
+
+.scrollContent {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  min-width: 0;
+  width: 100%;
+}
+
+.hubCards {
+  padding: var(--space-elements-m) var(--space-elements-l) var(--space-elements-l);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+}
+
+.mergePairGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+  width: 100%;
+  min-width: 0;
+}
+
+.mergePairGroupsDivider {
+  height: 0.5px;
+  width: 100%;
+  flex-shrink: 0;
+  background-color: var(--divider-list);
+  margin: var(--space-elements-s) 0;
+}
+
+.mergePairTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mergePairJoinIcon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  background-color: transparent;
+  background-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-join.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.mergePairTitle {
+  color: var(--text-title);
+}
+
+.mergePairActions {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.mergePairBtn {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+}
+
+.btnXsPrimary {
+  height: var(--size-button-xs);
+  padding: 0 var(--space-card-padding-left-right-xxs);
+  background-color: var(--container-bp-default);
+  color: var(--text-inverse);
+  border-radius: var(--radius-comp0);
+}
+
+.btnXsSecondary {
+  height: var(--size-button-xs);
+  padding: 0 var(--space-card-padding-left-right-xxs);
+  background-color: var(--container-secondary);
+  color: var(--text-primary);
+  border-radius: var(--radius-comp0);
+}
+
+.knowledgeCard {
+  background-color: var(--container-primary);
+  border: 1px solid var(--border-weak-default);
+  border-radius: var(--radius-in-card);
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-s);
+  position: relative;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-elements-xs);
+}
+
+.cardHeaderMain {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xs);
+}
+
+.cardTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-elements-xs);
+}
+
+.cardTag {
+  display: inline-flex;
+  align-items: center;
+  height: var(--size-comph-xs);
+  padding: 0 var(--space-card-padding-left-right-xxs);
+  border-radius: var(--radius-comp2);
+  background-color: var(--container-secondary);
+  color: var(--text-secondary);
+}
+
+.cardTagType {
+  border: 1px solid var(--border-bt-weak-default);
+  background-color: var(--container-bt-weak-default);
+  color: var(--text-bt-default);
+}
+
+.cardHeaderTitle {
+  flex: 1;
+  word-wrap: break-word;
+  color: var(--text-primary);
+}
+
+.cardMeta {
+  color: var(--text-secondary);
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-primary);
+  background: var(--container-secondary);
+  padding: var(--space-elements-xs);
+  border-radius: var(--radius-comp0);
+}
+
+.iconLink {
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  background-color: transparent;
+  background-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-speak-16.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.fragmentSlotBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1px solid var(--border-bt-weak-default);
+  background-color: var(--container-bt-weak-default);
+  color: var(--text-bt-default);
+}
+
+.fragmentSlotLetter {
+  line-height: 1;
+  user-select: none;
+}
+
+.actionPopupOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(43, 45, 40, 0.4);
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease;
+
+  &.isVisible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
+.actionPopupSheet {
+  width: 100%;
+  max-height: 85vh;
+  background-color: var(--container-primary);
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+  display: flex;
+  flex-direction: column;
+
+  .isVisible & {
+    transform: translateY(0);
+  }
+}
+
+.actionPopupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: var(--space-elements-l);
+}
+
+.actionPopupTitle {
+  color: var(--text-title);
+}
+
+.actionPopupClose {
+  position: absolute;
+  left: 0;
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--icon-primary);
+  mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+  -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+.actionPopupAction {
+  position: absolute;
+  right: 0;
+  color: var(--text-bt-default);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+/**
+ * 合并偏好 / 内容确认：仅标题、无副标题时压缩标题栏（HojoPopup 默认 75 为「标题+副标题」区）
+ * 保留与组件一致的顶部 padding 20px，总高度 56（≈20 + 36 内容行）。
+ * 通过 bodyClassName 附加类 + :global 覆盖子组件内部结构，不改 HojoPopup 源码。
+ */
+.mergePrefHojoPopupBody {
+  :global {
+    div[class*='customerPopupContainer'] > div:first-child {
+      /* 保留 HojoPopup 顶部 20px padding；内容区仍约 36 高，总高约 56 */
+      padding: 20px 20px 0;
+      box-sizing: border-box;
+      height: 56px;
+      min-height: 56px;
+    }
+  }
+}
+
+/** HojoPopup 头部右侧主操作（下一步 / 确认），与 actionPopupAction 视觉一致（非 absolute） */
+.mergePrefPopupNext {
+  color: var(--text-bt-default);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+.actionPopupBody {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+.archiveCard {
+  background-color: var(--background);
+  border-radius: var(--radius-in-card);
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xs);
+  position: relative;
+}
+
+.archiveCardLocationRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-xs);
+  padding-bottom: var(--space-elements-s);
+  margin-bottom: var(--space-elements-xs);
+  border-bottom: 0.5px solid var(--divider-list);
+}
+
+.archiveCardLocation {
+  flex: 1;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.archiveCardCheck {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--border-weak-default);
+  background-color: var(--container-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  &.pressed {
+    background-color: var(--container-bp-default);
+    border-color: var(--container-bp-default);
+
+    &::after {
+      content: '';
+      width: 8px;
+      height: 5px;
+      border-left: 2px solid var(--text-inverse);
+      border-bottom: 2px solid var(--text-inverse);
+      transform: rotate(-45deg);
+      margin-bottom: 3px;
+    }
+  }
+}
+
+.archiveCardBody {
+  color: var(--text-primary);
+}
+
+.btnConfirm {
+  width: 100%;
+  height: var(--size-comph-s);
+  min-width: var(--size-comph-w-xl);
+  padding: 0 var(--space-card-padding-xms);
+  background-color: var(--container-bp-default);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: var(--radius-comp1);
+  cursor: pointer;
+
+  &:disabled {
+    background-color: var(--container-bs-default);
+    color: var(--text-primary-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.mergePrefCards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+  width: 100%;
+}
+
+.mergePrefCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-elements-xxs);
+  width: 100%;
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+  border: none;
+  border-radius: var(--radius-in-card);
+  background-color: var(--container-secondary);
+  cursor: pointer;
+  text-align: left;
+  box-sizing: border-box;
+
+  &.selected {
+    background-color: var(--container-bt-weak-default);
+
+    .mergePrefCardTitle,
+    .mergePrefCardDesc {
+      color: var(--text-bt-default);
+    }
+  }
+}
+
+.mergePrefCardTitle {
+  color: var(--text-title);
+}
+
+.mergePrefCardDesc {
+  color: var(--text-secondary);
+}
+
+.contentConfirmSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: var(--space-elements-l);
+
+  &:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}
+
+.contentConfirmSectionTitle {
+  color: var(--text-title);
+  margin: 0;
+}
+
+.editBasicField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-s);
+  align-items: stretch;
+}
+
+.editBasicLabel {
+  color: var(--text-title);
+  text-align: left;
+}
+
+.editBasicTextarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: none;
+  border-bottom: 1px solid var(--icon-primary);
+  border-radius: 0;
+  padding: 0 0 var(--space-elements-xs) 0;
+  margin: 0;
+  background: transparent;
+  color: var(--text-primary);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  overflow-y: hidden;
+  resize: none;
+  line-height: 1.6;
+}
+
+.contentConfirmTagGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-elements-xs);
+  width: 100%;
+  min-width: 0;
+
+  &.contentConfirmTagGridFlow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    align-content: flex-start;
+  }
+}
+
+.contentConfirmTagMeasure {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+  white-space: nowrap;
+}
+
+.contentConfirmTagBtn {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.contentConfirmTagGridFlow .contentConfirmTagBtn {
+  flex: 0 1 auto;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: var(--size-comph-xs);
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-align: center;
+}
+
+.actionPopupFooter {
+  padding-top: var(--space-elements-m);
+}

@@ -1,0 +1,385 @@
+.pageRoot {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mainPanel {
+  overflow: hidden;
+  background: var(--background);
+}
+
+.manualEdit {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  overflow: hidden;
+}
+
+.pageHeader {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 var(--space-elements-l) 6px;
+  overflow: hidden;
+}
+
+.tabBar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 40px;
+  padding: 0 var(--space-elements-l);
+}
+
+.pageTitle {
+  margin: 0;
+  color: var(--text-primary);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.headerDivider {
+  height: 1px;
+  background: var(--border-weak-default);
+  flex-shrink: 0;
+}
+
+.tabBtn {
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.tabBtnActive {
+  color: var(--text-primary);
+}
+
+.tabBtnInactive {
+  color: var(--text-secondary);
+}
+
+.workspaceBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  background: var(--background);
+}
+
+.fileColumn {
+  box-sizing: border-box;
+  width: 299px;
+  flex-shrink: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px var(--space-elements-m) var(--space-elements-l);
+  border-right: 1px solid var(--border-weak-default);
+  background: var(--background);
+  overflow: hidden;
+}
+
+.fileListScroll {
+  flex: 1;
+  min-height: 0;
+  margin: 0 calc(-1 * var(--space-elements-xs));
+  padding: var(--space-elements-xs);
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.fileSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.fileSectionTitle {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.fileList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.fileItem {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border: none;
+  padding: 0;
+  border-radius: 6px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  min-height: 18px;
+  box-sizing: border-box;
+}
+
+.fileItemActive {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--space-elements-xs));
+    border-radius: 6px;
+    background: var(--container-primary);
+    backdrop-filter: blur(4px);
+    z-index: 0;
+  }
+
+  .fileItem {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.fileItemLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+.editorColumn {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  padding: 20px 32px var(--space-elements-l);
+  box-sizing: border-box;
+}
+
+.editorHeader {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-m);
+  min-height: 30px;
+}
+
+.editorHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-m);
+  min-width: 0;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-xxs);
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+
+.backIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+.headerDividerVertical {
+  width: 1px;
+  height: 16px;
+  background: var(--border-weak-default);
+  flex-shrink: 0;
+}
+
+.historyGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-m);
+  min-width: 0;
+}
+
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--icon-primary);
+  cursor: pointer;
+}
+
+.redoIcon {
+  transform: rotate(180deg) scaleY(-1);
+}
+
+.lastUpdated {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.editorHeaderActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.actionBtn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-elements-xxs);
+  min-height: 30px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-weak-default);
+  border-radius: var(--radius-sheet);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.editorToolbarDivider {
+  height: 1px;
+  margin: 16px 0;
+  background: var(--border-weak-default);
+  flex-shrink: 0;
+}
+
+.editorToolbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 28px;
+}
+
+.toolbarBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--icon-primary);
+  cursor: pointer;
+}
+
+.headingGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.toolbarChevron {
+  display: block;
+}
+
+.toolbarDivider {
+  width: 1px;
+  height: 28px;
+  background: var(--border-weak-default);
+  flex-shrink: 0;
+}
+
+.editorScroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: clip;
+  margin-top: 40px;
+}
+
+.docContent {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  max-width: 837px;
+}
+
+.docTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.docBody {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.docParagraph {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.docSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.docSectionTitle {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.docBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.docSubTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.docBulletList {
+  margin: 0;
+  padding-left: 24px;
+  color: var(--text-primary);
+
+  li + li {
+    margin-top: 8px;
+  }
+}
+
+.docSource {
+  margin: 0;
+  max-width: 362px;
+  color: var(--text-secondary);
+}

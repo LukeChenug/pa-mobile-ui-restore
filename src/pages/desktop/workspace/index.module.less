@@ -1,0 +1,92 @@
+.pageRoot {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mainPanel {
+  overflow: hidden;
+  background: var(--background);
+}
+
+.emptyState {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-elements-xl);
+  padding: var(--space-elements-xl) var(--space-elements-l)
+    calc(var(--safe-area-inset-bottom, 0px) + var(--space-elements-xl));
+  box-sizing: border-box;
+  background: var(--background);
+}
+
+.heroBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-elements-l);
+  width: 100%;
+  max-width: 350px;
+}
+
+.heroLogoWrap {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.heroLogo {
+  display: block;
+  width: 63px;
+  height: 63px;
+  flex-shrink: 0;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  width: 100%;
+  text-align: center;
+}
+
+.heroTitle {
+  margin: 0;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.heroBrand {
+  color: #997b1b;
+}
+
+.heroSubtitle {
+  margin: 0;
+  color: var(--text-secondary);
+  max-width: 350px;
+}
+
+.addProjectBtn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 322px;
+  max-width: 100%;
+  min-height: 52px;
+  padding: 15px var(--space-elements-xl) 16px;
+  border: none;
+  border-radius: var(--radius-comp1);
+  background: var(--icon-primary);
+  color: var(--text-inverse);
+  cursor: pointer;
+  font-family: inherit;
+}

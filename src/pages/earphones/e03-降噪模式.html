@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>降噪模式</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    p, h1, h2, h3, h4, h5, h6 { margin: 0 !important; padding: 0 !important; }
+
+    :root {
+      --iconPrimary: #2B2D28;
+      --textPrimary: #2B2D28;
+      --textTitle: #2B2D28;
+      --textSecondary: #2B2D2880;
+      --containerPrimary: #FFFFFF;
+      --Background: #F4F4F4;
+      --dividerList: #2B2D281A;
+      --textBtDefault: #997B1B;
+      --sizeIconM: 24px;
+      --sizeAvatarS: 44px;
+      --radiusCard: 16px;
+      --spaceElementsMin: 0px;
+      --spaceElementXxs: 4px;
+      --spaceElementsXs: 8px;
+      --spaceElementsS: 12px;
+      --spaceElementsM: 16px;
+      --spaceElementsL: 20px;
+      --spaceElementsXl: 24px;
+      --spaceCardPaddingLeftRightS: 20px;
+      --app-frame-width: 402px;
+      --app-frame-height: 874px;
+    }
+
+    .cnHeadlineMsStrong { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMs { font-size: 16px; font-weight: 400; line-height: 1.3; }
+    .cnHeadlineXsStrong { font-size: 14px; font-weight: 600; line-height: 1.3; }
+
+    html, body {
+      background-color: var(--Background);
+      color: var(--textPrimary);
+      font-family: 'Montserrat', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100%;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: var(--spaceElementsM) var(--spaceElementsMin);
+    }
+
+    .earphone-app {
+      width: var(--app-frame-width);
+      max-width: 100%;
+      height: var(--app-frame-height);
+      max-height: 100dvh;
+      background-color: var(--Background);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(43, 45, 40, 0.12);
+    }
+
+    .earphone-app-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+    }
+    .earphone-app-scroll::-webkit-scrollbar { display: none; }
+
+    .floating-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .floating-header::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--sizeAvatarS) * 2);
+      background-color: color-mix(in srgb, var(--Background) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .status-bar {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 var(--spaceElementsL);
+      color: var(--textPrimary);
+    }
+
+    .status-bar-icons { display: flex; gap: var(--spaceElementXxs); }
+
+    .nav-header {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 var(--spaceElementsL);
+    }
+
+    .nav-back {
+      position: absolute;
+      left: var(--spaceElementsXl);
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .earphone-app-body {
+      padding: var(--spaceElementsXs) var(--spaceCardPaddingLeftRightS) var(--spaceElementsXl);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .noise-list {
+      background-color: transparent;
+      border-top: none;
+      border-bottom: none;
+    }
+
+    .noise-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: var(--spaceElementsL) 0;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spaceElementsS);
+      border-bottom: 0.5px solid var(--dividerList);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .noise-item:last-child { border-bottom: none; }
+    .noise-item:active { opacity: 0.86; }
+
+    .noise-item-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementXxs);
+    }
+
+    .noise-item-title { color: var(--textTitle); }
+
+    .noise-item-check {
+      --noise-check-icon: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-selected.svg');
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      flex-shrink: 0;
+      display: block;
+      background-color: var(--textBtDefault);
+      -webkit-mask-image: var(--noise-check-icon);
+      mask-image: var(--noise-check-icon);
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      opacity: 0;
+    }
+
+    .noise-item.is-selected .noise-item-check { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="earphone-app">
+    <div class="earphone-app-scroll">
+      <header class="floating-header" aria-label="页面顶部">
+        <div class="status-bar">
+          <span class="cnHeadlineXsStrong">9:41</span>
+          <div class="status-bar-icons">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M1 10H3V7H1V10ZM5 10H7V5H5V10ZM9 10H11V3H9V10ZM13 10H15V1H13V10Z" fill="var(--iconPrimary)"/></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none" aria-hidden="true"><rect x="1" y="1" width="20" height="10" rx="2.5" stroke="var(--iconPrimary)"/><rect x="3" y="3" width="16" height="6" rx="1" fill="var(--iconPrimary)"/></svg>
+          </div>
+        </div>
+        <div class="nav-header">
+          <a href="./002耳机控制.html" class="nav-back" aria-label="返回">
+            <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-back.svg" alt="" width="24" height="24">
+          </a>
+          <h1 class="cnHeadlineMsStrong">降噪模式</h1>
+        </div>
+      </header>
+
+      <main class="earphone-app-body">
+        <section class="noise-list" aria-label="降噪模式选项">
+          <button type="button" class="noise-item is-selected" aria-pressed="true">
+            <span class="noise-item-main">
+              <span class="cnHeadlineMs noise-item-title">深度降噪</span>
+            </span>
+            <span class="noise-item-check" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="noise-item" aria-pressed="false">
+            <span class="noise-item-main">
+              <span class="cnHeadlineMs noise-item-title">中度降噪</span>
+            </span>
+            <span class="noise-item-check" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="noise-item" aria-pressed="false">
+            <span class="noise-item-main">
+              <span class="cnHeadlineMs noise-item-title">轻度降噪</span>
+            </span>
+            <span class="noise-item-check" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="noise-item" aria-pressed="false">
+            <span class="noise-item-main">
+              <span class="cnHeadlineMs noise-item-title">通透模式</span>
+            </span>
+            <span class="noise-item-check" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="noise-item" aria-pressed="false">
+            <span class="noise-item-main">
+              <span class="cnHeadlineMs noise-item-title">关闭</span>
+            </span>
+            <span class="noise-item-check" aria-hidden="true"></span>
+          </button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var items = document.querySelectorAll('.noise-item');
+      items.forEach(function(item) {
+        item.addEventListener('click', function() {
+          items.forEach(function(i) {
+            i.classList.remove('is-selected');
+            i.setAttribute('aria-pressed', 'false');
+          });
+          item.classList.add('is-selected');
+          item.setAttribute('aria-pressed', 'true');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

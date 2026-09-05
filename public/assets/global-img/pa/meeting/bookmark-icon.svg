@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 2147209718">
+<g id="Subtract" filter="url(#filter0_n_2215_14661)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M13.6665 0.356239C14.1814 0.356291 14.5989 0.774043 14.5991 1.28886V10.5935C14.5991 10.8921 14.4558 11.173 14.2144 11.3484L8.54834 15.4656C8.22145 15.7031 7.77855 15.7031 7.45166 15.4656L1.78467 11.3484C1.54319 11.1729 1.40088 10.892 1.40088 10.5935V1.28886C1.40114 0.774171 1.81783 0.356498 2.33252 0.356239H13.6665ZM2.99268 2.20292V3.06913C2.99281 3.34516 3.21661 3.56913 3.49268 3.56913H12.5034C12.7794 3.56906 13.0033 3.34512 13.0034 3.06913V2.20292H2.99268Z" fill="var(--fill-0, #EFCB58)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_n_2215_14661" x="1.40088" y="0.356239" width="13.1982" height="15.2875" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.2867133617401123 1.2867133617401123" stitchTiles="stitch" numOctaves="3" result="noise" seed="5386" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(0, 0, 0, 0.13)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_2215_14661">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+</defs>
+</svg>

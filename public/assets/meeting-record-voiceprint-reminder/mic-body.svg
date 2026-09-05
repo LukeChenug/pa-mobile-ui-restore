@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 25.0787 30.7737" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 2147208982">
+<g id="Rectangle 240652689" filter="url(#filter0_n_2699_5937)">
+<rect x="5.69954" y="2.09808e-05" width="13.6793" height="25.0787" rx="6.83965" fill="url(#paint0_linear_2699_5937)"/>
+</g>
+<path id="Vector 4268" d="M1.13994 18.2344C1.13994 24.5301 6.24363 29.6338 12.5394 29.6338C18.8351 29.6338 23.9388 24.5301 23.9388 18.2344" stroke="#2B2D28" stroke-width="2.27988"/>
+</g>
+<defs>
+<filter id="filter0_n_2699_5937" x="5.69954" y="2.09808e-05" width="13.6793" height="25.0787" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.0666664838790894 1.0666664838790894" stitchTiles="stitch" numOctaves="3" result="noise" seed="5386" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(0, 0, 0, 0.1)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_2699_5937">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_2699_5937" x1="6.18809" y1="25.0787" x2="20.366" y2="24.6488" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EFCB58"/>
+<stop offset="1" stop-color="#FFF1C7"/>
+</linearGradient>
+</defs>
+</svg>

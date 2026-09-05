@@ -1,0 +1,277 @@
+/* c01 上传详情 — HTML 转页面；Token kebab-case；无页面根 overflow:hidden；StatusBar 由 MobilePreview */
+
+@project-font-stack: var(--font-montserrat-name), var(--font-notosanssc-name), 'Montserrat', 'Noto Sans SC', sans-serif;
+
+@oss-icon-system: 'https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons';
+@oss-icon-pa: 'https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons';
+
+.cardContainer {
+  width: 100%;
+  max-width: 402px;
+  margin: 0 auto;
+  position: relative;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background-color: var(--background);
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto !important;
+  min-height: 0;
+  border: 1px solid var(--border-weak-default);
+  overflow-x: clip;
+  box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+  font-family: @project-font-stack;
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+
+    #hojo-header {
+      flex-shrink: 0;
+    }
+  }
+
+  :global(::-webkit-scrollbar) {
+    width: var(--space-elements-min);
+    background: transparent;
+  }
+}
+
+.navSettingBtn {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  img {
+    width: var(--size-icon-m);
+    height: var(--size-icon-m);
+    display: block;
+  }
+}
+
+.scrollContent {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: var(--space-elements-min) var(--space-elements-min) var(--space-elements-l);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.dynList {
+  display: flex;
+  flex-direction: column;
+  margin: 0 var(--space-card-padding-left-right-s);
+}
+
+.dynRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-m);
+  padding: var(--space-elements-m) 0;
+  border-bottom: 0.5px solid var(--divider-list);
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+}
+
+.dynRowMain {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xxs);
+}
+
+.dynRowTitle {
+  color: var(--text-title);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-all;
+}
+
+.dynRowMeta {
+  color: var(--text-secondary);
+}
+
+.dynRowMetaError {
+  color: var(--text-error-default);
+}
+
+.dynActionsGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-s);
+  flex-shrink: 0;
+}
+
+.dynIconWrap {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.dynRingSvg {
+  width: 40px;
+  height: 40px;
+  display: block;
+  fill: none;
+}
+
+.dynRingTrack {
+  fill: none;
+  stroke: var(--border-weak-default);
+  stroke-width: 1.5;
+}
+
+.dynRingProgress {
+  fill: none;
+  stroke: var(--text-bt-default);
+  stroke-width: 2;
+  stroke-dasharray: 89.5 29.9;
+  stroke-linecap: round;
+}
+
+.dynRingProgressPct1 {
+  stroke-dasharray: 1.194 118.187;
+}
+
+.dynIconCenterTask {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.paTypePlate {
+  background-color: var(--container-primary);
+  border-radius: var(--radius-image-m);
+}
+
+.dynPaTypeIcon {
+  width: 24px;
+  height: 24px;
+  display: block;
+  object-fit: contain;
+}
+
+.dynRowAction {
+  flex-shrink: 0;
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  color: var(--text-secondary);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dynActionRetry {
+  display: block;
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask-image: url('@{oss-icon-pa}/icon-pa-update.svg');
+  -webkit-mask-image: url('@{oss-icon-pa}/icon-pa-update.svg');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+.taskDeleteBtn {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  flex-shrink: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--container-secondary);
+  position: relative;
+  border: none;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: var(--size-icon-xs);
+    height: var(--size-icon-xs);
+    background-color: var(--icon-primary);
+    mask-image: url('@{oss-icon-system}/system-close.svg');
+    -webkit-mask-image: url('@{oss-icon-system}/system-close.svg');
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+  }
+}
+
+.moreWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.moreTrigger {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  border-radius: var(--radius-comp2);
+  cursor: pointer;
+  color: var(--text-secondary);
+  opacity: 0.5;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    background-color: var(--container-secondary);
+  }
+}

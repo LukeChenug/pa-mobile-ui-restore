@@ -1,0 +1,584 @@
+.pageRoot {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.shellFill {
+  flex: 1;
+  min-height: 0;
+}
+
+.mainPanel {
+  overflow: hidden;
+  background: var(--background);
+}
+
+.pageLayout {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.chatArea {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--background);
+  overflow: hidden;
+}
+
+.chatHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-l);
+  padding: 21px var(--space-elements-l) 0;
+  flex-shrink: 0;
+}
+
+.chatTitle {
+  margin: 0;
+  color: var(--text-primary);
+  max-width: 161px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chatHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.chatHeaderBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.chatHeaderDivider {
+  width: 100%;
+  height: 1px;
+  margin-top: 21px;
+  background: var(--border-weak-default);
+  flex-shrink: 0;
+}
+
+.chatBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 40px var(--space-elements-l) 24px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.chatColumn {
+  width: 100%;
+  max-width: 750px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.userMessages {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  width: 225px;
+  max-width: 100%;
+  margin-left: auto;
+}
+
+.voiceBubble {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  height: 46px;
+  padding: 10px 12px 10px 162px;
+  border: 1px solid var(--container-primary);
+  border-radius: var(--radius-chat) 0 var(--radius-chat) var(--radius-chat);
+  background: var(--container-secondary);
+  backdrop-filter: blur(2.4px);
+  flex-shrink: 0;
+}
+
+.voiceBubbleInner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.voiceLabel {
+  margin: 0;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.voiceWaveIconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.voiceWaveIcon {
+  display: block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.quoteChip {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-xs);
+  width: 200px;
+  height: 30px;
+  margin-left: 25px;
+  padding: 8px 10px 6px 9px;
+  border-radius: var(--radius-comp0);
+  background: var(--container-secondary);
+}
+
+.quoteText {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  color: #7d7d7d;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quoteClearBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  color: var(--icon-primary);
+}
+
+.aiMessage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--text-primary);
+}
+
+.responseTitle,
+.responseIntro {
+  margin: 0;
+}
+
+.responseList {
+  margin: 0;
+  padding-left: 1.5em;
+}
+
+.responseListItem {
+  margin: 0 0 8px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.resourceRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xxs);
+  margin-left: auto;
+}
+
+.resourceAvatar {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--container-secondary);
+  flex-shrink: 0;
+}
+
+.resourceLabel {
+  color: var(--text-secondary);
+}
+
+.composerDock {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 25px 38px;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.composerCard {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 750px;
+  height: 202px;
+  padding: var(--space-elements-m);
+  border-radius: 20px;
+  background: var(--container-primary);
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+
+.attachmentZone {
+  position: relative;
+  flex-shrink: 0;
+  height: 66px;
+  margin-top: -10px;
+  min-width: 0;
+  overflow: visible;
+}
+
+.attachmentScroll {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-elements-m);
+  height: 66px;
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
+.attachmentItemWrap {
+  position: relative;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding-top: 10px;
+}
+
+.audioCard,
+.audioCardPartialInner {
+  position: relative;
+  box-sizing: border-box;
+  border-radius: var(--radius-comp1);
+  background: var(--container-secondary);
+  overflow: hidden;
+}
+
+.audioCard {
+  width: 176px;
+  height: 56px;
+  padding: 10px 12px;
+}
+
+.audioCardPartial {
+  flex-shrink: 0;
+  width: 176px;
+  height: 56px;
+  border-radius: var(--radius-comp1);
+  background: #ececec;
+  overflow: hidden;
+}
+
+.audioCardPartialInner {
+  width: 88px;
+  height: 56px;
+  padding: 10px 12px;
+}
+
+.audioCardCopy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 108px;
+  min-width: 0;
+}
+
+.audioCardTitle {
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.audioCardMeta {
+  color: #6c6c6c;
+  white-space: nowrap;
+}
+
+.audioCardVisual {
+  position: absolute;
+  top: 18px;
+  left: 125px;
+  width: 37px;
+  height: 47px;
+  pointer-events: none;
+}
+
+.audioDocIcon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+}
+
+.audioWaveFill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.imageThumb {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-comp1);
+  object-fit: cover;
+}
+
+.imageThumbPartialWrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 46px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: var(--radius-comp1) 0 0 var(--radius-comp1);
+}
+
+.imageThumbPartial {
+  position: absolute;
+  left: 0;
+  top: -20.03%;
+  width: 121.74%;
+  height: 140.06%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.attachmentRemoveBtn {
+  position: absolute;
+  top: 0;
+  right: -10px;
+  z-index: 1;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 4px;
+  border: 1px solid var(--text-inverse);
+  border-radius: 10px;
+  background: var(--icon-primary);
+  cursor: pointer;
+}
+
+.attachmentRemoveIcon {
+  display: block;
+  flex-shrink: 0;
+}
+
+.composerInputSpacer {
+  flex-shrink: 0;
+  height: 20px;
+}
+
+.composerInputRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-elements-xxs);
+  flex-shrink: 0;
+  height: 21px;
+  min-width: 0;
+}
+
+.composerToolbarSpacer {
+  flex: 1;
+  min-height: 20px;
+}
+
+.composerCaret {
+  width: 1px;
+  height: 19px;
+  margin-top: 1px;
+  background: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.composerPlaceholder {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.composerToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-xs);
+  flex-shrink: 0;
+  height: 32px;
+  min-width: 0;
+}
+
+.composerToolbarLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  min-width: 0;
+}
+
+.composerIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+
+  :global(.anticon) {
+    display: inline-flex;
+    line-height: 0;
+    font-size: inherit;
+  }
+}
+
+.iconAdd {
+  .composerIcon();
+  width: 18.286px;
+  height: 18.286px;
+  font-size: 13.333px;
+}
+
+.iconSkills {
+  .composerIcon();
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+}
+
+.iconModel {
+  .composerIcon();
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+}
+
+.iconChevron {
+  .composerIcon();
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+}
+
+.iconMic {
+  .composerIcon();
+  width: 18.286px;
+  height: 18.286px;
+  font-size: 18.286px;
+}
+
+.composerAddBtn,
+.skillsPill,
+.micBtn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 10.286px;
+  border: 0.571px solid #f8f8f8;
+  border-radius: 22.857px;
+  background: var(--container-secondary);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.composerAddBtn,
+.micBtn {
+  width: 39px;
+  padding: 0;
+}
+
+.skillsPill {
+  gap: 4.571px;
+  padding: 0 10.286px;
+}
+
+.skillsLabel {
+  color: var(--text-primary);
+  font-size: 13.714px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.modelPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-xxs);
+  width: 113px;
+  height: 32px;
+  padding: 0 8px 0 10px;
+  border: none;
+  border-radius: 22.857px;
+  background: var(--icon-primary);
+  color: var(--text-inverse);
+  cursor: pointer;
+  font-family: inherit;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.modelPillMain {
+  display: inline-flex;
+  align-items: center;
+  gap: 4.571px;
+  min-width: 0;
+}
+
+.modelLabel {
+  color: var(--text-inverse);
+  white-space: nowrap;
+  font-size: 13.714px;
+  line-height: 1.3;
+}
+
+.micBtn {
+  flex-shrink: 0;
+  background: #f0f0f0;
+}

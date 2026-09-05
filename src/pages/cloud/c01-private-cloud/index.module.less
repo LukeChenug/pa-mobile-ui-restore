@@ -1,0 +1,1064 @@
+/* c01 私有云 — HTML 转页面；Token kebab-case；无内嵌状态栏（MobilePreview） */
+
+@project-font-stack: var(--font-montserrat-name), var(--font-notosanssc-name), 'Montserrat', 'Noto Sans SC', sans-serif;
+
+@oss-icon-system: 'https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons';
+@oss-icon-pa: 'https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons';
+
+.cardContainer {
+  width: 100%;
+  max-width: 402px;
+  margin: 0 auto;
+  position: relative;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background-color: var(--background);
+  display: flex;
+  flex-direction: column;
+  /* 严格 = devicePageMount 视口高度（在 framed 模式下即 deviceFrame 内容区）：
+     - min-height: 100% 防止下方暴露 deviceFrame 灰区；
+     - max-height: 100% 防止 cardContainer 自身被内容撑长后由外层 devicePageMount 滚动，
+       从而导致 FAB / popupOverlay 等 absolute 子元素错位、整页可滚到 loading 之下。
+     与原 HTML `card-container { height:874px; max-height:874px }` 等价语义。 */
+  flex: 1 1 auto !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  border: 1px solid var(--border-weak-default);
+  /* overflow-x: clip 不创建滚动容器（按 CSS Overflow L3），让内部 HojoHeader 的
+     position:sticky 能继续向上锚到 devicePageMount/document，保持「标题栏始终悬浮在顶部」；
+     纵向裁切不需要：高度已由 max-height: 100% 严格约束，内容溢出由 scrollContent 内部滚动消化。 */
+  overflow-x: clip;
+  box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+  /* safe-area-inset-bottom 由实际滚动容器 .scrollContent 承担，避免与其底 padding 叠加产生多余空白 */
+  font-family: @project-font-stack;
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+  }
+
+  :global(::-webkit-scrollbar) {
+    width: var(--space-elements-min);
+    background: transparent;
+  }
+
+  :global(#hojo-header) {
+    flex-shrink: 0;
+  }
+}
+
+/* Header 右侧上传详情入口（与 HojoHeader rightContent 协同） */
+.navActionLink {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  img {
+    width: var(--size-icon-m);
+    height: var(--size-icon-m);
+    display: block;
+  }
+}
+
+/* 顶部容量提示条：在 Header 下、滚动区上；btWeak token */
+.pcStorageNotice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-elements-m);
+  padding: 10px var(--space-card-padding-left-right-s);
+  background-color: var(--container-bt-weak-default);
+  border-bottom: 1px solid var(--border-bt-weak-default);
+  flex-shrink: 0;
+}
+
+.pcStorageNoticeText {
+  flex: 0 1 auto;
+  color: var(--text-primary);
+  line-height: 1.3;
+  text-align: left;
+}
+
+.pcStorageNoticeActions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-s);
+  flex-shrink: 0;
+}
+
+.pcStorageNoticeUpgrade {
+  height: 24px;
+  padding: var(--space-elements-min) 8px;
+  border-radius: 4px;
+  border: 1px solid var(--icon-primary);
+  background-color: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pcStorageNoticeClose {
+  width: var(--size-comph-xxs);
+  height: var(--size-comph-xxs);
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: var(--size-comph-xxs);
+    height: var(--size-comph-xxs);
+    background-color: var(--icon-primary);
+    mask-image: url('@{oss-icon-system}/system-close.svg');
+    -webkit-mask-image: url('@{oss-icon-system}/system-close.svg');
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+  }
+}
+
+.scrollContent {
+  /* flex: 0 1 auto —— 自然高度 + 可压缩：
+     - 内容溢出 cardContainer 时被压缩到剩余空间，overflow-y: auto 触发内部滚动到底（loading 处即整页滚动终点）；
+     - 内容少时自然短，cardContainer 内 scrollContent 之下的留白 = cardContainer 自身 `--background`，
+       与 scrollContent 内的 padding 背景视觉连续，loading 下方延续至卡片边界，无 deviceFrame 灰区。 */
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-top: var(--space-elements-min);
+  padding-right: var(--space-elements-min);
+  padding-left: var(--space-elements-min);
+  /* 底部留白：设计稿 20px 与 safe-area-inset-bottom 取大者，避免在工作台 framed 模式下 28px 模拟值与 20px 设计留白叠加 */
+  padding-bottom: ~"max(var(--space-elements-l), var(--safe-area-inset-bottom, 0px))";
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.pcEntryRow {
+  display: flex;
+  gap: var(--space-elements-m);
+  margin: var(--space-elements-s) var(--space-card-padding-left-right-s);
+}
+
+.pcEntryCard {
+  flex: 1 1 0;
+  min-width: 0;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background-color: var(--container-primary);
+  border: 1px solid var(--border-weak-default);
+  border-radius: var(--radius-card);
+  padding: var(--space-elements-l) var(--space-card-padding-left-right-xs);
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-info-default);
+    outline-offset: 2px;
+  }
+}
+
+.pcEntryCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-elements-xxs);
+  margin-bottom: var(--space-elements-s);
+  color: var(--text-title);
+}
+
+.pcEntryCardTitle {
+  color: var(--text-title);
+}
+
+.pcEntryChevron {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.pcEntrySubRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: var(--space-elements-xs);
+}
+
+.pcEntrySubName {
+  color: var(--text-title);
+}
+
+.pcProBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2px 10px 2px 4px;
+  border-radius: var(--radius-comp2);
+  background-color: transparent;
+  background-image: url('@{oss-icon-pa}/pa-plan-bg.svg');
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: auto;
+  color: var(--text-title);
+}
+
+.pcProBadgeFree {
+  background-image: url('@{oss-icon-pa}/pa-plan-bg-free.svg');
+  background-position: left;
+}
+
+.pcProBadgeLabel {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.pcEntrySubHint {
+  color: var(--text-secondary);
+}
+
+.pcEntryStorageBody {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+}
+
+.pcStorageRingWrap {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+
+.pcStorageRingWrapOverflow {
+  /* 警告图标显示由 .pcStorageRingWarning 受控 */
+}
+
+.pcStorageRingSvg {
+  width: 40px;
+  height: 40px;
+  display: block;
+  fill: none;
+}
+
+.pcStorageRingTrack {
+  fill: none;
+  stroke: var(--container-bt-weak-default);
+  stroke-width: 1.5;
+}
+
+.pcStorageRingProgress {
+  fill: none;
+  stroke: var(--text-bt-default);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 76.403 42.977;
+}
+
+.pcStorageRingProgressOverflow {
+  stroke: var(--text-error-default);
+  stroke-dasharray: 119.381 0;
+}
+
+.pcStorageRingWarning {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  transform: translate(-50%, -50%);
+  background-color: var(--text-error-default);
+  mask-image: url('@{oss-icon-pa}/icon-pa-warning.svg');
+  -webkit-mask-image: url('@{oss-icon-pa}/icon-pa-warning.svg');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  pointer-events: none;
+}
+
+.pcEntryStorageText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xs);
+  min-width: 0;
+}
+
+.pcEntryStorageLine1 {
+  color: var(--text-title);
+}
+
+.pcEntryStorageLine1Overflow {
+  color: var(--text-error-default);
+}
+
+.pcEntryStorageLine1Muted {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.pcEntryStorageLine2 {
+  color: var(--text-title);
+}
+
+.pcPullRefresh {
+  overflow: hidden;
+  height: 0;
+  flex-shrink: 0;
+  transition: height 0.2s ease;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.pcPullRefreshInner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-elements-xs);
+  min-height: var(--size-comph-xxs);
+  padding: var(--space-elements-xs) var(--space-elements-min);
+  color: var(--text-secondary);
+}
+
+.pcPullRefreshIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  transform-origin: center center;
+  transition: transform 0.08s ease-out;
+
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+}
+
+.pcPullRefreshRefreshing .pcPullRefreshIcon {
+  animation: pcPullRefreshSpin 0.75s linear infinite;
+}
+
+.pcPullRefreshLabel {
+  color: var(--text-secondary);
+}
+
+@keyframes pcPullRefreshSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dynList {
+  display: flex;
+  flex-direction: column;
+  margin: 0 var(--space-card-padding-left-right-s);
+}
+
+.dynListHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-s);
+  margin: 0 var(--space-card-padding-left-right-s);
+  padding-top: var(--space-elements-xs);
+}
+
+.dynListHeaderTitle {
+  color: var(--text-title);
+}
+
+.dynListHeaderFilters {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-m);
+  min-width: 0;
+}
+
+.dynFilterBtn {
+  height: var(--size-button-xs);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-xxs);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-comp0);
+  background-color: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-info-default);
+    outline-offset: 2px;
+  }
+}
+
+.dynFilterBtnFiltered {
+  color: var(--text-bt-default);
+
+  .dynFilterBtnIcon {
+    color: var(--text-bt-default);
+  }
+}
+
+.dynFilterBtnIcon {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  display: block;
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  background-color: currentColor;
+  mask-image: url('@{oss-icon-pa}/icon-pa-swap.svg');
+  -webkit-mask-image: url('@{oss-icon-pa}/icon-pa-swap.svg');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+/* 通用底部弹层壳：排序 / 类型筛选 / 文件管理共用 */
+.popupOverlay {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  /* 与 HojoPopup（antd-mobile Popup maskStyle）一致：rgba(0,0,0,0.3) */
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: 201;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.popupOverlayVisible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  .popupSheet {
+    transform: translateY(0);
+  }
+}
+
+.popupSheet {
+  box-sizing: border-box;
+  width: 100%;
+  flex: none;
+  max-width: 100%;
+  align-self: flex-end;
+  max-height: 100%;
+  height: fit-content;
+  overflow: hidden;
+  background-color: var(--container-primary);
+  /* 与 HojoPopup .customerPopupContainer 一致（20px 顶圆角，非 --radius-sheet） */
+  border-radius: 20px 20px 0 0;
+  /* 底部 padding 与 safe-area-inset-bottom 取大者，确保 sheet 末尾内容不被 Home 指示条遮挡 */
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s)
+    ~"max(var(--space-card-padding-updown-s), var(--safe-area-inset-bottom, 0px))";
+  box-shadow: 0 -4px 20px rgba(43, 45, 40, 0.08);
+  transform: translateY(100%);
+  transition: transform 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.popupHeader {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: var(--size-icon-xl);
+  margin-bottom: var(--space-elements-l);
+}
+
+.popupTitle {
+  color: var(--text-title);
+}
+
+.popupClose {
+  position: absolute;
+  right: 0;
+  width: var(--size-icon-xl);
+  height: var(--size-icon-xl);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--container-secondary);
+  border: none;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+
+  &::before {
+    content: '';
+    width: var(--size-icon-m);
+    height: var(--size-icon-m);
+    background-color: var(--icon-primary);
+    mask-image: url('@{oss-icon-system}/system-close.svg');
+    -webkit-mask-image: url('@{oss-icon-system}/system-close.svg');
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+  }
+}
+
+/* 排序 / 类型筛选：高度随选项收缩，超出视口上限后再滚动 */
+.popupOptions {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+  max-height: min(600px, 70vh);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.popupOption {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-s);
+  width: 100%;
+  padding: var(--space-elements-m) var(--space-elements-min);
+  height: auto;
+  min-height: unset;
+  box-sizing: border-box;
+  border: none;
+  border-bottom: 0.5px solid var(--divider-list);
+  background: transparent;
+  color: var(--text-title);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  line-height: 1.3;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.popupOptionActive {
+  color: var(--text-bt-default);
+
+  .popupOptionCheck {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.popupOptionLabel {
+  flex: 1 1 auto;
+  min-width: 0;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.popupOptionCheck {
+  flex-shrink: 0;
+  width: var(--size-comph-xxs);
+  height: var(--size-comph-xxs);
+  background-color: var(--text-bt-default);
+  mask-image: url('@{oss-icon-pa}/icon-pa-selected.svg');
+  -webkit-mask-image: url('@{oss-icon-pa}/icon-pa-selected.svg');
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* 文件管理弹窗头部：图标 + 文件信息 + 关闭按钮（与列表行结构对齐） */
+.fileMgmtHeader {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-m);
+  min-height: var(--size-icon-xl);
+  /* 与 .popupHeader 一致：close 按钮 absolute 锚到本容器右内沿，
+     右侧预留 close 宽度 + flex gap，避免被 dynRowMain 内容覆盖 */
+  position: relative;
+  padding-right: calc(var(--size-icon-xl) + var(--space-elements-m));
+  padding-bottom: var(--space-elements-m);
+  margin-bottom: var(--space-elements-m);
+  border-bottom: 0.5px solid var(--divider-list);
+
+  /* 头部标题仅一行，超出 ellipsis；覆写列表行 .dynRowTitle 的 2 行 -webkit-box 行为 */
+  .dynRowTitle {
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    -webkit-box-orient: horizontal;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: normal;
+  }
+
+  /* 显式垂直居中：fileMgmtHeader 的自然高度由文件图标 + 标题/meta 决定，
+     可能高于 close 的 size-icon-xl，不显式居中 close 会贴顶 */
+  .popupClose {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+/* 加入知识库卡片 */
+.fileMgmtKbCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-s);
+  padding: var(--space-elements-l) var(--space-card-padding-left-right-xs);
+  background-color: var(--container-secondary);
+  border-radius: var(--radius-in-card);
+  margin-bottom: var(--space-elements-xxs);
+}
+
+.fileMgmtKbCardMain {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xxs);
+}
+
+.fileMgmtKbCardTitle {
+  color: var(--text-title);
+}
+
+.fileMgmtKbCardStatus {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xxs);
+  color: var(--text-bt-default);
+}
+
+.fileMgmtKbCardStatusNeutral {
+  color: var(--text-secondary);
+}
+
+.fileMgmtKbCardSpin {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  flex-shrink: 0;
+  display: block;
+  background-image: url('@{oss-icon-pa}/icon-pa-loading.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  animation: fileMgmtKbCardSpin 0.9s linear infinite;
+}
+
+@keyframes fileMgmtKbCardSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 极小按钮：主要 / 不可用 */
+.btnXs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  height: var(--size-button-xs);
+  padding: var(--space-elements-min) 20px;
+  border-radius: var(--radius-comp0);
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btnXsPrimary {
+  background-color: var(--container-bp-default);
+  color: var(--text-inverse);
+}
+
+.btnXsDisabled {
+  background-color: var(--container-secondary);
+  color: var(--text-primary-disabled);
+  cursor: not-allowed;
+}
+
+/* 文件操作列表：行间用 dividerList 分隔 */
+.fileMgmtActionList {
+  display: flex;
+  flex-direction: column;
+}
+
+.fileMgmtAction {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-s);
+  padding: var(--space-card-padding-updown-xs) var(--space-elements-min);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-primary);
+  border-bottom: 0.5px solid var(--divider-list);
+  -webkit-tap-highlight-color: transparent;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.fileMgmtActionDanger {
+  color: var(--text-error-default);
+}
+
+.fileMgmtActionIcon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 12px;
+
+  img,
+  svg {
+    width: var(--size-comph-xxs);
+    height: var(--size-comph-xxs);
+    display: block;
+  }
+}
+
+.fileMgmtActionIconMask {
+  width: var(--size-comph-xxs);
+  height: var(--size-comph-xxs);
+  display: block;
+  background-color: var(--text-error-default);
+  mask-image: url('@{oss-icon-pa}/icon-pa-feedback-delete.svg');
+  -webkit-mask-image: url('@{oss-icon-pa}/icon-pa-feedback-delete.svg');
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+}
+
+.dynRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-m);
+  padding: var(--space-elements-m) 0;
+  border-bottom: 0.5px solid var(--divider-list);
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+}
+
+.dynRowMain {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xxs);
+}
+
+.dynRowTitle {
+  color: var(--text-title);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-all;
+}
+
+.dynRowMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  color: var(--text-secondary);
+}
+
+.dynActionsGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-s);
+  flex-shrink: 0;
+}
+
+.dynRowMetaError {
+  color: var(--text-error-default);
+}
+
+.dynIconWrap {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.dynThumb {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-image-m);
+  background-color: var(--container-secondary);
+  object-fit: cover;
+}
+
+.paTypePlate {
+  background-color: var(--container-primary);
+  border-radius: var(--radius-image-m);
+}
+
+.dynPaTypeIcon {
+  width: 24px;
+  height: 24px;
+  display: block;
+  object-fit: contain;
+}
+
+/* 列表行「更多」触发器：与 k06 一致（圆形点点按钮 + hover 浅底） */
+.dynRowMore {
+  flex-shrink: 0;
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  border-radius: var(--radius-comp2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    background-color: var(--container-secondary);
+  }
+}
+
+.dynRowMoreIcon {
+  display: inline-block;
+  background-color: var(--text-secondary);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  opacity: 0.5;
+}
+
+.iconDotsSmall {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  mask-image: url('@{oss-icon-system}/system-more-line.svg');
+  -webkit-mask-image: url('@{oss-icon-system}/system-more-line.svg');
+}
+
+.dynListLoading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-elements-m) var(--space-elements-min) var(--space-elements-s);
+}
+
+.dynListLoadingIcon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  background-image: url('@{oss-icon-pa}/icon-pa-loading.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  animation: dynListLoadingSpin 0.9s linear infinite;
+}
+
+@keyframes dynListLoadingSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 右下角悬浮上传按钮 */
+.pcUploadFab {
+  position: absolute;
+  right: var(--space-card-padding-left-right-s);
+  bottom: calc(var(--space-elements-l) + var(--safe-area-inset-bottom, 0px));
+  z-index: 11;
+  width: var(--size-comph-s);
+  height: var(--size-comph-s);
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--container-bp-default);
+  box-shadow: 0 4px 16px rgba(43, 45, 40, 0.16);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-info-default);
+    outline-offset: 2px;
+  }
+}
+
+.pcUploadFabIcon {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  flex-shrink: 0;
+  background-color: var(--icon-inverse-var);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+/* ===== 下载到本地：中央 MobileDialog 提示（参考 ui-component/hojoMobileDialog 的样式分工） ===== */
+/* MobileDialog 通过 portal 渲染到 body，content 内的 className（CSS Modules 哈希）依然能命中本模块 */
+.downloadDialogBody {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  /* 摘要 ↔ 按钮 20px（与全局 .dialog .adm-dialog-content margin-bottom 分工） */
+  gap: 20px;
+}
+
+/* 标题 + 会议名摘要 + 进度条：固定 104px；上下留白 + 整块垂直居中；摘要与进度条间距 24px */
+.downloadDialogMain {
+  box-sizing: border-box;
+  height: 104px;
+  min-height: 104px;
+  max-height: 104px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 0;
+  padding: var(--space-elements-xxs, 4px) 0;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* 对齐全局 .dialog .adm-dialog-title */
+.downloadDialogTitle {
+  flex: 0 0 auto;
+  margin: 0;
+  margin-bottom: var(--space-elements-xs, 8px);
+  padding: 0;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.downloadDialogDesc {
+  margin: 0;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.3;
+  flex: 0 1 auto;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.downloadDialogMain .downloadDialogProgress {
+  flex: 0 0 auto;
+  margin-top: var(--space-elements-xl, 24px);
+}
+
+/* 下载进度条：通栏；背景 container-bs-default、高亮条 text-bt-default（与设计 token 对齐） */
+.downloadDialogProgress {
+  width: 100%;
+  height: 6px;
+  background-color: var(--container-bs-default);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.downloadDialogProgressBar {
+  height: 100%;
+  background-color: var(--text-bt-default);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.downloadDialogActions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+/* 单按钮：通栏，左右与正文对齐 */
+.downloadDialogActionsSingle {
+  flex-direction: column;
+  align-items: stretch;
+  align-self: stretch;
+}
+
+.downloadDialogBtnFull {
+  width: 100%;
+  max-width: 100%;
+  flex-shrink: 0;
+}

@@ -1,0 +1,350 @@
+/* Figma 3551:4322 — MacBook FWK 工作清单（桌面端） */
+
+.pageRoot {
+  --fwk-muted: #b3b3b3;
+  --fwk-body-secondary: #5a5a5a;
+  --fwk-warning: rgba(134, 52, 52, 0.7);
+  --fwk-surface-muted: #f8f8f6;
+  --fwk-border: #e7e5e4;
+  --fwk-titlebar-h: 44px;
+  --fwk-sidebar-w: 254px;
+  --fwk-footer-h: 44px;
+
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text-primary);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.titlebar {
+  flex-shrink: 0;
+  height: var(--fwk-titlebar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-elements-m);
+  border-bottom: var(--border-width-default) solid var(--fwk-border);
+  background: var(--container-primary);
+}
+
+.windowControls {
+  display: flex;
+  gap: var(--space-elements-xs);
+}
+
+.dot {
+  width: var(--space-elements-s);
+  height: var(--space-elements-s);
+  border-radius: 50%;
+
+  &.red {
+    background: #ff5f56;
+  }
+
+  &.yellow {
+    background: #ffbd2e;
+  }
+
+  &.green {
+    background: #27c93f;
+  }
+}
+
+.titlebarBrand {
+  color: var(--text-primary);
+}
+
+.titlebarSpacer {
+  width: 52px;
+}
+
+.appShell {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.sidebar {
+  flex-shrink: 0;
+  width: var(--fwk-sidebar-w);
+  border-right: var(--border-width-default) solid var(--fwk-border);
+  background: var(--container-primary);
+  padding: var(--space-elements-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-s);
+  overflow-y: auto;
+}
+
+.sidebarTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-elements-xs);
+}
+
+.sidebarTab {
+  border: none;
+  padding: 2px 4px;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.sidebarTabActive {
+  font-weight: 600;
+}
+
+.searchBox {
+  min-height: 35px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: var(--border-width-default) solid var(--fwk-border);
+  background: var(--fwk-surface-muted);
+  display: flex;
+  align-items: center;
+}
+
+.searchPlaceholder {
+  color: var(--fwk-body-secondary);
+  margin: 0;
+}
+
+.recentLabel {
+  margin: var(--space-elements-xs) 0 0;
+  color: var(--text-primary);
+}
+
+.recentList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xs);
+}
+
+.recentItem {
+  width: 100%;
+  border: none;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  color: var(--fwk-body-secondary);
+  cursor: pointer;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: var(--space-elements-l) var(--space-elements-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+}
+
+.projectCode {
+  margin: 0;
+  color: var(--fwk-body-secondary);
+}
+
+.goalCard,
+.taskCard,
+.supplementCard,
+.startCard {
+  border: var(--border-width-default) solid var(--fwk-border);
+  border-radius: 8px;
+  background: var(--container-primary);
+  box-sizing: border-box;
+}
+
+.goalCard {
+  padding: var(--space-elements-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xs);
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.goalBody {
+  margin: 0;
+  color: var(--fwk-body-secondary);
+}
+
+.goalHint {
+  margin: 0;
+  color: var(--fwk-muted);
+}
+
+.checklistHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.checklistTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.checklistSubtitle {
+  margin: 0;
+  color: var(--fwk-muted);
+}
+
+.taskSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-s);
+}
+
+.taskSectionHead {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-elements-s);
+  flex-wrap: wrap;
+}
+
+.taskSectionTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.taskSectionHint {
+  color: var(--fwk-muted);
+}
+
+.taskCard {
+  padding: var(--space-elements-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-s);
+}
+
+.taskCardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-elements-m);
+}
+
+.taskCardTexts {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.taskCardTitle {
+  margin: 0;
+  color: var(--fwk-body-secondary);
+}
+
+.taskCardDesc {
+  margin: 0;
+  color: var(--fwk-body-secondary);
+  white-space: pre-line;
+}
+
+.skipBtn {
+  flex-shrink: 0;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--fwk-muted);
+  cursor: pointer;
+}
+
+.taskWarning {
+  margin: 0;
+  color: var(--fwk-warning);
+}
+
+.supplementCard {
+  padding: var(--space-elements-m);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-s);
+}
+
+.supplementHead {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-elements-s);
+  flex-wrap: wrap;
+}
+
+.supplementTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.supplementHint {
+  color: var(--fwk-muted);
+}
+
+.supplementActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-elements-s);
+}
+
+.supplementBtn {
+  border: var(--border-width-default) solid var(--fwk-border);
+  border-radius: 14px;
+  padding: 12px 20px;
+  background: var(--container-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.startCard {
+  padding: var(--space-elements-m);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-m);
+}
+
+.startTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.startBtn {
+  border: var(--border-width-default) solid var(--fwk-border);
+  border-radius: 14px;
+  padding: 12px 24px;
+  background: var(--container-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.footerBar {
+  flex-shrink: 0;
+  height: var(--fwk-footer-h);
+  border-top: var(--border-width-default) solid var(--fwk-border);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-elements-l);
+  padding: 0 var(--space-elements-xl);
+  background: var(--container-primary);
+}
+
+.footerBtn {
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}

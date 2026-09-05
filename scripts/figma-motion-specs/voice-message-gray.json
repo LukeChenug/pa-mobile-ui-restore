@@ -1,0 +1,198 @@
+{
+  "id": "motion-voice-message-gray",
+  "label": "Voice Message Gray",
+  "figma": {
+    "fileKey": "YnzeGoynWLJLkKxnjBPFGE",
+    "nodeId": "3798:1464",
+    "componentNodeId": "1539:1992"
+  },
+  "canvas": 100,
+  "coordinateSpace": {
+    "designCanvas": 80,
+    "exportCanvas": 100,
+    "origin": "top-left",
+    "note": "figmaLayout.left/top 为矩形左上角；Lottie position = left + w/2, top + h/2"
+  },
+  "durationMs": 2000,
+  "fr": 30,
+  "rasterScale": 2,
+  "postProcess": ["unify-noise-filter"],
+  "noiseCategory": "illust",
+  "fills": {
+    "dark": [0.16862745098039217, 0.17647058823529413, 0.1568627450980392, 1]
+  },
+  "figmaLayout": {
+    "1539:1994": { "left": 7.958, "top": 17.707, "width": 82.5, "height": 28.75 },
+    "1539:1995": { "left": 7.958, "top": 51.457, "width": 55, "height": 28.75 },
+    "1539:1996": { "left": 24.208, "top": 63.957, "width": 3.75, "height": 3.75 },
+    "1539:1997": { "left": 32.958, "top": 63.957, "width": 3.75, "height": 3.75 },
+    "1539:1998": { "left": 41.708, "top": 63.957, "width": 3.75, "height": 3.75 },
+    "1539:1999": { "left": 42.958, "top": 27.707, "width": 37.5, "height": 2.5 },
+    "1539:2000": { "left": 32.958, "top": 33.957, "width": 47.5, "height": 2.5 },
+    "1539:2001": { "left": 21.708, "top": 27.707, "width": 17.5, "height": 2.5 },
+    "1539:2002": { "left": 68.87, "top": 51.457, "width": 24, "height": 31 }
+  },
+  "layers": [
+    {
+      "name": "Top bubble",
+      "type": "svg-image",
+      "assetId": "img_top_bubble",
+      "assetFile": "assets/voice-message-gray/top-bubble.svg",
+      "figmaNodeId": "1539:1994",
+      "size": [83, 29],
+      "anchor": [49.46, 32.21],
+      "motion": {
+        "y": { "times": [0, 0.275, 0.55, 1], "values": [0, -2.5, 0, 0] }
+      }
+    },
+    {
+      "name": "Bottom bubble",
+      "type": "svg-image",
+      "assetId": "img_bottom_bubble",
+      "assetFile": "assets/voice-message-gray/bottom-bubble.svg",
+      "figmaNodeId": "1539:1995",
+      "size": [55, 29],
+      "anchor": [35.46, 65.96],
+      "motion": {
+        "y": { "times": [0, 0.05, 0.325, 0.6, 1], "values": [0, 0, -2.5, 0, 0] }
+      }
+    },
+    {
+      "name": "Typing dot 1",
+      "type": "ellipse",
+      "figmaNodeId": "1539:1996",
+      "size": [3.75, 3.75],
+      "anchor": [26.085, 65.835],
+      "fill": "dark",
+      "motion": {
+        "y": { "times": [0, 0.11, 0.26, 1], "values": [0, -6.25, 0, 0] },
+        "scale": { "times": [0, 0.11, 0.26, 1], "values": [1, 1.4, 1, 1] }
+      }
+    },
+    {
+      "name": "Typing dot 2",
+      "type": "ellipse",
+      "figmaNodeId": "1539:1997",
+      "size": [3.75, 3.75],
+      "anchor": [34.835, 65.835],
+      "fill": "dark",
+      "motion": {
+        "y": { "times": [0, 0.09, 0.2, 0.35, 1], "values": [0, 0, -6.25, 0, 0] },
+        "scale": { "times": [0, 0.09, 0.2, 0.35, 1], "values": [1, 1, 1.4, 1, 1] }
+      }
+    },
+    {
+      "name": "Typing dot 3",
+      "type": "ellipse",
+      "figmaNodeId": "1539:1998",
+      "size": [3.75, 3.75],
+      "anchor": [43.585, 65.835],
+      "fill": "dark",
+      "motion": {
+        "y": { "times": [0, 0.18, 0.29, 0.44, 1], "values": [0, 0, -6.25, 0, 0] },
+        "scale": { "times": [0, 0.18, 0.29, 0.44, 1], "values": [1, 1, 1.4, 1, 1] }
+      }
+    },
+    {
+      "name": "Text line 1",
+      "type": "rect",
+      "figmaNodeId": "1539:1999",
+      "size": [37.5, 2.5],
+      "fill": "dark",
+      "motion": {
+        "y": {
+          "reveal": true,
+          "times": [0, 0.29, 0.3, 0.425, 1],
+          "values": [0, 0, 5, 0, 0]
+        },
+        "opacity": {
+          "reveal": true,
+          "times": [0, 0.29, 0.3, 0.4, 1],
+          "values": [1, 1, 0, 1, 1]
+        },
+        "fillColor": {
+          "times": [0, 0.285, 0.375, 0.485, 0.875],
+          "values": [
+            [0.168627, 0.176471, 0.156863, 1],
+            [0.584314, 0.588235, 0.576471, 1],
+            [0.168627, 0.176471, 0.156863, 1],
+            [0.584314, 0.588235, 0.576471, 1],
+            [0.168627, 0.176471, 0.156863, 1]
+          ]
+        }
+      }
+    },
+    {
+      "name": "Text line 2",
+      "type": "rect",
+      "figmaNodeId": "1539:2000",
+      "size": [47.5, 2.5],
+      "fill": "dark",
+      "motion": {
+        "y": {
+          "reveal": true,
+          "times": [0, 0.35, 0.36, 0.485, 1],
+          "values": [0, 0, 5, 0, 0]
+        },
+        "opacity": {
+          "reveal": true,
+          "times": [0, 0.35, 0.36, 0.46, 1],
+          "values": [1, 1, 0, 1, 1]
+        },
+        "fillColor": {
+          "times": [0, 0.385, 0.475, 0.585, 0.875],
+          "values": [
+            [0.168627, 0.176471, 0.156863, 1],
+            [0.584314, 0.588235, 0.576471, 1],
+            [0.168627, 0.176471, 0.156863, 1],
+            [0.584314, 0.588235, 0.576471, 1],
+            [0.168627, 0.176471, 0.156863, 1]
+          ]
+        }
+      }
+    },
+    {
+      "name": "Text line 3",
+      "type": "rect",
+      "figmaNodeId": "1539:2001",
+      "size": [17.5, 2.5],
+      "fill": "dark",
+      "motion": {
+        "y": {
+          "reveal": true,
+          "times": [0, 0.41, 0.42, 0.545, 1],
+          "values": [0, 0, 5, 0, 0]
+        },
+        "opacity": {
+          "reveal": true,
+          "times": [0, 0.41, 0.42, 0.52, 1],
+          "values": [1, 1, 0, 1, 1]
+        },
+        "fillColor": {
+          "times": [0, 0.485, 0.575, 0.685, 0.875],
+          "values": [
+            [0.168627, 0.176471, 0.156863, 1],
+            [0.584314, 0.588235, 0.576471, 1],
+            [0.168627, 0.176471, 0.156863, 1],
+            [0.584314, 0.588235, 0.576471, 1],
+            [0.168627, 0.176471, 0.156863, 1]
+          ]
+        }
+      }
+    },
+    {
+      "name": "Mic",
+      "type": "svg-image",
+      "assetId": "img_mic_union",
+      "assetFile": "assets/voice-message-gray/mic-union.svg",
+      "figmaNodeId": "1539:2002",
+      "size": [24, 31],
+      "anchor": [80.87, 66.96],
+      "motion": {
+        "scale": { "times": [0, 0.15, 0.36, 0.575, 1], "values": [1, 1, 1.1, 1, 1] }
+      }
+    }
+  ],
+  "playbackStyle": "loop",
+  "figmaMotionExportVersion": 1
+}

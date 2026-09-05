@@ -1,0 +1,38 @@
+const translation = {
+  pageTitle: 'Abonnement et facturation',
+  brandName: 'Cripy',
+  planTagPro: 'Pro',
+  planTagFree: 'Free',
+  planSubtitleAutoRenew: 'Renouvellement auto activé. Prochain prélèvement\u00a0\u00a017/05/2026',
+  planSubtitleExpired: 'Expiré le 17/06/2026',
+  planSubtitleUpgrade: 'Passez Pro pour plus d’espace',
+  planActionManage: 'Gérer l’abonnement',
+  planActionResubscribe: 'Se réabonner',
+  planActionUpgrade: 'Passer Pro',
+  sectionBills: 'Factures',
+  billNameProMonthly: 'Pro — mensuel',
+  billNamePromo30: 'Pro — offre 30 jours',
+  billAmount3990: '19,90 $',
+  billAmount0: '0 $',
+  billTime20260421: '21/04/2026',
+  billTime20260505: '05/05/2026 14:32',
+  billTime20260410: '10/04/2026 09:18',
+  billTime20260501: '01/05/2026 08:01',
+  billStatusPaid: 'Payé',
+  billStatusPending: 'En cours',
+  billStatusRefunded: 'Remboursé',
+  billStatusFailed: 'Échec du paiement',
+  billActionInvoice: 'Facture',
+  contactUs: 'Une question ? Contactez-nous',
+  renewCancelTitle: 'Annuler le renouvellement auto',
+  renewCancelWechatTitle: 'WeChat Pay',
+  renewCancelWechatBody:
+    'WeChat → Moi → Services → Portefeuille → Paiement → Prélèvement auto → Crspy → Désactiver',
+  renewCancelAlipayTitle: 'Alipay',
+  renewCancelAlipayBody:
+    'Alipay → Moi → Paramètres → Paiement → Prélèvement auto → Crspy → Désactiver',
+  renewCancelConfirm: 'Compris',
+  a11yCurrentPlan: 'Abonnement actuel',
+};
+
+export default translation;

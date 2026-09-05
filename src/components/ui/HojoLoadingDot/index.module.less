@@ -1,0 +1,33 @@
+.dotsContainer {
+  display: inline-flex;
+  align-items: center;
+}
+
+.lightColor {
+  background: var(--text-inverse);
+}
+
+.darkColor {
+  background: var(--text-primary);
+}
+
+.dot {
+  border-radius: 50%;
+  opacity: 0.2;
+  animation: bounce-dot 1.4s ease-in-out infinite both;
+}
+
+@keyframes bounce-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 0.2;
+  }
+  20% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0.2;
+  }
+}

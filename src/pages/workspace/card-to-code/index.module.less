@@ -1,0 +1,382 @@
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 402px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: calc(var(--safe-area-inset-top, 0px) + 40px) 20px calc(var(--safe-area-inset-bottom, 0px) + 20px);
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+.stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.roleSection {
+  width: 100%;
+  max-width: 362px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.roleList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.roleItem {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 14px 20px;
+  border-radius: var(--radius-comp1);
+  border: 1px solid var(--container-bs-default);
+  background: var(--container-primary);
+  backdrop-filter: blur(4.08px);
+  -webkit-backdrop-filter: blur(4.08px);
+}
+
+.roleItemActive {
+  border-color: var(--container-secondary);
+  background: var(--container-secondary);
+}
+
+.roleTextPrimary {
+  color: var(--text-primary);
+}
+
+.roleTextSecondary {
+  color: #959693;
+}
+
+.roleActiveIcon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.roleOther {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 14px 20px;
+  border-radius: var(--radius-comp1);
+  border: 1px solid var(--container-bs-default);
+  background: var(--container-primary);
+  backdrop-filter: blur(4.08px);
+  -webkit-backdrop-filter: blur(4.08px);
+}
+
+.roleOtherPlaceholder {
+  color: #bebebe;
+}
+
+.card {
+  width: 100%;
+  max-width: 362px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  border-radius: var(--radius-chat);
+  border: 1px solid var(--container-bs-default);
+  background: var(--container-primary);
+  backdrop-filter: blur(4.08px);
+  -webkit-backdrop-filter: blur(4.08px);
+}
+
+.cardBody {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cardTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.cardDesc {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.workflowCard {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.stepBlock {
+  display: flex;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.stepLeftCol {
+  width: 16px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stepRightCol {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stepTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stepIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.stepTitle {
+  margin: 0;
+  min-height: 16px;
+  display: flex;
+  align-items: center;
+  color: var(--text-primary);
+}
+
+.stepDesc {
+  margin: 0;
+  color: #bebebe;
+}
+
+.stepLine {
+  width: 1px;
+  height: 56px;
+  margin: 4px 0;
+  background: #cacac9;
+}
+
+.projectCard {
+  overflow: hidden;
+}
+
+.projectHeader {
+  position: relative;
+  min-height: 81px;
+  overflow: hidden;
+}
+
+.projectHeaderBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.projectHeaderContent {
+  position: relative;
+  z-index: 1;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.projectTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.projectSubtitle {
+  margin: 0;
+  color: #959693;
+}
+
+.projectBody {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.taskCount {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.taskLabel {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.deliverablesCard {
+  overflow: hidden;
+}
+
+.deliverablesHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 22px 16px 0;
+}
+
+.deliverablesTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.statusText {
+  margin: 0;
+  color: #00c659;
+}
+
+.statusIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.deliverablesBody {
+  padding: 10px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.resultHint {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.fileItem {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 82px;
+  padding: 12px;
+  border-radius: var(--radius-comp1);
+  background: var(--background);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fileItemTall {
+  min-height: 100px;
+}
+
+.fileTitleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.fileTitleRowLong {
+  align-items: flex-start;
+}
+
+.fileIconImg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.fileName {
+  margin: 0;
+  color: var(--text-title);
+}
+
+.fileNameLong {
+  white-space: normal;
+  word-break: break-word;
+}
+
+.fileStatusBar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: calc(100% - 24px);
+  margin-left: 24px;
+  min-height: 28px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--container-primary);
+}
+
+.fileStatusText {
+  margin: 0;
+  color: #959693;
+}
+
+.fileStatusTextError {
+  margin: 0;
+  color: var(--text-error-default);
+}
+
+.fileStatusIconError {
+  display: inline-flex;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.fileStatusIconPlay {
+  display: inline-flex;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.loadingRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.loadingIconImg {
+  display: block;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+
+.actionCard {
+  padding: 20px;
+  display: flex;
+  gap: 12px;
+}
+
+.actionBtn {
+  flex: 1;
+  min-width: 0;
+  max-width: 155px;
+  height: 44px;
+}

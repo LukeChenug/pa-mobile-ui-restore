@@ -1,0 +1,301 @@
+/* k01 知识加工状态 — HTML 转页面；Token kebab-case；无内嵌状态栏（由 MobilePreview 承接） */
+
+/* 与 global.less body、k04 知识页一致；预览/局部挂载时未必继承 body */
+@project-font-stack: var(--font-montserrat-name), var(--font-notosanssc-name), 'Montserrat', 'Noto Sans SC', sans-serif;
+
+.overlayVisible {
+  /* 对应 HTML .bottom-sheet-overlay.is-visible，子级 bottomSheet 自底部滑入 */
+}
+
+.pageRoot {
+  width: 100%;
+  max-width: 402px;
+  margin: 0 auto;
+  position: relative;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background-color: var(--background);
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto !important;
+  min-height: 0;
+  overflow-x: clip;
+  /* 无 HojoHeader：顶/底安全区由页面根承担 */
+  padding-top: var(--safe-area-inset-top, 0px);
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+  font-family: @project-font-stack;
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+  }
+}
+
+.overlay {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  z-index: 1;
+}
+
+.deviceFrame {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.deviceFrameSpacer {
+  flex: 1;
+  min-height: var(--space-elements-m);
+}
+
+.statusCardsColumn {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+  margin: var(--space-elements-l) 0;
+}
+
+.statusDisplayCard {
+  flex-shrink: 0;
+  margin: 0;
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+  background-color: var(--container-primary);
+  border-radius: var(--radius-card);
+  box-shadow: 0 2px 12px rgba(43, 45, 40, 0.06);
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-m);
+}
+
+.iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-elements-xs);
+  background-color: var(--container-secondary);
+  border-radius: var(--radius-in-card);
+  flex-shrink: 0;
+}
+
+.sheetIcon {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.textCol {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xxs);
+}
+
+.title {
+  color: var(--text-title);
+}
+
+.subtitle {
+  color: var(--text-secondary);
+}
+
+.subtitleError {
+  color: var(--text-error-default);
+}
+
+.subtitleBt {
+  color: var(--text-bt-default);
+}
+
+.chevronSummary {
+  flex-shrink: 0;
+  color: var(--icon-primary);
+}
+
+/* 第三张卡片：处理中状态，箭头尖角朝上 */
+.chevronSummaryUp {
+  transform: rotate(-90deg);
+}
+
+.bottomSheet {
+  flex-shrink: 0;
+  width: 100%;
+  background-color: var(--container-primary);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  padding: var(--space-card-padding-updown-s) var(--space-card-padding-left-right-s);
+  box-shadow: 0 -4px 20px rgba(43, 45, 40, 0.08);
+  transform: translateY(100%);
+  transition: transform 0.25s ease;
+}
+
+.overlayVisible .bottomSheet {
+  transform: translateY(0);
+}
+
+.bottomSheetRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-m);
+}
+
+.sheetHeader {
+  cursor: pointer;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+
+.chevronSheet {
+  flex-shrink: 0;
+  color: var(--icon-primary);
+  transition: transform 0.25s ease;
+  transform: rotate(-90deg);
+}
+
+.bottomSheetExpanded .chevronSheet {
+  transform: rotate(90deg);
+}
+
+.sheetDetail {
+  max-height: 0;
+  margin-top: 0;
+  padding-top: 0;
+  overflow: hidden;
+  border-top: 0.5px solid transparent;
+  transition:
+    max-height 0.25s ease,
+    margin-top 0.25s ease,
+    padding-top 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.bottomSheetExpanded .sheetDetail {
+  max-height: 480px;
+  margin-top: var(--space-elements-l);
+  padding-top: var(--space-elements-l);
+  border-top-color: var(--divider-list);
+}
+
+.stepper {
+  display: flex;
+  flex-direction: column;
+  padding-left: var(--space-elements-xs);
+}
+
+.step {
+  display: flex;
+  gap: var(--space-elements-l);
+  padding: var(--space-elements-xs) 0;
+}
+
+.stepIndicator {
+  flex-shrink: 0;
+  width: var(--space-elements-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  top: 6px;
+}
+
+.stepIndicator::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: calc(-1 * var(--space-elements-m));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  background-color: var(--container-bt-weak-default);
+}
+
+.step:last-child .stepIndicator::before {
+  display: none;
+}
+
+.stepDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--text-bt-default);
+  position: relative;
+  z-index: 1;
+}
+
+.stepDotPending {
+  background-color: var(--text-secondary);
+}
+
+.stepDotActive {
+  width: var(--size-comph-xxs);
+  height: var(--size-comph-xxs);
+  background-color: var(--text-error-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stepWarningIcon {
+  display: block;
+  width: 12px;
+  height: 12px;
+  background-color: var(--text-inverse);
+  mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-warning.svg');
+  -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-warning.svg');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+.stepContent {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xxs);
+}
+
+.stepTitle {
+  color: var(--text-primary);
+}
+
+.stepSubtitle {
+  color: var(--text-secondary);
+}
+
+.stepActive .stepTitle {
+  color: var(--text-primary);
+}
+
+.stepActive .stepSubtitle {
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+.stepPending .stepTitle,
+.stepPending .stepSubtitle {
+  color: var(--text-secondary);
+}

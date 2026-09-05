@@ -1,0 +1,216 @@
+/* Figma 5203:17494 — GCE 目标候选卡片 */
+
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  padding: calc(var(--safe-area-inset-top, 0px) + 36px) 20px calc(var(--safe-area-inset-bottom, 0px) + 20px);
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+.stack {
+  width: 100%;
+  max-width: 402px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-l);
+}
+
+.card {
+  width: 100%;
+  max-width: 362px;
+  margin: 0 auto;
+  border-radius: var(--radius-chat, 16px);
+  border: 1px solid var(--container-bs-default);
+  background: var(--container-primary);
+  box-sizing: border-box;
+}
+
+.cardBody {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+.mainBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.goalTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.goalContent {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.goalContentLabel {
+  display: inline;
+}
+
+.optionGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.optionGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.optionLabel {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.chip {
+  margin: 0;
+  padding: 4px 12px;
+  border: none;
+  border-radius: 5.41px;
+  background: var(--container-secondary);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-info-default);
+    outline-offset: 2px;
+  }
+}
+
+.chipSelected {
+  border: 1px solid var(--text-bt-default);
+  background: var(--container-bt-weak-default);
+  color: var(--text-bt-default);
+}
+
+.summaryBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.summaryTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.summaryTag {
+  padding: 4px 6px;
+  border-radius: var(--radius-comp2, 4px);
+  border: 1px solid rgba(90, 92, 66, 0.05);
+  background: #f8f9f2;
+  color: var(--text-bt-default);
+}
+
+.pendingLine {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* 卡片内分区线：与 schedule-cards / agent-center 一致，间距由 cardBody gap 承担 */
+.divider {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-s);
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.statusTexts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.goalIcon {
+  flex-shrink: 0;
+  display: block;
+}
+
+.statusLabel {
+  margin: 0;
+  color: var(--text-bt-default);
+  white-space: nowrap;
+}
+
+.footerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.primaryBtn,
+.outlineBtn {
+  margin: 0;
+  box-sizing: border-box;
+  min-width: 80px;
+  height: 34px;
+  padding: 9px 12px;
+  border-radius: var(--radius-comp0, 8px);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-info-default);
+    outline-offset: 2px;
+  }
+}
+
+.primaryBtn {
+  border: none;
+  background: var(--container-bp-default);
+  color: var(--text-inverse);
+}
+
+.outlineBtn {
+  border: 1px solid var(--container-bp-default);
+  background: transparent;
+  color: var(--text-primary);
+}

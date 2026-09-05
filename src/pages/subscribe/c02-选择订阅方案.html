@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>选择订阅方案</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    p, h1, h2, h3, h4, h5, h6 {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: var(--spaceElementsMin);
+      background: transparent;
+    }
+
+    :root {
+      --iconPrimary: #2B2D28;
+      --iconInverseVar: #FFFFFFE6;
+      --textPrimary: #2B2D28;
+      --textTitle: #2B2D28;
+      --textPrimaryDisabled: #2B2D281A;
+      --textInverse: #FFFFFF;
+      --textSecondary: #2B2D2880;
+      --textBtDefault: #997B1B;
+      --textInfoDefault: #7280D3;
+      --containerPrimary: #FFFFFF;
+      --containerSecondary: #2B2D280D;
+      --containerBpDefault: #2B2D28;
+      --containerBsDefault: #0000001A;
+      --containerBtWeakDefault: #EDECE1;
+      --containerCautionWeakDefault: #F9E291;
+      --Background: #F4F4F4;
+      --dividerList: #2B2D281A;
+      --borderBtWeakDefault: #E6E5D9;
+      --borderWeakDefault: #2B2D281A;
+      --radiusCard: 16px;
+      --radiusComp1: 10px;
+      --radiusComp0: 8px;
+      --radiusComp2: 4px;
+      --radiusSheet: 20px;
+      --spaceElementsMin: 0px;
+      --spaceElementsXxxs: 2px;
+      --spaceElementXxs: 4px;
+      --spaceElementsXs: 8px;
+      --spaceElementsS: 12px;
+      --spaceElementsM: 16px;
+      --spaceElementsL: 20px;
+      --spaceElementsXl: 24px;
+      --spaceCardPaddingUpdownS: 20px;
+      --spaceCardPaddingLeftRightS: 20px;
+      --spaceCardPaddingLeftRightXs: 16px;
+      --sizeIconXs: 16px;
+      --sizeIconM: 24px;
+      --sizeIconXl: 36px;
+      --sizeAvatarS: 44px;
+      --sizeComphXxs: 20px;
+      --sizeComphS: 44px;
+      --spaceCardPaddingLeftRightXxs: 8px;
+    }
+
+    .cnHeadlineXxsStrong { font-size: 12px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineXsStrong { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMsStrong { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMs { font-size: 16px; font-weight: 400; line-height: 1.3; }
+    .cnHeadlineSStrong { font-size: 24px; font-weight: 600; line-height: 1.3; }
+    .cnBodyS { font-size: 12px; font-weight: 400; line-height: 1.3; }
+    .cnBodyM { font-size: 14px; font-weight: 400; line-height: 1.6; }
+    .cnBodyL { font-size: 16px; font-weight: 400; line-height: 1.6; }
+    .cnDisplayXxxsStrong { font-size: 16px; font-weight: 600; line-height: 1.3; }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--Background);
+      font-family: 'Montserrat', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--textPrimary);
+    }
+
+    .page-shell {
+      width: 402px;
+      height: 874px;
+      max-height: 874px;
+      background-color: var(--Background);
+      border: 1px solid var(--borderWeakDefault);
+      box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .floating-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: var(--Background);
+    }
+
+    .floating-header::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--sizeAvatarS) * 2);
+      background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--Background) 85%, transparent) 0%,
+        color-mix(in srgb, var(--Background) 60%, transparent) 70%,
+        color-mix(in srgb, var(--Background) 20%, transparent) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .status-bar {
+      height: var(--sizeAvatarS);
+      padding: 0 var(--spaceElementsL);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .status-icons {
+      display: flex;
+      gap: var(--spaceElementXxs);
+    }
+
+    .status-signal path {
+      fill: var(--iconPrimary);
+    }
+
+    .status-battery-outline {
+      stroke: var(--iconPrimary);
+      fill: none;
+    }
+
+    .status-battery-fill {
+      fill: var(--iconPrimary);
+    }
+
+    .nav-header {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 var(--spaceElementsL);
+    }
+
+    .page-shell.has-nav-header .nav-header {
+      display: flex;
+    }
+
+    .nav-back-link {
+      position: absolute;
+      left: var(--spaceElementsXl);
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .nav-record {
+      position: absolute;
+      right: var(--spaceElementsXl);
+      color: var(--textPrimary);
+      text-decoration: none;
+    }
+
+    .content {
+      padding: var(--spaceElementsS) var(--spaceCardPaddingLeftRightS) var(--spaceElementsL);
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100% - var(--sizeAvatarS));
+    }
+
+    .page-shell.has-nav-header .content {
+      min-height: calc(100% - (var(--sizeAvatarS) * 2));
+    }
+
+    .hero {
+      margin-top: 46px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-logo {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+    }
+
+    .hero-title {
+      margin-top: var(--spaceElementsL) !important;
+      color: var(--textTitle);
+    }
+
+    .hero-subtitle {
+      margin-top: var(--spaceElementsXs) !important;
+      color: var(--textSecondary);
+    }
+
+    /* 分段页签组件：与 guideline/hojo-oversea-style-guide.html — Segment control 一致 */
+    .segment-control {
+      margin-top: 18px;
+      width: 100%;
+      height: var(--sizeComphS);
+      box-sizing: border-box;
+      border-radius: var(--radiusComp1);
+      background-color: var(--containerSecondary);
+      padding: var(--spaceElementXxs);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spaceElementsXxxs);
+    }
+
+    .page-shell.is-promo .segment-control,
+    .page-shell.is-promo-regular .segment-control,
+    .page-shell.is-resume-subscription .segment-control {
+      display: none;
+    }
+
+    .page-shell.is-expired .segment-control {
+      display: none;
+    }
+
+    .page-shell.is-pro-active .segment-control,
+    .page-shell.is-first-month-active .segment-control {
+      display: none;
+    }
+
+    .segment-divider-slot {
+      margin-top: 30px;
+      width: 100%;
+      box-sizing: border-box;
+      display: none;
+    }
+
+    .segment-divider {
+      width: 100%;
+      height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-top: 0.5px solid var(--dividerList);
+      display: block;
+    }
+
+    .page-shell.is-promo .segment-divider-slot,
+    .page-shell.is-promo-regular .segment-divider-slot,
+    .page-shell.is-resume-subscription .segment-divider-slot,
+    .page-shell.is-expired .segment-divider-slot,
+    .page-shell.is-pro-active .segment-divider-slot,
+    .page-shell.is-first-month-active .segment-divider-slot {
+      display: block;
+    }
+
+    .segment-control__tab {
+      height: 100%;
+      min-height: 0;
+      border: none;
+      border-radius: var(--radiusComp0);
+      background: transparent;
+      color: var(--textSecondary);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .segment-control__tab.is-active {
+      background-color: var(--containerPrimary);
+      color: var(--textTitle);
+    }
+
+    .segment-control__tab:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+    }
+
+    .benefit-list {
+      margin-top: var(--spaceElementsL);
+      padding: 0 var(--spaceElementsL);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spaceElementsXs);
+      padding: var(--spaceElementsXs) 0;
+    }
+
+    .benefit-check {
+      width: var(--sizeIconXs);
+      height: var(--sizeIconXs);
+      margin-top: 2px;
+      flex-shrink: 0;
+      display: block;
+      background-color: var(--textBtDefault);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-selected.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-selected.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .benefit-text {
+      flex: 1;
+    }
+
+    .bottom-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plan-card {
+      background-color: var(--containerBtWeakDefault);
+      border-radius: var(--radiusCard);
+      padding: var(--spaceCardPaddingLeftRightXs);
+    }
+
+    .plan-card.is-hidden {
+      display: none;
+    }
+
+    .expired-notice {
+      margin-top: var(--spaceElementsL);
+      color: var(--textSecondary);
+      text-align: center;
+    }
+
+    .expired-notice.is-hidden {
+      display: none;
+    }
+
+    .renew-tip {
+      margin-top: 8px !important;
+      color: var(--textSecondary);
+      text-align: center;
+      display: none;
+    }
+
+    .page-shell.is-promo .renew-tip--promo,
+    .page-shell.is-default-pro .renew-tip--promo {
+      display: block;
+    }
+
+    .page-shell.is-promo-regular .renew-tip--resume,
+    .page-shell.is-resume-subscription .renew-tip--resume {
+      display: block;
+    }
+
+    .page-shell.is-pro-active .renew-tip--pro-active,
+    .page-shell.is-first-month-active .renew-tip--pro-active {
+      display: block;
+    }
+
+    .plan-card-copy {
+      display: none;
+    }
+
+    .page-shell:not(.is-promo):not(.is-pro-active):not(.is-first-month-active):not(.is-promo-regular):not(.is-resume-subscription) .plan-card-copy--default {
+      display: block;
+    }
+
+    .page-shell.is-promo .plan-card-copy--promo {
+      display: block;
+    }
+
+    .page-shell.is-pro-active .plan-card-copy--active {
+      display: block;
+    }
+
+    .page-shell.is-first-month-active .plan-card-copy--active-first-month {
+      display: block;
+    }
+
+    .page-shell.is-promo-regular .plan-card-copy--promo-regular,
+    .page-shell.is-resume-subscription .plan-card-copy--promo-regular {
+      display: block;
+    }
+
+    .plan-head {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsXs);
+    }
+
+    .status-tag-type {
+      height: 24px;
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingLeftRightXxs);
+      border-radius: 999px;
+      border: 1px solid var(--textPrimaryDisabled);
+      background-color: var(--containerBtWeakDefault);
+      color: var(--textBtDefault);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .plan-price {
+      margin-top: var(--spaceElementsXs) !important;
+      display: flex;
+      align-items: baseline;
+      gap: var(--spaceElementsXs);
+      color: var(--textTitle);
+    }
+
+    .old-price {
+      color: var(--textSecondary);
+      text-decoration: line-through;
+    }
+
+    .cta-btn {
+      margin-top: var(--spaceElementsXs);
+      width: 100%;
+      height: var(--sizeComphS);
+      border: none;
+      border-radius: var(--radiusComp1);
+      background-color: var(--containerBpDefault);
+      color: var(--textInverse);
+      cursor: pointer;
+    }
+
+    .cta-btn:disabled,
+    .cta-btn.is-disabled {
+      background-color: var(--containerBsDefault);
+      color: var(--textPrimaryDisabled);
+      cursor: not-allowed;
+    }
+
+    .footer-links {
+      margin: var(--spaceElementsXs) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--spaceElementsM);
+      color: var(--textSecondary);
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--textSecondary);
+    }
+
+    .contact-popup-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(43, 45, 40, 0.45);
+      z-index: 30;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .contact-popup-overlay.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .contact-popup-sheet {
+      width: 100%;
+      background-color: var(--containerPrimary);
+      border-radius: var(--radiusSheet) var(--radiusSheet) 0 0;
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      transform: translateY(100%);
+      transition: transform 0.2s ease;
+    }
+
+    .contact-popup-overlay.is-visible .contact-popup-sheet {
+      transform: translateY(0);
+    }
+
+    .upload-popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+      min-height: var(--sizeIconXl);
+      margin-bottom: var(--spaceElementsL);
+    }
+
+    .upload-popup-title {
+      color: var(--textTitle);
+    }
+
+    .upload-popup-close {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: var(--sizeIconXl);
+      height: var(--sizeIconXl);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 50%;
+      padding: 0;
+      -webkit-appearance: none;
+      appearance: none;
+      background-color: var(--containerSecondary);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .upload-popup-close::before {
+      content: '';
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      background-color: var(--iconPrimary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .contact-popup-textarea {
+      width: 100%;
+      min-height: 150px;
+      resize: none;
+      border: none;
+      border-radius: var(--radiusComp1);
+      background-color: var(--containerSecondary);
+      padding: var(--spaceCardPaddingLeftRightXs);
+      color: var(--textPrimary);
+      font-family: inherit;
+      outline: none;
+    }
+
+    .contact-popup-textarea::placeholder {
+      color: var(--textPrimaryDisabled);
+    }
+
+    .contact-popup-email {
+      margin-top: var(--spaceElementsM) !important;
+      color: var(--textSecondary);
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementXxs);
+    }
+
+    .popover-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .popover-icon img {
+      width: 10px;
+      height: 10px;
+      object-fit: contain;
+    }
+
+    .contact-popup-email-copy {
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .contact-popup-send {
+      margin-top: var(--spaceElementsL);
+      width: 100%;
+      height: var(--sizeComphS);
+      border: none;
+      border-radius: var(--radiusComp1);
+      background-color: var(--containerBpDefault);
+      color: var(--textInverse);
+      cursor: pointer;
+    }
+
+    .contact-popup-send:disabled {
+      background-color: var(--containerBsDefault);
+      color: var(--textPrimaryDisabled);
+      cursor: not-allowed;
+    }
+
+    /* 上传弹窗（支付）：与 guideline/hojo-oversea-style-guide.html — Upload Popup 一致，限定在 page-shell 内 */
+    .page-shell > .upload-popup-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(43, 45, 40, 0.4);
+      z-index: 201;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .page-shell > .upload-popup-overlay.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .page-shell > .upload-popup-overlay .upload-popup-sheet {
+      width: 100%;
+      background-color: var(--containerPrimary);
+      border-radius: var(--radiusSheet) var(--radiusSheet) 0 0;
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      box-shadow: 0 -4px 20px rgba(43, 45, 40, 0.08);
+      transform: translateY(100%);
+      transition: transform 0.25s ease;
+      max-height: 85%;
+      overflow-y: auto;
+    }
+
+    .page-shell > .upload-popup-overlay.is-visible .upload-popup-sheet {
+      transform: translateY(0);
+    }
+
+    .pay-sheet-card {
+      background-color: var(--containerSecondary);
+      border-radius: var(--radiusCard);
+      padding: 8px var(--spaceCardPaddingLeftRightXs);
+    }
+
+    .pay-summary-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--spaceElementsM);
+      padding: var(--spaceElementsS) 0;
+    }
+
+    .pay-summary-row + .pay-summary-row {
+      border-top: 0.5px solid var(--dividerList);
+    }
+
+    .pay-summary-label {
+      color: var(--textSecondary);
+      flex-shrink: 0;
+    }
+
+    .pay-summary-value {
+      color: var(--textTitle);
+      text-align: right;
+    }
+
+    .pay-method-card {
+      margin-top: var(--spaceElementsM);
+    }
+
+    .pay-method-title {
+      color: var(--textSecondary);
+      margin: var(--spaceElementsS) 0 !important;
+    }
+
+    .pay-method-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .pay-method-row + .pay-method-row {
+      border-top: 0.5px solid var(--dividerList);
+    }
+
+    .pay-method-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spaceElementsM);
+      padding: var(--spaceElementsS) var(--spaceElementsXs);
+      border: none;
+      border-radius: var(--radiusComp0);
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      color: var(--textPrimary);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .pay-method-row:focus-visible {
+      outline: 2px solid var(--textInfoDefault);
+      outline-offset: 2px;
+    }
+
+    .pay-method-row-main {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsS);
+      min-width: 0;
+    }
+
+    .pay-method-icon {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pay-method-icon img {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      object-fit: contain;
+      display: block;
+    }
+
+    .pay-method-label {
+      color: var(--textTitle);
+    }
+
+    .pay-method-radio {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 2px solid var(--borderWeakDefault);
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pay-method-row.is-selected .pay-method-radio {
+      border: none;
+      background-color: transparent;
+      background-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-checkbox.svg');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .pay-confirm-btn {
+      margin-top: var(--spaceElementsL);
+      width: 100%;
+      height: var(--sizeComphS);
+      border: none;
+      border-radius: var(--radiusComp1);
+      background-color: var(--containerBpDefault);
+      color: var(--textInverse);
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="floating-header">
+      <div class="status-bar">
+        <span class="cnHeadlineXsStrong">9:41</span>
+        <div class="status-icons">
+          <svg class="status-signal" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 10H3V7H1V10ZM5 10H7V5H5V10ZM9 10H11V3H9V10ZM13 10H15V1H13V10Z"/></svg>
+          <svg width="24" height="12" viewBox="0 0 24 12" aria-hidden="true"><rect class="status-battery-outline" x="1" y="1" width="20" height="10" rx="2.5"/><rect class="status-battery-fill" x="3" y="3" width="16" height="6" rx="1"/></svg>
+        </div>
+      </div>
+      <div class="nav-header">
+        <a href="c01-私有云.html" class="nav-back-link" aria-label="返回">
+          <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-back.svg" alt="">
+        </a>
+        <a href="c05-订阅记录.html" class="nav-record cnBodyM" aria-label="管理订阅">管理订阅</a>
+      </div>
+    </div>
+
+    <div class="content">
+      <section class="hero">
+        <img class="hero-logo" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/pa-logo.png" alt="品牌标识">
+        <h1 class="cnHeadlineSStrong hero-title" id="heroTitle">选择您的方案</h1>
+        <p class="cnBodyS hero-subtitle" id="heroSubtitle">扩充专属记忆，让 AI 更懂你</p>
+      </section>
+
+      <div class="segment-control" role="tablist" aria-label="方案切换">
+        <button class="segment-control__tab cnHeadlineMs" type="button" role="tab" data-plan="free" aria-selected="false">Free</button>
+        <button class="segment-control__tab cnHeadlineMs is-active" type="button" role="tab" data-plan="pro" aria-selected="true">Pro</button>
+      </div>
+
+      <div class="segment-divider-slot" aria-hidden="true">
+        <hr class="segment-divider">
+      </div>
+
+      <div class="benefit-list" id="benefitList">
+        <article class="benefit-item">
+          <span class="benefit-check" aria-hidden="true"></span>
+          <span class="benefit-text cnBodyL">Pro版的权益说明具体是什么在这边展示</span>
+        </article>
+        <article class="benefit-item">
+          <span class="benefit-check" aria-hidden="true"></span>
+          <span class="benefit-text cnBodyL">Pro版的权益说明具体是什么在这边展示Pro版的权益说明具体是在这边展示</span>
+        </article>
+        <article class="benefit-item">
+          <span class="benefit-check" aria-hidden="true"></span>
+          <span class="benefit-text cnBodyL">Pro版的权益说明具体是什么在这边展示</span>
+        </article>
+        <article class="benefit-item">
+          <span class="benefit-check" aria-hidden="true"></span>
+          <span class="benefit-text cnBodyL">Pro版的权益说明具体是什么在这边展示</span>
+        </article>
+        <article class="benefit-item">
+          <span class="benefit-check" aria-hidden="true"></span>
+          <span class="benefit-text cnBodyL">Pro版的权益说明具体是什么在这边展示</span>
+        </article>
+      </div>
+
+      <div class="bottom-actions">
+        <section class="plan-card" aria-label="订阅价格">
+          <div class="plan-card-copy plan-card-copy--default">
+            <div class="plan-head">
+              <h2 class="cnHeadlineMsStrong">连续包月</h2>
+              <span class="status-tag-type cnBodyS">新上架特惠</span>
+            </div>
+            <p class="plan-price">
+              <span class="cnHeadlineSStrong">$0</span>
+              <span class="old-price cnHeadlineMsStrong">$19.9</span>
+            </p>
+          </div>
+          <div class="plan-card-copy plan-card-copy--promo">
+            <div class="plan-head">
+              <h2 class="cnHeadlineMsStrong">首月</h2>
+              <span class="status-tag-type cnBodyS">新上架特惠</span>
+            </div>
+            <p class="plan-price">
+              <span class="cnHeadlineSStrong">$0</span>
+              <span class="old-price cnHeadlineMsStrong">$19.9</span>
+            </p>
+          </div>
+          <div class="plan-card-copy plan-card-copy--active">
+            <div class="plan-head">
+              <h2 class="cnHeadlineMsStrong">连续包月</h2>
+              <span class="status-tag-type cnBodyS">生效中</span>
+            </div>
+            <p class="plan-price">
+              <span class="cnHeadlineSStrong">$19.9</span>
+            </p>
+          </div>
+          <div class="plan-card-copy plan-card-copy--active-first-month">
+            <div class="plan-head">
+              <h2 class="cnHeadlineMsStrong">连续包月</h2>
+              <span class="status-tag-type cnBodyS">生效中</span>
+            </div>
+            <p class="plan-price">
+              <span class="cnHeadlineSStrong">$0</span>
+              <span class="old-price cnHeadlineMsStrong">$19.9</span>
+            </p>
+          </div>
+          <div class="plan-card-copy plan-card-copy--promo-regular">
+            <div class="plan-head">
+              <h2 class="cnHeadlineMsStrong">连续包月</h2>
+              <span class="status-tag-type cnBodyS">推荐</span>
+            </div>
+            <p class="plan-price">
+              <span class="cnHeadlineSStrong">$19.9</span>
+            </p>
+          </div>
+        </section>
+        <p class="expired-notice cnBodyS is-hidden" id="expiredNotice">系统升级中，续费功能将于 6 月 30 日开放</p>
+        <p class="renew-tip renew-tip--promo cnBodyS">首月后以 ¥19.9/月 自动续费 · 可随时取消</p>
+        <p class="renew-tip renew-tip--resume cnBodyS">自动续费 · 可随时取消</p>
+        <p class="renew-tip renew-tip--pro-active cnBodyS">下次续费日期： 2026-6-27· 可随时取消</p>
+
+        <button class="cta-btn cnHeadlineMs" id="ctaButton" type="button">开启 Pro</button>
+
+        <div class="footer-links">
+          <a class="cnBodyS" href="#" aria-label="服务条款">服务条款</a>
+          <a class="cnBodyS" href="c03-隐私策略.html" aria-label="隐私策略">隐私策略</a>
+          <a class="cnBodyS" href="#" id="contactTrigger" aria-label="恢复购买">恢复购买</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="upload-popup-overlay" id="paymentPopupOverlay" aria-hidden="true">
+      <div class="upload-popup-sheet" role="dialog" aria-modal="true" aria-labelledby="paymentPopupTitle">
+        <header class="upload-popup-header">
+          <h2 class="upload-popup-title cnHeadlineMsStrong" id="paymentPopupTitle">支付</h2>
+          <button type="button" class="upload-popup-close" id="paymentPopupClose" aria-label="关闭"></button>
+        </header>
+        <div class="pay-sheet-card" aria-label="订单摘要">
+          <div class="pay-summary-row">
+            <span class="pay-summary-label cnBodyM">商品名称</span>
+            <span class="pay-summary-value cnHeadlineXsStrong">PRO 连续包月 (标准正价)</span>
+          </div>
+          <div class="pay-summary-row">
+            <span class="pay-summary-label cnBodyM">商品需付</span>
+            <span class="pay-summary-value cnHeadlineXsStrong">¥ 19.9</span>
+          </div>
+        </div>
+        <div class="pay-sheet-card pay-method-card">
+          <h3 class="pay-method-title cnBodyM">选择支付方式</h3>
+          <div class="pay-method-list" id="paymentMethodList" role="radiogroup" aria-label="选择支付方式">
+            <button type="button" class="pay-method-row is-selected" role="radio" aria-checked="true" data-method="alipay">
+              <span class="pay-method-row-main">
+                <span class="pay-method-icon" aria-hidden="true">
+                  <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pay-alipay.svg" alt="">
+                </span>
+                <span class="pay-method-label cnBodyM">支付宝</span>
+              </span>
+              <span class="pay-method-radio" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="pay-method-row" role="radio" aria-checked="false" data-method="wechat">
+              <span class="pay-method-row-main">
+                <span class="pay-method-icon" aria-hidden="true">
+                  <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pay-wepay.svg" alt="">
+                </span>
+                <span class="pay-method-label cnBodyM">微信</span>
+              </span>
+              <span class="pay-method-radio" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <button type="button" class="pay-confirm-btn cnHeadlineMs" id="paymentConfirmBtn">确认支付</button>
+      </div>
+    </div>
+
+    <div class="contact-popup-overlay" id="contactPopupOverlay" aria-hidden="true">
+      <section class="contact-popup-sheet" role="dialog" aria-modal="true" aria-labelledby="contactPopupTitle">
+        <header class="upload-popup-header">
+          <h2 class="upload-popup-title cnHeadlineMsStrong" id="contactPopupTitle">联系我们</h2>
+          <button class="upload-popup-close" id="contactPopupClose" type="button" aria-label="关闭"></button>
+        </header>
+        <textarea class="contact-popup-textarea cnBodyM" id="contactPopupTextarea" placeholder="其他需要改进的点"></textarea>
+        <p class="contact-popup-email cnBodyS">
+          <span>客服邮箱：feedback@hojoai.com</span>
+          <button class="contact-popup-email-copy" id="contactPopupCopyEmail" type="button" aria-label="复制客服邮箱">
+            <span class="popover-icon" aria-hidden="true">
+              <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-pa-copy.svg" alt="">
+            </span>
+          </button>
+        </p>
+        <button class="contact-popup-send cnHeadlineMs" id="contactPopupSend" type="button" disabled>发送</button>
+      </section>
+    </div>
+  </div>
+  <script>
+    (function () {
+      function getViewParam(search) {
+        return new URLSearchParams(search).get('view') || 'default';
+      }
+
+      var lastView = getViewParam(window.location.search);
+
+      function refreshIfViewChanged() {
+        var currentView = getViewParam(window.location.search);
+        if (currentView !== lastView) {
+          lastView = currentView;
+          window.location.reload();
+        }
+      }
+
+      var originalPushState = history.pushState;
+      history.pushState = function () {
+        var result = originalPushState.apply(history, arguments);
+        refreshIfViewChanged();
+        return result;
+      };
+
+      var originalReplaceState = history.replaceState;
+      history.replaceState = function () {
+        var result = originalReplaceState.apply(history, arguments);
+        refreshIfViewChanged();
+        return result;
+      };
+
+      window.addEventListener('popstate', refreshIfViewChanged);
+      window.addEventListener('hashchange', refreshIfViewChanged);
+    })();
+
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var view = params.get('view') || 'default';
+      var isPromoView = view === 'promo';
+      var isPromoRegularView = view === 'promo-regular';
+      var isResumeSubscriptionView = view === 'resume-subscription';
+      var isExpiredView = view === 'expired' || view === 'pro-expired';
+      var isFirstMonthActiveView = view === 'first-month-active';
+      var isProActiveView = view === 'active' || view === 'pro-active';
+      var pageShell = document.querySelector('.page-shell');
+      var heroTitle = document.getElementById('heroTitle');
+      var heroSubtitle = document.getElementById('heroSubtitle');
+      if (!heroTitle || !heroSubtitle || !pageShell) return;
+
+      pageShell.classList.toggle('has-nav-header', isPromoView || isPromoRegularView || isResumeSubscriptionView || isExpiredView || isProActiveView || isFirstMonthActiveView);
+      pageShell.classList.toggle('is-promo', isPromoView);
+      pageShell.classList.toggle('is-promo-regular', isPromoRegularView);
+      pageShell.classList.toggle('is-resume-subscription', isResumeSubscriptionView);
+      pageShell.classList.toggle('is-expired', isExpiredView);
+      pageShell.classList.toggle('is-pro-active', isProActiveView);
+      pageShell.classList.toggle('is-first-month-active', isFirstMonthActiveView);
+
+      if (isResumeSubscriptionView) {
+        heroTitle.textContent = '恢复 Pro 订阅';
+        heroSubtitle.textContent = '扩充专属记忆，让 AI 更懂你';
+      } else if (isPromoView || isPromoRegularView) {
+        heroTitle.textContent = '立即升级Pro';
+        heroSubtitle.textContent = '扩充专属记忆，让 AI 更懂你';
+      } else if (isExpiredView) {
+        heroTitle.textContent = 'Pro 已失效';
+        heroSubtitle.textContent = '扩充专属记忆，让 AI 更懂你';
+      } else if (isProActiveView || isFirstMonthActiveView) {
+        heroTitle.textContent = 'Pro 专属权益生效中';
+        heroSubtitle.textContent = '您正在畅享Pro高级特权';
+      } else {
+        heroTitle.textContent = '选择您的方案';
+        heroSubtitle.textContent = '扩充专属记忆，让 AI 更懂你';
+      }
+    })();
+    (function () {
+      var segmentButtons = document.querySelectorAll('.segment-control__tab[data-plan]');
+      var benefitList = document.getElementById('benefitList');
+      var planCard = document.querySelector('.plan-card');
+      var ctaButton = document.getElementById('ctaButton');
+      var expiredNotice = document.getElementById('expiredNotice');
+      var pageShell = document.querySelector('.page-shell');
+      var params = new URLSearchParams(window.location.search);
+      var view = params.get('view') || 'default';
+      var isPromoView = view === 'promo';
+      var isPromoRegularView = view === 'promo-regular';
+      var isResumeSubscriptionView = view === 'resume-subscription';
+      var isExpiredView = view === 'expired' || view === 'pro-expired';
+      var isFirstMonthActiveView = view === 'first-month-active';
+      var isProActiveView = view === 'active' || view === 'pro-active';
+      if (!segmentButtons.length || !benefitList || !planCard || !ctaButton || !expiredNotice || !pageShell) return;
+
+      var benefitCopy = {
+        free: [
+          '每月可创建基础记忆条目 20 条，支持简单回顾。',
+          '支持单设备同步，自动保留最近 30 天历史。',
+          '可使用基础问答能力，适合轻量日常记录。',
+          '标准响应速度与通用模型优先级。',
+          '可随时升级 Pro，历史数据完整保留。'
+        ],
+        pro: [
+          '每月可创建高容量记忆条目 200 条，支持长期沉淀。',
+          '支持多设备实时同步，历史内容可长期保存。',
+          '可使用深度个性化问答，让 AI 更懂你的偏好。',
+          '更高响应优先级与更稳定的连续对话体验。',
+          '专属新功能优先体验与高级记忆管理工具。'
+        ]
+      };
+
+      function renderBenefits(plan) {
+        var items = benefitCopy[plan] || [];
+        benefitList.innerHTML = items.map(function (text) {
+          return '<article class="benefit-item"><span class="benefit-check" aria-hidden="true"></span><span class="benefit-text cnBodyL">' + text + '</span></article>';
+        }).join('');
+      }
+
+      function setActivePlan(plan) {
+        segmentButtons.forEach(function (button) {
+          var isActive = button.getAttribute('data-plan') === plan;
+          button.classList.toggle('is-active', isActive);
+          button.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        renderBenefits(plan);
+        planCard.classList.toggle('is-hidden', plan === 'free');
+        pageShell.classList.toggle('is-default-pro', plan === 'pro' && !isPromoView && !isPromoRegularView && !isResumeSubscriptionView && !isExpiredView && !isProActiveView && !isFirstMonthActiveView);
+        expiredNotice.classList.add('is-hidden');
+        ctaButton.disabled = false;
+        ctaButton.classList.remove('is-disabled');
+        ctaButton.textContent = plan === 'free' ? '开启基础版' : '0元开启Pro';
+      }
+
+      if (isExpiredView) {
+        setActivePlan('pro');
+        planCard.classList.add('is-hidden');
+        expiredNotice.classList.remove('is-hidden');
+        ctaButton.textContent = '0元开启Pro';
+        return;
+      }
+
+      if (isPromoView) {
+        setActivePlan('pro');
+        ctaButton.textContent = '0元开启Pro';
+        return;
+      }
+
+      if (isPromoRegularView) {
+        setActivePlan('pro');
+        ctaButton.textContent = '开启Pro';
+        return;
+      }
+
+      if (isResumeSubscriptionView) {
+        setActivePlan('pro');
+        ctaButton.textContent = '重新订阅';
+        return;
+      }
+
+      if (isFirstMonthActiveView) {
+        setActivePlan('pro');
+        ctaButton.textContent = '当前套餐';
+        ctaButton.disabled = true;
+        ctaButton.classList.add('is-disabled');
+        return;
+      }
+
+      if (isProActiveView) {
+        setActivePlan('pro');
+        ctaButton.textContent = '当前套餐';
+        ctaButton.disabled = true;
+        ctaButton.classList.add('is-disabled');
+        return;
+      }
+
+      segmentButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          var plan = button.getAttribute('data-plan');
+          if (!plan) return;
+          setActivePlan(plan);
+        });
+      });
+
+      setActivePlan('pro');
+    })();
+    (function () {
+      var ctaBtn = document.getElementById('ctaButton');
+      var payOverlay = document.getElementById('paymentPopupOverlay');
+      var payClose = document.getElementById('paymentPopupClose');
+      var payConfirm = document.getElementById('paymentConfirmBtn');
+      var methodList = document.getElementById('paymentMethodList');
+      if (!ctaBtn || !payOverlay || !payClose || !payConfirm) return;
+
+      function shouldOpenPayment(btn) {
+        if (btn.disabled || btn.classList.contains('is-disabled')) return false;
+        var t = (btn.textContent || '').replace(/\s+/g, '');
+        if (!t) return false;
+        if (t.indexOf('免费试用') !== -1) return false;
+        if (t.indexOf('续费提醒') !== -1) return false;
+        if (t.indexOf('当前套餐') !== -1) return false;
+        return true;
+      }
+
+      function openPaymentPopup() {
+        payOverlay.classList.add('is-visible');
+        payOverlay.setAttribute('aria-hidden', 'false');
+      }
+
+      function closePaymentPopup() {
+        payOverlay.classList.remove('is-visible');
+        payOverlay.setAttribute('aria-hidden', 'true');
+      }
+
+      ctaBtn.addEventListener('click', function () {
+        if (!shouldOpenPayment(ctaBtn)) return;
+        openPaymentPopup();
+      });
+
+      payClose.addEventListener('click', closePaymentPopup);
+      payOverlay.addEventListener('click', function (e) {
+        if (e.target === payOverlay) closePaymentPopup();
+      });
+      payConfirm.addEventListener('click', closePaymentPopup);
+
+      if (methodList) {
+        methodList.addEventListener('click', function (e) {
+          var row = e.target.closest('.pay-method-row');
+          if (!row || !methodList.contains(row)) return;
+          var rows = methodList.querySelectorAll('.pay-method-row');
+          rows.forEach(function (r) {
+            var on = r === row;
+            r.classList.toggle('is-selected', on);
+            r.setAttribute('aria-checked', on ? 'true' : 'false');
+          });
+        });
+      }
+    })();
+    (function () {
+      var trigger = document.getElementById('contactTrigger');
+      var overlay = document.getElementById('contactPopupOverlay');
+      var close = document.getElementById('contactPopupClose');
+      var textarea = document.getElementById('contactPopupTextarea');
+      var sendButton = document.getElementById('contactPopupSend');
+      var copyEmailButton = document.getElementById('contactPopupCopyEmail');
+      if (!trigger || !overlay || !close || !textarea || !sendButton || !copyEmailButton) return;
+
+      function updateSendButtonState() {
+        sendButton.disabled = textarea.value.trim().length === 0;
+      }
+
+      function openPopup() {
+        overlay.classList.add('is-visible');
+        overlay.setAttribute('aria-hidden', 'false');
+        updateSendButtonState();
+      }
+
+      function closePopup() {
+        overlay.classList.remove('is-visible');
+        overlay.setAttribute('aria-hidden', 'true');
+      }
+
+      trigger.addEventListener('click', function (e) {
+        e.preventDefault();
+        openPopup();
+      });
+      close.addEventListener('click', closePopup);
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closePopup();
+      });
+      textarea.addEventListener('input', updateSendButtonState);
+      copyEmailButton.addEventListener('click', function () {
+        var email = 'feedback@hojoai.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email);
+          return;
+        }
+        var tempInput = document.createElement('input');
+        tempInput.value = email;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      });
+      updateSendButtonState();
+    })();
+  </script>
+
+</body>
+</html>

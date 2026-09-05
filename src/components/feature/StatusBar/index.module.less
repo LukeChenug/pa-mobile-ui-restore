@@ -1,0 +1,94 @@
+// 状态栏 - 背景固定透明；右侧图标来自 Figma 1400:22618（Cellular / Wifi / Battery）
+.statusBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 54px;
+  overflow: hidden;
+  z-index: 9999;
+  pointer-events: none;
+  box-sizing: border-box;
+  background-color: transparent;
+}
+
+.statusBarContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 16px 0;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  background-color: transparent;
+}
+
+.statusBarHidden {
+  .statusBarContent {
+    visibility: hidden;
+  }
+}
+
+.statusBarLeft {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 0 auto;
+  padding-left: 40px;
+}
+
+.time {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+  text-align: center;
+  display: block;
+  white-space: nowrap;
+}
+
+.statusBarDark {
+  color: var(--text-primary) !important;
+}
+
+.statusBarLight {
+  color: var(--text-inverse) !important;
+}
+
+.statusBarRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 13px;
+}
+
+.statusBarRightHidden {
+  visibility: hidden;
+}
+
+.statusIcon {
+  display: block;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+
+.statusIconCellular {
+  width: 20px;
+  height: 13px;
+}
+
+.statusIconWifi {
+  width: 18px;
+  height: 13px;
+}
+
+.statusIconBattery {
+  width: 28px;
+  height: 13px;
+}

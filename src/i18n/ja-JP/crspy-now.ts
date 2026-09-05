@@ -1,0 +1,27 @@
+const translation = {
+  pageTitle: 'Crspy Now',
+  menuTitle: '01.Crspy Now',
+  pageAria: 'Crspy Now メインチャットページ',
+  chatAreaAria: 'メインチャットエリア',
+  nowPanelToggleAria: 'Now パネルを開く',
+  heroPrefix: 'Hello、私は ',
+  heroBrand: 'Crspy',
+  heroSubtitle: '何かお手伝いできることはありますか？',
+  nowPanelAria: 'Now 注目パネル',
+  nowPanelTitle: '注目すべき内容',
+  nowPanelCloseAria: 'Now パネルを閉じる',
+  nowTabListAria: 'Now カテゴリタブ',
+  nowTabSchedule: '予定',
+  nowTabScheduleCount: '5',
+  nowTabTask: 'タスク',
+  nowTabTaskCount: '3',
+  nowTabUsability: '使いやすさ',
+  nowTabUsabilityCount: '4',
+  nowTabContacts: '連絡先',
+  nowTabContactsCount: '5',
+  nowTabGoals: '目標',
+  nowTabGoalsCount: '0',
+  nowEmptyTitle: '現在注目すべき内容はありません',
+};
+
+export default translation;

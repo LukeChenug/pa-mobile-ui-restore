@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>开票</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    p, h1, h2, h3, h4, h5, h6 {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    :root {
+      --iconPrimary: #2B2D28;
+      --textPrimary: #2B2D28;
+      --textTitle: #2B2D28;
+      --textSecondary: #2B2D2880;
+      --textPrimaryDisabled: #2B2D281A;
+      --textInverse: #FFFFFF;
+      --containerPrimary: #FFFFFF;
+      --containerSecondary: #2B2D280D;
+      --containerBpDefault: #2B2D28;
+      --containerBsDefault: #0000001A;
+      --Background: #F4F4F4;
+      --borderWeakDefault: #2B2D281A;
+      --dividerList: #2B2D281A;
+      --radiusCard: 16px;
+      --radiusComp1: 10px;
+      --radiusComp0: 8px;
+      --radiusComp2: 4px;
+      --spaceElementsMin: 0px;
+      --spaceElementXxs: 4px;
+      --spaceElementsXs: 8px;
+      --spaceElementsS: 12px;
+      --spaceElementsM: 16px;
+      --spaceElementsL: 20px;
+      --spaceElementsXl: 24px;
+      --spaceCardPaddingXms: 12px;
+      --spaceCardPaddingLeftRightXs: 16px;
+      --spaceCardPaddingLeftRightXxs: 8px;
+      --sizeIconM: 24px;
+      --sizeIconXl: 36px;
+      --sizeAvatarS: 44px;
+      --sizeButtonXs: 34px;
+      --sizeComphS: 44px;
+      --sizeComphWXl: 88px;
+      --invoiceLabelWidth: 6em;
+      --radiusSheet: 20px;
+      --spaceCardPaddingUpdownS: 20px;
+      --spaceCardPaddingLeftRightS: 20px;
+    }
+
+    .cnHeadlineXsStrong { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMsStrong { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .cnBodyS { font-size: 12px; font-weight: 400; line-height: 1.3; }
+    .cnBodyM { font-size: 14px; font-weight: 400; line-height: 1.6; }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--Background);
+      font-family: 'Montserrat', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--textPrimary);
+    }
+
+    .card-container {
+      width: 402px;
+      height: 874px;
+      max-height: 874px;
+      background-color: var(--Background);
+      border: 1px solid var(--borderWeakDefault);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+    }
+
+    .floating-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: var(--Background);
+    }
+
+    .status-bar {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 var(--spaceElementsL);
+    }
+
+    .status-bar-icons {
+      display: flex;
+      gap: var(--spaceElementXxs);
+    }
+
+    .status-signal path {
+      fill: var(--iconPrimary);
+    }
+
+    .status-battery-outline {
+      stroke: var(--iconPrimary);
+      fill: none;
+    }
+
+    .status-battery-fill {
+      fill: var(--iconPrimary);
+    }
+
+    /* 标题栏组件：居中标题 + 左侧绝对定位返回（与 c01 / c05 一致） */
+    .floating-header .nav-header {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 var(--spaceElementsL);
+    }
+
+    .floating-header .nav-back-link {
+      position: absolute;
+      left: var(--spaceElementsXl);
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .floating-header .nav-title {
+      color: var(--textTitle);
+    }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: var(--spaceElementsM) var(--spaceElementsL) 96px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementsM);
+    }
+
+    .invoice-card {
+      background-color: var(--containerPrimary);
+      border: 1px solid var(--borderWeakDefault);
+      border-radius: var(--radiusComp0);
+      overflow: hidden;
+    }
+
+    .invoice-row {
+      min-height: 52px;
+      display: grid;
+      grid-template-columns: var(--invoiceLabelWidth) minmax(0, 1fr);
+      align-items: center;
+      gap: var(--spaceElementsS);
+      padding: 0 var(--spaceElementsM);
+      position: relative;
+    }
+
+    .invoice-row::after {
+      content: '';
+      position: absolute;
+      left: var(--spaceElementsS);
+      right: var(--spaceElementsS);
+      bottom: 0;
+      height: 0.5px;
+      background-color: var(--dividerList);
+    }
+
+    .invoice-row:last-child::after {
+      display: none;
+    }
+
+    .invoice-label {
+      color: var(--textPrimary);
+      white-space: nowrap;
+      width: var(--invoiceLabelWidth);
+    }
+
+    .type-options {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsXl);
+    }
+
+    .radio-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spaceElementsXs);
+      border: none;
+      background: transparent;
+      padding: 0;
+      color: var(--textPrimary);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .radio-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 1px solid var(--borderWeakDefault);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background-color: var(--containerPrimary);
+    }
+
+    .radio-dot svg {
+      opacity: 0;
+    }
+
+    .radio-item.is-active .radio-dot {
+      background-color: var(--iconPrimary);
+      border-color: var(--iconPrimary);
+      color: var(--textInverse);
+    }
+
+    .radio-item.is-active .radio-dot svg {
+      opacity: 1;
+    }
+
+    .radio-item:focus-visible {
+      outline: 2px solid var(--textSecondary);
+      outline-offset: 2px;
+      border-radius: var(--radiusComp2);
+    }
+
+    .invoice-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--textPrimary);
+      font: inherit;
+      font-size: 14px;
+      line-height: 1.6;
+      min-width: 0;
+    }
+
+    .invoice-input::placeholder {
+      color: var(--textPrimaryDisabled);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .invoice-input:focus {
+      outline: none;
+    }
+
+    .invoice-fields-group.is-hidden {
+      display: none;
+    }
+
+    .invoice-fields-group .invoice-row:last-child::after {
+      display: none;
+    }
+
+    .submit-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: var(--spaceElementsS) var(--spaceElementsL) var(--spaceElementsL);
+      background: var(--Background);
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: var(--sizeComphS);
+      min-width: 88px;
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingXms);
+      border: none;
+      border-radius: var(--radiusComp1);
+      background-color: var(--containerBsDefault);
+      color: var(--textPrimaryDisabled);
+      cursor: not-allowed;
+    }
+
+    .submit-btn.is-active {
+      background-color: var(--containerBpDefault);
+      color: var(--textInverse);
+      cursor: pointer;
+    }
+
+    .invoice-amount-summary {
+      display: none;
+    }
+
+    .is-invoice-issued .invoice-amount-summary {
+      display: block;
+    }
+
+    .invoice-amount-value {
+      display: block;
+      min-width: 0;
+      color: var(--textPrimary);
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .is-invoice-issued .invoice-input[readonly] {
+      cursor: default;
+      color: var(--textPrimary);
+      opacity: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .invoice-type-cell {
+      min-width: 0;
+    }
+
+    .invoice-type-static {
+      display: none;
+      color: var(--textPrimary);
+    }
+
+    .is-invoice-issued .type-options {
+      display: none;
+    }
+
+    .is-invoice-issued .invoice-type-static {
+      display: block;
+    }
+
+    .is-invoice-issued .submit-btn {
+      background-color: var(--containerBpDefault);
+      color: var(--textInverse);
+      cursor: pointer;
+    }
+
+    /* 重新发送至邮箱弹窗：与 guideline/hojo-oversea-style-guide.html — Upload Popup 一致，限定在 card-container 内 */
+    .card-container > .upload-popup-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(43, 45, 40, 0.4);
+      z-index: 202;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .card-container > .upload-popup-overlay.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .card-container > .upload-popup-overlay .upload-popup-sheet {
+      width: 100%;
+      background-color: var(--containerPrimary);
+      border-radius: var(--radiusSheet) var(--radiusSheet) 0 0;
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+      box-shadow: 0 -4px 20px rgba(43, 45, 40, 0.08);
+      transform: translateY(100%);
+      transition: transform 0.25s ease;
+    }
+
+    .card-container > .upload-popup-overlay.is-visible .upload-popup-sheet {
+      transform: translateY(0);
+    }
+
+    .upload-popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: var(--sizeIconXl);
+      margin-bottom: var(--spaceElementsL);
+      flex-shrink: 0;
+    }
+
+    .upload-popup-title {
+      color: var(--textTitle);
+    }
+
+    .upload-popup-close {
+      position: absolute;
+      right: 0;
+      width: var(--sizeIconXl);
+      height: var(--sizeIconXl);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: var(--containerSecondary);
+      border: none;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      appearance: none;
+      -webkit-appearance: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .upload-popup-close::before {
+      content: '';
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      background-color: var(--iconPrimary);
+      mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      -webkit-mask-image: url('https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-close.svg');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+    }
+
+    .web-link-input-wrap {
+      margin-bottom: 40px;
+    }
+
+    .web-link-input {
+      width: 100%;
+      padding: var(--spaceElementsS) 0;
+      border: none;
+      border-bottom: 1px solid var(--textPrimary);
+      background: transparent;
+      outline: none;
+      color: var(--textPrimary);
+    }
+
+    .web-link-input::placeholder {
+      color: var(--textSecondary);
+    }
+
+    .btn-small-primary {
+      height: var(--sizeComphS);
+      min-width: var(--sizeComphWXl);
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingXms);
+      background-color: var(--containerBpDefault);
+      color: var(--textInverse);
+      border-radius: var(--radiusComp1);
+    }
+
+    .btn-small-disabled {
+      height: var(--sizeComphS);
+      min-width: var(--sizeComphWXl);
+      padding: var(--spaceElementsMin) var(--spaceCardPaddingXms);
+      background-color: var(--containerSecondary);
+      color: var(--textPrimaryDisabled);
+      border-radius: var(--radiusComp1);
+      cursor: not-allowed;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .web-link-submit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .web-link-submit:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+
+    .web-link-submit:active:not(:disabled) {
+      opacity: 0.85;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="card-container">
+    <div class="floating-header">
+      <div class="status-bar">
+        <span class="cnHeadlineXsStrong">9:41</span>
+        <div class="status-bar-icons">
+          <svg class="status-signal" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 10H3V7H1V10ZM5 10H7V5H5V10ZM9 10H11V3H9V10ZM13 10H15V1H13V10Z"/></svg>
+          <svg class="status-battery" width="24" height="12" viewBox="0 0 24 12" aria-hidden="true"><rect class="status-battery-outline" x="1" y="1" width="20" height="10" rx="2.5"/><rect class="status-battery-fill" x="3" y="3" width="16" height="6" rx="1"/></svg>
+        </div>
+      </div>
+      <div class="nav-header">
+        <a href="c05-订阅记录.html?view=pro-active" class="nav-back-link" aria-label="返回">
+          <img src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/icons/system-back.svg" alt="">
+        </a>
+        <h1 class="nav-title cnHeadlineMsStrong">开票</h1>
+      </div>
+    </div>
+
+    <main class="content">
+      <section class="invoice-card invoice-amount-summary" aria-label="开票金额">
+        <div class="invoice-row">
+          <span class="invoice-label cnBodyM">已开票金额</span>
+          <span class="invoice-amount-value cnBodyM">$19.90</span>
+        </div>
+      </section>
+      <section class="invoice-card" aria-label="开票信息">
+        <div class="invoice-row">
+          <span class="invoice-label cnBodyM">发票类型</span>
+          <div class="invoice-type-cell">
+            <div class="type-options" role="radiogroup" aria-label="发票类型">
+              <button class="radio-item is-active cnBodyM" type="button" data-radio-group="invoiceType" data-radio-option="company" role="radio" aria-checked="true">
+                <span class="radio-dot">
+                  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                    <path d="M3 6.2L5.1 8.3L9.1 4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                企业
+              </button>
+              <button class="radio-item cnBodyM" type="button" data-radio-group="invoiceType" data-radio-option="personal" role="radio" aria-checked="false">
+                <span class="radio-dot">
+                  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                    <path d="M3 6.2L5.1 8.3L9.1 4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                个人
+              </button>
+            </div>
+            <span class="invoice-type-static cnBodyM" aria-hidden="true">企业</span>
+          </div>
+        </div>
+        <div id="invoiceCompanyFields" class="invoice-fields-group" aria-hidden="false">
+          <div class="invoice-row">
+            <span class="invoice-label cnBodyM">企业名称</span>
+            <input class="invoice-input cnBodyM" type="text" placeholder="请填写公司抬头">
+          </div>
+          <div class="invoice-row">
+            <span class="invoice-label cnBodyM">企业税号</span>
+            <input class="invoice-input cnBodyM" type="text" placeholder="填写15或者18位的纳税人识别号">
+          </div>
+          <div class="invoice-row">
+            <span class="invoice-label cnBodyM">企业地址</span>
+            <input class="invoice-input cnBodyM" type="text" placeholder="请填写地址">
+          </div>
+          <div class="invoice-row">
+            <span class="invoice-label cnBodyM">企业电话</span>
+            <input class="invoice-input cnBodyM" type="text" placeholder="请填写电话">
+          </div>
+          <div class="invoice-row">
+            <span class="invoice-label cnBodyM">开户银行</span>
+            <input class="invoice-input cnBodyM" type="text" placeholder="请填写开户银行">
+          </div>
+          <div class="invoice-row">
+            <span class="invoice-label cnBodyM">开户银行账号</span>
+            <input class="invoice-input cnBodyM" type="text" placeholder="请填写开户银行账号">
+          </div>
+        </div>
+        <div id="invoicePersonalFields" class="invoice-fields-group is-hidden" aria-hidden="true">
+          <div class="invoice-row">
+            <span class="invoice-label cnBodyM">联系人</span>
+            <input class="invoice-input cnBodyM" type="text" placeholder="请填写联系人姓名">
+          </div>
+          <div class="invoice-row">
+            <span class="invoice-label cnBodyM">联系电话</span>
+            <input class="invoice-input cnBodyM" type="tel" placeholder="请填写手机号码">
+          </div>
+        </div>
+      </section>
+
+      <section class="invoice-card" aria-label="收票信息">
+        <div class="invoice-row">
+          <span class="invoice-label cnBodyM">收票邮箱</span>
+          <input class="invoice-input cnBodyM" type="email" placeholder="请填写接受电子发票的邮箱">
+        </div>
+      </section>
+    </main>
+
+    <div class="submit-wrap">
+      <button id="submitBtn" class="submit-btn cnBodyM" type="button" disabled>提交</button>
+    </div>
+
+    <div class="upload-popup-overlay" id="resendEmailPopupOverlay" aria-hidden="true">
+      <div class="upload-popup-sheet" role="dialog" aria-modal="true" aria-labelledby="resendEmailPopupTitle">
+        <header class="upload-popup-header">
+          <h3 class="upload-popup-title cnHeadlineMsStrong" id="resendEmailPopupTitle">重新发送至邮箱</h3>
+          <button type="button" class="upload-popup-close" id="resendEmailPopupClose" aria-label="关闭"></button>
+        </header>
+        <div class="web-link-input-wrap">
+          <input type="email" class="web-link-input cnBodyM" id="resendEmailInput" autocomplete="email" placeholder="请填写接受电子发票的邮箱" />
+        </div>
+        <button type="button" class="web-link-submit cnHeadlineXsStrong btn-full btn-small-disabled" id="resendEmailSubmit" disabled>提交</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      function getQueryParam(name) {
+        var q = window.location.search.replace(/^\?/, '').split('&');
+        for (var i = 0; i < q.length; i++) {
+          var parts = q[i].split('=');
+          var k = decodeURIComponent(parts[0] || '');
+          if (k === name) return decodeURIComponent((parts[1] || '').replace(/\+/g, ' '));
+        }
+        return null;
+      }
+
+      function isIssuedInvoicePreview() {
+        var s = getQueryParam('status');
+        var v = getQueryParam('view');
+        if (s === 'invoiced' || v === 'invoiced') return true;
+        if (getQueryParam('invoiced') === '1') return true;
+        return false;
+      }
+
+      var MOCK_COMPANY = {
+        companyName: '北京示例科技有限公司',
+        taxId: '91110000MA01EXAMPLE',
+        address: '北京市朝阳区望京街 10 号院 2 号楼 801 室',
+        phone: '010-8888-6688',
+        bankName: '中国工商银行北京望京支行',
+        bankAccount: '6212260200123456789',
+        email: 'finance@example-company.com'
+      };
+
+      var cardContainer = document.querySelector('.card-container');
+      var radioOptions = Array.prototype.slice.call(document.querySelectorAll('[data-radio-group="invoiceType"]'));
+      var companyFieldsEl = document.getElementById('invoiceCompanyFields');
+      var personalFieldsEl = document.getElementById('invoicePersonalFields');
+      var inputs = [];
+      var submitBtn = document.getElementById('submitBtn');
+      if (!submitBtn) return;
+
+      if (isIssuedInvoicePreview() && cardContainer) {
+        cardContainer.classList.add('is-invoice-issued');
+        var navTitle = document.querySelector('.nav-header h1');
+        if (navTitle) navTitle.textContent = '查看发票';
+        document.title = '查看发票';
+        if (companyFieldsEl) {
+          companyFieldsEl.classList.remove('is-hidden');
+          companyFieldsEl.setAttribute('aria-hidden', 'false');
+        }
+        if (personalFieldsEl) {
+          personalFieldsEl.classList.add('is-hidden');
+          personalFieldsEl.setAttribute('aria-hidden', 'true');
+        }
+        var companyInputs = companyFieldsEl ? companyFieldsEl.querySelectorAll('.invoice-input') : [];
+        var mockVals = [
+          MOCK_COMPANY.companyName,
+          MOCK_COMPANY.taxId,
+          MOCK_COMPANY.address,
+          MOCK_COMPANY.phone,
+          MOCK_COMPANY.bankName,
+          MOCK_COMPANY.bankAccount
+        ];
+        for (var ci = 0; ci < companyInputs.length; ci++) {
+          companyInputs[ci].value = mockVals[ci] || '';
+          companyInputs[ci].readOnly = true;
+          companyInputs[ci].removeAttribute('placeholder');
+        }
+        var emailInput = document.querySelector('.invoice-card[aria-label="收票信息"] .invoice-input');
+        if (emailInput) {
+          emailInput.value = MOCK_COMPANY.email;
+          emailInput.readOnly = true;
+          emailInput.removeAttribute('placeholder');
+        }
+        submitBtn.textContent = '重新发送至邮箱';
+        submitBtn.disabled = false;
+        submitBtn.classList.add('is-active');
+        var typeStatic = document.querySelector('.invoice-type-static');
+        if (typeStatic) {
+          typeStatic.setAttribute('aria-hidden', 'false');
+        }
+        var typeGroup = document.querySelector('.invoice-card[aria-label="开票信息"] .type-options');
+        if (typeGroup) typeGroup.setAttribute('aria-hidden', 'true');
+
+        var resendOverlay = document.getElementById('resendEmailPopupOverlay');
+        var resendPopupClose = document.getElementById('resendEmailPopupClose');
+        var resendPopupInput = document.getElementById('resendEmailInput');
+        var resendPopupSubmit = document.getElementById('resendEmailSubmit');
+
+        function closeResendPopup() {
+          if (!resendOverlay) return;
+          resendOverlay.classList.remove('is-visible');
+          resendOverlay.setAttribute('aria-hidden', 'true');
+        }
+
+        function updateResendSubmitState() {
+          if (!resendPopupSubmit || !resendPopupInput) return;
+          var disabled = resendPopupInput.value.trim().length === 0;
+          resendPopupSubmit.disabled = disabled;
+          resendPopupSubmit.classList.toggle('btn-small-primary', !disabled);
+          resendPopupSubmit.classList.toggle('btn-small-disabled', disabled);
+        }
+
+        function openResendPopup() {
+          if (!resendOverlay) return;
+          resendOverlay.classList.add('is-visible');
+          resendOverlay.setAttribute('aria-hidden', 'false');
+          if (resendPopupInput) {
+            resendPopupInput.value = emailInput ? emailInput.value.trim() : '';
+            updateResendSubmitState();
+            setTimeout(function () {
+              resendPopupInput.focus();
+            }, 300);
+          }
+        }
+
+        submitBtn.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          openResendPopup();
+        });
+
+        if (resendOverlay) {
+          resendOverlay.addEventListener('click', function (ev) {
+            if (ev.target === resendOverlay) closeResendPopup();
+          });
+        }
+        if (resendPopupClose) {
+          resendPopupClose.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            closeResendPopup();
+          });
+        }
+        if (resendPopupSubmit) {
+          resendPopupSubmit.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            if (resendPopupSubmit.disabled) return;
+            closeResendPopup();
+          });
+        }
+        if (resendPopupInput) {
+          resendPopupInput.addEventListener('input', updateResendSubmitState);
+          resendPopupInput.addEventListener('paste', function () {
+            setTimeout(updateResendSubmitState, 0);
+          });
+        }
+
+        return;
+      }
+
+      function bindInputListeners() {
+        inputs.forEach(function (input) {
+          input.removeEventListener('input', syncSubmitStateBound);
+          input.addEventListener('input', syncSubmitStateBound);
+        });
+      }
+
+      var syncSubmitStateBound = syncSubmitState;
+
+      function setInvoiceFieldsVisible(isCompany) {
+        if (companyFieldsEl) {
+          companyFieldsEl.classList.toggle('is-hidden', !isCompany);
+          companyFieldsEl.setAttribute('aria-hidden', isCompany ? 'false' : 'true');
+        }
+        if (personalFieldsEl) {
+          personalFieldsEl.classList.toggle('is-hidden', isCompany);
+          personalFieldsEl.setAttribute('aria-hidden', isCompany ? 'true' : 'false');
+        }
+        inputs = Array.prototype.slice.call(document.querySelectorAll('.invoice-input')).filter(function (el) {
+          return !el.closest('.invoice-fields-group.is-hidden');
+        });
+        bindInputListeners();
+      }
+
+      function setRadioActive(selectedOption) {
+        radioOptions.forEach(function (option) {
+          var isActive = option === selectedOption;
+          option.classList.toggle('is-active', isActive);
+          option.setAttribute('aria-checked', isActive ? 'true' : 'false');
+        });
+        var opt = selectedOption.getAttribute('data-radio-option');
+        setInvoiceFieldsVisible(opt === 'company');
+        syncSubmitState();
+      }
+
+      function hasAnyInputValue() {
+        return inputs.some(function (input) {
+          return input.value.trim() !== '';
+        });
+      }
+
+      function syncSubmitState() {
+        var active = hasAnyInputValue();
+        submitBtn.disabled = !active;
+        submitBtn.classList.toggle('is-active', active);
+      }
+
+      radioOptions.forEach(function (option) {
+        option.addEventListener('click', function () {
+          setRadioActive(option);
+        });
+      });
+
+      var initialSelected = radioOptions.find(function (o) { return o.classList.contains('is-active'); }) || radioOptions[0];
+      if (initialSelected) {
+        setRadioActive(initialSelected);
+      } else {
+        setInvoiceFieldsVisible(true);
+        bindInputListeners();
+        syncSubmitState();
+      }
+    })();
+  </script>
+</body>
+</html>

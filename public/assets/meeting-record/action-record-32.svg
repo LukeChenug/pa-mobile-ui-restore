@@ -1,0 +1,29 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_n_1722_5288)">
+<rect x="11.3479" y="4.8667" width="9.7275" height="17.8337" rx="4.86375" fill="url(#paint0_linear_1722_5288)"/>
+</g>
+<path d="M8.1062 17.8334C8.1062 22.3103 11.7355 25.9396 16.2125 25.9396C20.6894 25.9396 24.3187 22.3103 24.3187 17.8334" stroke="#2B2D28" stroke-width="1.62125"/>
+<path d="M9.59998 8.34473C9.59998 7.94465 10.0241 7.68702 10.3792 7.87145L16.2367 10.9143C16.6033 11.1048 16.6235 11.6217 16.273 11.8402L10.4154 15.4917C10.0602 15.7131 9.59998 15.4577 9.59998 15.0391V8.34473Z" fill="#2B2D28"/>
+<defs>
+<filter id="filter0_n_1722_5288" x="11.3479" y="4.8667" width="9.72754" height="17.8337" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="5 5" stitchTiles="stitch" numOctaves="3" result="noise" seed="5386" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(0, 0, 0, 0.04)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_1722_5288">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_1722_5288" x1="11.6953" y1="22.7005" x2="21.7774" y2="22.3947" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EFCB58"/>
+<stop offset="1" stop-color="#FFF1C7"/>
+</linearGradient>
+</defs>
+</svg>

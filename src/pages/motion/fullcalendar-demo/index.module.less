@@ -1,0 +1,345 @@
+.container {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  height: 100%;
+  background: #f5f5f5;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  position: relative;
+  z-index: 10;
+  padding: var(--space-elements-m);
+  flex: 1;
+  overflow-y: auto;
+}
+
+.header {
+  margin-bottom: var(--space-elements-l);
+}
+
+.headerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-elements-xs);
+}
+
+.title {
+  color: var(--text-title);
+  margin: 0;
+}
+
+.addButton {
+  flex-shrink: 0;
+}
+
+.description {
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.formLabel {
+  color: var(--text-title);
+  margin-bottom: var(--space-elements-xxxs);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.detailValue {
+  color: var(--text-primary);
+  font-size: 14px;
+  padding: 8px 0;
+}
+
+.calendarWrapper {
+  background: var(--container-primary);
+  border-radius: var(--radius-card);
+  padding: var(--space-elements-m);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  // FullCalendar 样式覆盖
+  :global {
+    .fc {
+      font-family: inherit;
+    }
+
+    .fc-header-toolbar {
+      margin-bottom: var(--space-elements-m);
+      flex-wrap: wrap;
+      gap: var(--space-elements-xs);
+    }
+
+    .fc-button {
+      background-color: var(--container-bp-default);
+      border-color: var(--container-bp-default);
+      border-radius: var(--radius-comp1);
+      padding: var(--space-elements-xxxs) var(--space-elements-s);
+      font-size: 14px;
+    }
+
+    .fc-button:hover {
+      background-color: var(--container-bp-hover);
+      border-color: var(--container-bp-hover);
+    }
+
+    .fc-button-primary:not(:disabled).fc-button-active {
+      background-color: var(--container-bp-active);
+      border-color: var(--container-bp-active);
+    }
+
+    .fc-toolbar-title {
+      font-size: 16px;
+      color: var(--text-title);
+    }
+
+    // 隐藏列标题
+    .fc-col-header-cell,
+    .fc-col-header,
+    .fc-col-header-cell-cushion {
+      display: none;
+    }
+
+    // 隐藏时间分割线
+    .fc-timegrid-slot {
+      border-top: none !important;
+      height: 22px; // 15分钟 = 22px
+    }
+
+    .fc-timegrid-slot-minor {
+      border-top: none !important;
+    }
+
+    .fc-timegrid-slot-label {
+      border-top: none !important;
+    }
+
+    .fc-timegrid-divider {
+      display: none;
+    }
+
+    // 隐藏网格边框
+    .fc-timegrid-col,
+    .fc-timegrid-col-frame,
+    .fc-timegrid-body,
+    .fc-scrollgrid,
+    .fc-scrollgrid-section,
+    .fc-scrollgrid td,
+    .fc-scrollgrid th {
+      border: none !important;
+    }
+
+    // 确保事件列有足够的宽度
+    .fc-timegrid-col {
+      min-width: 200px;
+    }
+
+    // 限制时间轴列的宽度
+    .fc-timegrid-axis {
+      width: 50px !important;
+      min-width: 50px !important;
+      max-width: 50px !important;
+    }
+
+    .fc-timegrid-slot-label {
+      width: 50px !important;
+      min-width: 50px !important;
+    }
+
+    // 今日背景透明
+    .fc-day-today,
+    .fc-daygrid-day.fc-day-today,
+    .fc-timegrid-col.fc-day-today {
+      background-color: transparent !important;
+    }
+
+    // ===== 事件卡片样式 =====
+    
+    // 普通事件（默认样式）
+    .fc-timegrid-event,
+    .fc-v-event {
+      border-radius: 12px !important;
+      background-color: #F9F9F9 !important;
+      border: 1px solid #EDEDED !important;
+      padding: 4px !important;
+      overflow: hidden;
+    }
+
+    // 短事件圆角 8px
+    .fc-timegrid-event.fc-event-radius-8 {
+      border-radius: 8px !important;
+    }
+
+    // Focus 事件
+    .fc-timegrid-event.fc-event-focus {
+      background-color: #EDECE1 !important;
+      border: 1px solid #EDEDED !important;
+    }
+
+    // 冲突事件
+    .fc-timegrid-event.fc-event-conflict {
+      background-color: #FCEDED !important;
+      border: 1px solid #F5C1C1 !important;
+    }
+
+    // AI日程建议
+    .fc-timegrid-event.fc-event-ai-suggestion {
+      background-color: transparent !important;
+      border: 1px dashed #929191 !important;
+    }
+
+    // 事件内容透明背景
+    .fc-event-main,
+    .fc-event-main-frame {
+      background-color: transparent !important;
+    }
+
+    // 移除 +更多 链接（显示所有事件）
+    .fc-timegrid-more-link {
+      display: none !important;
+    }
+  }
+}
+
+// ===== 事件内容样式 =====
+
+// 短事件（只显示标题）
+.eventContentShort {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+// 标准事件（标题 + 时间）
+.eventContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+// Focus 事件内容
+.eventContentFocus {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+// AI日程建议内容
+.eventContentAiSuggestion {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+// 标题样式
+.eventTitle {
+  font-size: 14px;
+  font-weight: 500;
+  font-style: normal;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+// 时间样式（普通事件）
+.eventTime {
+  font-size: 12px;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 时间样式（Focus 事件 - 精力峰值时段）
+.eventTimeFocus {
+  font-size: 12px;
+  font-weight: 400;
+  font-style: normal;
+  color: #9DA765;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// AI建议样式（单行）
+.eventAiSuggestion {
+  font-size: 12px;
+  color: #AE9030;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+// AI建议样式（两行 - 用于 >2小时事件）
+.eventAiSuggestionTwoLines {
+  font-size: 12px;
+  color: #AE9030;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  line-height: 18px;
+  max-height: 36px;
+  min-width: 0;
+}
+
+// AI日程建议文本（单行）
+.eventAiSuggestionText {
+  font-size: 12px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  width: 100%;
+}
+
+// AI日程建议文本（两行）
+.eventAiSuggestionTextTwoLines {
+  font-size: 12px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  line-height: 18px;
+  max-height: 36px;
+  min-width: 0;
+  width: 100%;
+}
+
+// 冲突事件的 AI 建议颜色
+.eventAiSuggestionConflict {
+  font-size: 12px;
+  color: #AF5A40;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}

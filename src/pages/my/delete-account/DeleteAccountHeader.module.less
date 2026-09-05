@@ -1,0 +1,65 @@
+/* Figma 430 海外 PA：删除账户 3040:13156 — 左侧返回 + 居中标题（Status Bar 由预览模板负责） */
+.wrap {
+  flex-shrink: 0;
+  width: 100%;
+  padding-top: var(--safe-area-inset-top);
+  box-sizing: border-box;
+  background: transparent;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  min-height: 50px;
+  padding: 13px 20px;
+}
+
+.titleSlot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.title {
+  margin: 0;
+  /* 左右为 24px 热区 + 边距留白，避免长标题压到返回 */
+  padding: 0 52px;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.backBtn {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius-comp0);
+  flex-shrink: 0;
+
+  &:active {
+    background-color: var(--container-secondary);
+  }
+}
+
+.backIcon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  pointer-events: none;
+  color: var(--text-primary);
+}

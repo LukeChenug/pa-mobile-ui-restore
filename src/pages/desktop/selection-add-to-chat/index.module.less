@@ -1,0 +1,236 @@
+/* Figma 8124:6130 — 划词添加到对话中 */
+
+.pageRoot {
+  /* 桌面画布背景（与 DesktopFrameworkShell --dl-shell-bg 一致，无全局 Token） */
+  --selection-chat-canvas-bg: #e5e5e5;
+
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: var(--selection-chat-canvas-bg);
+  padding: var(--space-elements-xs) 0 var(--safe-area-inset-bottom, 0px);
+  box-sizing: border-box;
+}
+
+.panel {
+  width: 394px;
+  min-height: 1188px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-l);
+  padding: var(--space-elements-l) var(--space-elements-m);
+  border-radius: var(--radius-comp1);
+  background: var(--background);
+  box-sizing: border-box;
+}
+
+.panelHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-l);
+  width: 100%;
+}
+
+.panelTitle {
+  margin: 0;
+  color: var(--text-title);
+}
+
+.tabRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-s);
+}
+
+.tabBtn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.tabBtnInactive {
+  color: var(--text-secondary);
+}
+
+.tabBtnActive {
+  color: var(--text-primary);
+}
+
+.tabDivider {
+  display: block;
+  width: var(--border-width-default);
+  height: var(--space-elements-m);
+  background: var(--border-weak-default);
+  flex-shrink: 0;
+}
+
+.headerDivider {
+  width: 100%;
+  height: 0.5px;
+  background: var(--border-weak-default);
+}
+
+.panelBody {
+  flex: 1;
+  min-height: 412px;
+}
+
+.aiComposer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+  padding: var(--space-elements-m);
+  border-radius: var(--radius-comp1);
+  background: var(--container-primary);
+}
+
+.quoteRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-m);
+}
+
+.quoteMain {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  flex: 1;
+  min-width: 0;
+}
+
+.quoteAccent {
+  flex-shrink: 0;
+  width: 2px;
+  height: var(--space-elements-m);
+  border-radius: 1px;
+  background: var(--text-bt-default);
+}
+
+.quoteText {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.quoteClearBtn {
+  flex-shrink: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.quoteClearIconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-elements-m);
+  height: var(--space-elements-m);
+  border-radius: var(--radius-comp2);
+  background: var(--icon-primary);
+}
+
+.promptBlock {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-elements-m);
+  min-height: 95px;
+}
+
+.promptLabel {
+  position: relative;
+  display: block;
+}
+
+.promptPlaceholder {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--text-secondary);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.promptInput {
+  width: 100%;
+  border: 0;
+  resize: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: var(--text-primary);
+  outline: none;
+
+  &::placeholder {
+    color: var(--text-secondary);
+  }
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-s);
+}
+
+.toolbarLeft,
+.toolbarRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.iconPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-button-xs);
+  height: var(--size-comph-xs);
+  border: 0.5px solid var(--border-weak-default);
+  border-radius: 20px;
+  background: var(--container-secondary);
+  cursor: pointer;
+  padding: 0;
+}
+
+.modelPill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  height: var(--size-comph-xs);
+  padding: 3px 10px 3px 9px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--icon-primary);
+  color: var(--text-inverse);
+  cursor: pointer;
+}
+
+.modelChevron {
+  transform: rotate(-90deg);
+}
+
+.sendPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-button-xs);
+  height: var(--size-comph-xs);
+  border: 0.5px solid var(--border-weak-default);
+  border-radius: 20px;
+  background: var(--text-primary);
+  cursor: pointer;
+  padding: 0;
+}
+
+.sendPillDisabled {
+  background: var(--text-primary-disabled);
+  cursor: not-allowed;
+}

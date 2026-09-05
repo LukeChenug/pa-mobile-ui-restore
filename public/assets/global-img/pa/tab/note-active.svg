@@ -1,0 +1,31 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_n_1820_5970)">
+<path d="M6 4.60006C6 4.26869 6.26863 4.00006 6.6 4.00006H11.5L13.2513 3.99958C13.4106 3.99954 13.5632 4.06277 13.6758 4.17535L16.8243 7.32433C16.9368 7.43685 17 7.58945 17 7.74856V11.0001V17.4001C17 17.7314 16.7314 18.0001 16.4 18.0001H6.6C6.26863 18.0001 6 17.7314 6 17.4001V4.60006Z" fill="url(#paint0_linear_1820_5970)"/>
+</g>
+<path d="M17 8L14 8C13.4477 8 13 7.55228 13 7L13 4" stroke="#2B2D28"/>
+<path d="M7 12H14" stroke="#2B2D28" stroke-width="1.02801"/>
+<path d="M8 15H15" stroke="#2B2D28" stroke-width="1.02801"/>
+<path d="M19 9V19C19 19.5523 18.5523 20 18 20H8" stroke="#2B2D28"/>
+<defs>
+<filter id="filter0_n_1820_5970" x="6" y="3.99951" width="11" height="14.0005" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="2 2" stitchTiles="stitch" numOctaves="3" result="noise" seed="5386" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(0, 0, 0, 0.13)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_1820_5970">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_1820_5970" x1="6.39286" y1="18.0001" x2="17.7826" y2="17.5025" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EFCB58"/>
+<stop offset="1" stop-color="#FFF1C7"/>
+</linearGradient>
+</defs>
+</svg>

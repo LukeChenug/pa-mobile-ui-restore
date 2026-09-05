@@ -1,0 +1,650 @@
+.workbench {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 0;
+  background: #393939;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.shell {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  padding-top: 0;
+  padding-right: 0;
+  padding-bottom: 0;
+  padding-left: 304px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.panel {
+  background: rgba(24, 24, 24, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  height: 100dvh;
+  width: 304px;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  z-index: 20;
+  background: #393939;
+  border: none;
+  border-right: none;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.sidebarHeader {
+  flex-shrink: 0;
+  padding: 20px 20px 10px;
+}
+
+.sidebarTitle {
+  margin: 0;
+  color: #f5f5f5;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+/* 「APP端 / PC端」分段切换：深色版胶囊 Tab（参考 Work/Chat 分段控件） */
+.endTabs {
+  margin-top: 14px;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(0, 0, 0, 0.24);
+  border-radius: 12px;
+}
+
+.endTab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 0;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.endTab:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.endTabActive {
+  background: #525252;
+  color: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.32);
+}
+
+.endTabActive:hover {
+  color: #fff;
+}
+
+.endTabIcon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.sidebarBody {
+  flex: 1 0 auto;
+  min-height: 0;
+  overflow: visible;
+  padding: 10px 12px;
+}
+
+.sidebarFooter {
+  flex-shrink: 0;
+  margin-top: auto;
+  padding: 12px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #393939;
+}
+
+.categoryGroup {
+  margin-bottom: 10px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  padding: 0 8px;
+}
+
+.categoryHeader {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  column-gap: 12px;
+  padding: 8px 0 6px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color 0.18s ease;
+}
+
+.categoryHeader:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.categoryTitle {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.categoryIcon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.34);
+  flex-shrink: 0;
+  line-height: 1;
+
+  :global(.anticon) {
+    line-height: 1;
+    vertical-align: 0;
+  }
+}
+
+.categoryName {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.categoryCount {
+  color: rgba(255, 255, 255, 0.42);
+  font-weight: 400;
+  flex-shrink: 0;
+}
+
+.categoryContent {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  padding: 0 0 2px;
+}
+
+.routeButton {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  box-sizing: border-box;
+  /* 与分类行内图标 16px + 间距 8px 对齐到分类名左缘 */
+  padding: 8px 0 8px 24px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+  text-align: left;
+}
+
+.routeButton:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.65);
+  transform: none;
+}
+
+.routeButtonActive {
+  background: transparent;
+  color: #fff;
+  box-shadow: none;
+}
+
+.routeButtonActive:hover {
+  color: #fff;
+}
+
+.routeLabel {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.routeSubGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.routeSubGroupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 0 8px 24px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+  text-align: left;
+}
+
+.routeSubGroupHeader:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.routeSubGroupLabel {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.routeSubGroupCount {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.38);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.routeSubGroupContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.routeButtonNested {
+  padding-left: 40px;
+}
+
+.routeArrow {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 11px;
+}
+
+.previewStage {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+  background: #181818;
+}
+
+.previewStageDesktop {
+  overflow-x: auto;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+/** UI 组件库 1440×900 固定预览框：在工作台可视区垂直居中 */
+.previewStageUiComponentDesktop {
+  overflow-x: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.previewColumnDesktop {
+  justify-content: flex-start;
+  min-width: min-content;
+}
+
+.previewColumnUiComponentDesktop {
+  justify-content: center;
+  min-width: min-content;
+  flex: 0 0 auto;
+}
+
+.previewHeader {
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.previewHeaderLabel {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.previewColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: min-content;
+  gap: 12px;
+  padding: 24px 0 40px;
+  box-sizing: border-box;
+}
+
+.mobileCanvas {
+  width: 100%;
+  min-height: min-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0 40px;
+  box-sizing: border-box;
+}
+
+.previewScaler {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.previewScalerInner {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.deviceContent {
+  min-height: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+.deviceContentDesktopAllowScroll {
+  flex: 0 0 auto;
+  min-height: auto;
+  height: auto;
+  overflow: visible;
+
+  > * {
+    flex: 0 0 auto;
+    min-height: auto;
+  }
+}
+
+.deviceContentWithSafeTop {
+  box-sizing: border-box;
+  padding-top: var(--safe-area-inset-top, 0);
+}
+
+/* 桌面端长页：预览框不滚动，由页面内 canvas 承担滚动（对齐 calendar-main allowScroll:false） */
+.deviceContentDesktopInternalScroll {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  max-height: 100%;
+  overflow: hidden;
+
+  > * {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.controlBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.controlHeader {
+  display: flex;
+  align-items: center;
+  min-height: 18px;
+}
+
+.controlTitle {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.mobilePreviewLink {
+  display: block;
+  margin-top: 8px;
+  color: #7eb8ff;
+  font-size: 12px;
+  line-height: 1.4;
+  word-break: break-all;
+  text-decoration: underline;
+}
+
+.controlHint {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.controlSelect {
+  width: 100%;
+}
+
+@media (max-width: 1200px) {
+  .workbench {
+    overflow-y: auto;
+  }
+
+  .shell {
+    min-height: auto;
+    padding: 16px;
+    padding-left: 0;
+    padding-right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .previewStage {
+    min-height: auto;
+    order: -1;
+    align-items: flex-start;
+  }
+
+  .previewColumn,
+  .mobileCanvas {
+    width: 100%;
+    min-height: 0;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    max-height: min(72vh, 640px);
+    border-right: none;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+}
+
+/**
+ * 手机 / 窄屏浏览器打开工作台：仅全屏预览区，真机安全区由 env(safe-area-inset-*)
+ */
+.workbenchMobileViewport {
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  background: var(--background);
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
+.shellMobileViewport {
+  padding: 0 !important;
+  gap: 0 !important;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebarMobileHidden {
+  display: none !important;
+}
+
+.previewStageMobileViewport {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  border-radius: 0;
+  background: var(--background);
+  align-items: stretch;
+  justify-content: flex-start;
+  overflow: visible;
+}
+
+.previewHeaderMobileHidden {
+  display: none;
+}
+
+.previewColumnMobileViewport {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+.mobileCanvasMobileViewport {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+/* 手机全屏工作台：低调入口，点击打开与桌面一致的侧栏（Drawer） */
+.mobileWorkbenchNavFab {
+  position: fixed;
+  z-index: 10040;
+  left: calc(8px + env(safe-area-inset-left, 0px));
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: #000;
+  color: #fff;
+  transition: background 0.18s ease, opacity 0.18s ease, transform 0.12s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  -webkit-tap-highlight-color: transparent;
+
+  :global(.anticon) {
+    color: #fff;
+  }
+}
+
+.mobileWorkbenchNavFab:active {
+  background: #1a1a1a;
+  opacity: 0.96;
+}
+
+.mobileWorkbenchDrawerTitle {
+  color: #f5f5f5;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.mobileWorkbenchDrawerRoot {
+  :global(.h5-omni-drawer-close) {
+    color: rgba(255, 255, 255, 0.75) !important;
+  }
+}
+
+.mobileWorkbenchDrawerInner {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  height: 100%;
+}
+
+.mobileWorkbenchDrawerInner > *:nth-child(1),
+.mobileWorkbenchDrawerInner > *:nth-child(3) {
+  flex-shrink: 0;
+}
+
+.mobileWorkbenchDrawerInner > *:nth-child(2) {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}

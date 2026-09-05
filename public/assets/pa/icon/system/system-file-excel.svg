@@ -1,0 +1,23 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_n_1166_4103)">
+<path d="M3.63142 3.64865L15.1393 2.00466C15.3896 1.96891 15.6214 2.1428 15.6572 2.39306C15.6602 2.4145 15.6618 2.43613 15.6618 2.45779V21.5423C15.6618 21.795 15.4568 22 15.2041 22C15.1824 22 15.1608 21.9984 15.1393 21.9953L3.63142 20.3514C3.18042 20.2869 2.84543 19.9007 2.84543 19.4452V4.5549C2.84543 4.09933 3.18042 3.71308 3.63142 3.64865ZM16.5772 3.76093H20.239C20.7447 3.76093 21.1545 4.1708 21.1545 4.67638V19.3237C21.1545 19.8293 20.7447 20.2391 20.239 20.2391H16.5772V3.76093ZM10.3521 12L12.9154 8.3382H10.7183L9.2536 10.4307L7.78887 8.3382H5.59179L8.15506 12L5.59179 15.6619H7.78887L9.2536 13.5694L10.7183 15.6619H12.9154L10.3521 12Z" fill="currentColor"/>
+</g>
+<defs>
+<filter id="filter0_n_1166_4103" x="2.84543" y="2" width="18.3091" height="20" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.9236084222793579 1.9236084222793579" stitchTiles="stitch" numOctaves="3" result="noise" seed="5386" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(0, 0, 0, 0.13)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_1166_4103">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+</defs>
+</svg>

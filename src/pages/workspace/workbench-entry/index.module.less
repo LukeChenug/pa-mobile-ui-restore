@@ -1,0 +1,247 @@
+.page {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  color: var(--text-primary);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #e8e8e8 0%, #c8c8c8 100%);
+}
+
+.backdropDim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.51);
+}
+
+.sidebar {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 318px;
+  min-height: 100%;
+  padding-top: 46px;
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+  background: var(--container-primary);
+}
+
+.brandRow {
+  position: relative;
+  width: 75px;
+  height: 20px;
+  margin: 0 0 26px 20px;
+  flex-shrink: 0;
+}
+
+.brandMark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.brandText {
+  position: absolute;
+  left: 25px;
+  top: 3px;
+  display: block;
+  width: 50px;
+  height: 15px;
+}
+
+.newChatBtn {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 278px;
+  height: 44px;
+  margin: 0 0 20px 20px;
+  padding: 9px 16px 7px;
+  border: none;
+  border-radius: 10px;
+  background: var(--icon-primary);
+  color: var(--text-inverse);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.newChatIcon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.newChatLabel {
+  color: var(--text-inverse);
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0 0 20px;
+  flex-shrink: 0;
+}
+
+.navRow {
+  position: relative;
+  display: block;
+  width: 278px;
+  height: 18px;
+  margin-left: 20px;
+  padding: 0 0 0 3px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.navLabel {
+  color: var(--text-primary);
+}
+
+.navChevron {
+  position: absolute;
+  left: 261px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.divider {
+  width: 278px;
+  height: 1px;
+  margin: 0 0 15px 20px;
+  background: var(--container-bs-default);
+  flex-shrink: 0;
+}
+
+.historyScroll {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 20px;
+}
+
+.historySection {
+  width: 280px;
+  margin-left: 23px;
+}
+
+.historySectionToday {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.historySectionYesterday {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.historySectionDate {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 66px;
+}
+
+.sectionTitle {
+  margin: 0;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.todayBlock {
+  position: relative;
+  width: 280px;
+  min-height: 84px;
+}
+
+.todayRows {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  max-width: 280px;
+}
+
+.todayDocRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.historyDocIconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 13px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.historyDocIcon {
+  display: block;
+  width: 12px;
+  height: 13px;
+  transform: scaleY(-1) rotate(180deg);
+}
+
+.historyText {
+  margin: 0;
+  line-height: 1.3;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.todayStatusLoading {
+  position: absolute;
+  top: 4px;
+  left: 259px;
+  display: block;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+
+.todayStatusDot {
+  position: absolute;
+  top: 40px;
+  left: 262px;
+  display: block;
+  width: 5px;
+  height: 5px;
+}
+
+.todayStatusStop {
+  position: absolute;
+  top: 70px;
+  left: 259px;
+  display: block;
+  width: 10px;
+  height: 10px;
+}
+
+.historyList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}

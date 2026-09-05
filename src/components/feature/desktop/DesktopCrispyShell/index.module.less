@@ -1,0 +1,93 @@
+/* Crispy PC 三栏壳 · 左侧图标导航 + 白色画布（对齐 calendar-main 关键帧） */
+
+.shell {
+  --desktop-rail-width: 56px;
+
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  display: flex;
+  box-sizing: border-box;
+  background: var(--background);
+  padding-bottom: var(--safe-area-inset-bottom, 0);
+  overflow: clip;
+}
+
+.rail {
+  width: var(--desktop-rail-width);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 0 20px;
+  box-sizing: border-box;
+}
+
+.railLogo {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.railNav {
+  margin-top: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xs);
+}
+
+.railIconWrap {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+
+.railIconWrapActive {
+  background: var(--container-primary);
+}
+
+.railIcon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.railAvatar {
+  margin-top: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: block;
+}
+
+.canvas {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  margin: 6px 6px 6px 0;
+  background: var(--container-primary);
+  border-radius: var(--radius-comp0);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: clip;
+}
+
+.canvasPadded {
+  padding: 20px 50px 20px 57px;
+}
+
+.canvasScrollable {
+  overflow-y: auto;
+  overflow-x: clip;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

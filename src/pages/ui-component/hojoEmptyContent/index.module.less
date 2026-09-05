@@ -1,0 +1,47 @@
+.container {
+  padding: var(--space-elements-l);
+  background: var(--container-primary);
+  min-height: 100vh;
+}
+
+.section {
+  margin-bottom: var(--space-elements-xl);
+
+  h2 {
+    margin-bottom: var(--space-elements-xs);
+    color: var(--text-title);
+  }
+}
+
+.description {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-elements-m);
+}
+
+.demoCard {
+  composes: previewCard from '../_shared/ui-component-doc.module.less';
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-l);
+}
+
+.demoItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-s);
+  width: 100%;
+
+  /* 只给说明行上色，勿命中 CustomEmptyContent 内标题 span */
+  & > span {
+    color: var(--text-secondary);
+  }
+}
+
+.emptyWrap {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  background: var(--container-primary);
+  border-radius: var(--radius-comp0);
+  border: 1px dashed var(--text-secondary);
+}

@@ -1,0 +1,145 @@
+/* Figma 1864:4738 — 记忆设置 */
+
+.pageRoot {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text-primary);
+  overflow-x: clip;
+  overflow-y: hidden;
+  box-sizing: border-box;
+}
+
+.pageStickyHeader {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  flex-shrink: 0;
+  background: var(--background);
+}
+
+.scrollContent {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.contentInset {
+  margin-left: var(--space-elements-l);
+  margin-right: var(--space-elements-l);
+  padding-top: 10px;
+  padding-bottom: calc(var(--safe-area-inset-bottom, 0px) + var(--space-elements-xl));
+  box-sizing: border-box;
+}
+
+.featureSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-m);
+}
+
+.featureHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-m);
+}
+
+.featureText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xs);
+}
+
+.featureTitleRow {
+  display: flex;
+  align-items: center;
+  column-gap: var(--space-elements-xxs);
+}
+
+.featureTitle {
+  color: var(--text-primary);
+}
+
+.featureDesc {
+  margin: 0;
+  max-width: 240px;
+  color: var(--text-secondary);
+}
+
+.infoIcon {
+  flex-shrink: 0;
+  display: block;
+  opacity: 0.5;
+  color: var(--text-secondary);
+}
+
+.channelCard {
+  border-radius: var(--radius-comp1, 10px);
+  background: var(--container-secondary);
+  padding: var(--space-elements-m);
+  box-sizing: border-box;
+}
+
+.linkSection {
+  margin-top: calc(var(--space-elements-xl) + var(--space-elements-xs) - var(--space-elements-l));
+}
+
+.linkRow {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.deleteCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-s);
+  width: 100%;
+  margin-top: var(--space-elements-l);
+  padding: var(--space-elements-m) var(--space-elements-l);
+  border: none;
+  border-radius: var(--radius-chat, 16px);
+  background: var(--container-secondary);
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-info-default);
+    outline-offset: 2px;
+  }
+}
+
+.deleteMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xxs);
+}
+
+.deleteTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.deleteDesc {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.deleteChevron {
+  flex-shrink: 0;
+  display: block;
+  color: var(--text-secondary);
+}

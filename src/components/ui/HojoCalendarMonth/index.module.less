@@ -1,0 +1,409 @@
+.root {
+  --hojo-calendar-cell-gap: var(--space-elements-xxs);
+  --hojo-calendar-row-gap: var(--space-elements-xxxs);
+  --hojo-calendar-day-hit-size: calc(var(--space-elements-m) + var(--space-elements-l));
+  --hojo-calendar-day-mark-size: calc(var(--space-elements-m) * 2);
+  --hojo-calendar-weekday-height: calc(var(--space-elements-xs) + var(--space-elements-l));
+  --hojo-calendar-nav-size: calc(var(--space-elements-xs) + var(--space-elements-l));
+  --hojo-calendar-nav-icon-size: calc(var(--space-elements-xs) + var(--space-elements-xxs));
+  --hojo-calendar-title-offset: var(--space-elements-xxxs);
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-elements-m);
+}
+
+.title {
+  padding: 0 0 0 var(--hojo-calendar-title-offset);
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-xxs);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.title:disabled {
+  cursor: default;
+}
+
+.titleInteractive {
+  cursor: pointer;
+}
+
+.titleIcon {
+  font-size: var(--hojo-calendar-nav-icon-size);
+  color: var(--text-secondary);
+  transition: transform 0.15s ease;
+}
+
+.titleIconOpen {
+  transform: rotate(90deg);
+}
+
+.yearMonthPicker {
+  margin-bottom: var(--space-elements-s);
+  padding: 0;
+  background: transparent;
+  animation: pickerExpand 0.28s cubic-bezier(0.4, 0, 0.2, 1) both;
+  transform-origin: top center;
+
+  :global {
+    [class~='adm-picker-view'] {
+      --item-height: var(--hojo-calendar-weekday-height);
+      --height: calc(var(--item-height) * 7);
+      background: transparent;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        #000 25%,
+        #000 75%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        #000 25%,
+        #000 75%,
+        transparent 100%
+      );
+    }
+
+    [class~='adm-picker-view-column'],
+    [class~='adm-picker-view-columns'],
+    [class~='adm-picker-view-column-wheel'] {
+      background: transparent;
+    }
+
+    [class~='adm-picker-view-column-item'] {
+      color: var(--text-secondary);
+      background: transparent;
+    }
+
+    [class~='adm-picker-view-column-item-active'] {
+      color: var(--text-primary);
+    }
+
+    [class~='adm-picker-view-mask'],
+    [class~='adm-picker-view-mask-top'],
+    [class~='adm-picker-view-mask-bottom'] {
+      background: transparent;
+      background-image: none;
+    }
+
+    [class~='adm-picker-view-mask-middle'] {
+      border: none;
+      border-radius: var(--radius-comp0);
+      background: var(--container-secondary);
+    }
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xxxs);
+  color: var(--text-secondary);
+}
+
+.navHidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.navButton {
+  position: relative;
+  width: var(--hojo-calendar-nav-size);
+  height: var(--hojo-calendar-nav-size);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-comp0);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.15s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--hojo-calendar-nav-size);
+    height: var(--hojo-calendar-nav-size);
+    transform: translate(-50%, -50%);
+    border-radius: var(--radius-comp0);
+    background: transparent;
+    opacity: 0;
+    pointer-events: none;
+    transition: background 0.15s ease, opacity 0.15s ease;
+  }
+
+  &:hover:not(:disabled)::before {
+    background: var(--container-secondary);
+    opacity: 1;
+  }
+
+  &:active:not(:disabled)::before {
+    transform: translate(-50%, -50%) scale(0.88);
+    transition: background 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+  }
+
+  &:disabled {
+    color: var(--text-primary-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.navIcon {
+  position: relative;
+  z-index: 1;
+  font-size: var(--hojo-calendar-nav-icon-size);
+}
+
+.navButtonToday {
+  animation: navTodayReveal 0.18s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.weekdayRow,
+.weekRow {
+  position: relative;
+  display: flex;
+  gap: var(--hojo-calendar-cell-gap);
+}
+
+.gridReveal {
+  animation: pickerExpand 0.28s cubic-bezier(0.4, 0, 0.2, 1) both;
+  transform-origin: top center;
+}
+
+.weekday {
+  flex: 1 0 0;
+  min-width: 0;
+  height: var(--hojo-calendar-weekday-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+.grid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hojo-calendar-row-gap);
+}
+
+.gridSlideNext {
+  animation: gridSlideNext 0.26s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.gridSlidePrev {
+  animation: gridSlidePrev 0.26s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.highlightSelectedWeek .weekHighlightBar {
+  --hojo-week-row-height: var(--hojo-calendar-day-hit-size);
+  --hojo-week-bar-height: calc(var(--hojo-calendar-day-mark-size) + (var(--space-elements-xxxs) * 2));
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--hojo-week-bar-height);
+  /* 行高 + 行间距，乘以周索引；再加上行内垂直居中偏移 */
+  transform: translateY(
+    calc(
+      (var(--hojo-week-row-height) + var(--hojo-calendar-row-gap)) * var(--hojo-week-index)
+      + (var(--hojo-week-row-height) - var(--hojo-week-bar-height)) / 2
+    )
+  );
+  border-radius: var(--radius-comp0);
+  background: var(--container-secondary);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dayCell {
+  position: relative;
+  z-index: 1;
+  flex: 1 0 0;
+  min-width: 0;
+  height: var(--hojo-calendar-day-hit-size);
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  border-radius: var(--radius-comp0);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.15s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--hojo-calendar-day-mark-size);
+    height: var(--hojo-calendar-day-mark-size);
+    transform: translate(-50%, -50%);
+    border-radius: var(--radius-comp0);
+    background: transparent;
+    opacity: 0;
+    pointer-events: none;
+    transition: background 0.15s ease, opacity 0.15s ease;
+  }
+
+  &:hover::before {
+    background: var(--container-secondary);
+    opacity: 1;
+  }
+
+  &:active::before {
+    transform: translate(-50%, -50%) scale(0.88);
+    transition: background 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+  }
+}
+
+.dayText {
+  position: relative;
+  z-index: 1;
+  width: var(--hojo-calendar-day-mark-size);
+  height: var(--hojo-calendar-day-mark-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-family: var(--font-montserrat-name), 'Montserrat', sans-serif;
+  color: currentColor;
+}
+
+.dayCellToday {
+  color: var(--text-primary);
+}
+
+.dayCellToday::before,
+.dayCellToday:hover::before {
+  background: transparent;
+  border: var(--border-width-default) solid var(--text-primary);
+  opacity: 1;
+}
+
+.dayCellSelected {
+  color: var(--text-inverse);
+}
+
+.dayCellSelected::before,
+.dayCellSelected:hover::before {
+  background: var(--container-bp-default);
+  border: none;
+  opacity: 1;
+}
+
+.dayCellOutside {
+  color: var(--text-secondary);
+}
+
+.dayCellOutside.dayCellSelected {
+  color: var(--text-inverse);
+}
+
+.dayCellDisabled {
+  color: var(--text-secondary);
+  cursor: not-allowed;
+
+  .dayText {
+    text-decoration-line: line-through;
+    text-decoration-thickness: var(--border-width-default);
+    text-decoration-color: var(--text-secondary);
+  }
+
+  &:hover::before {
+    opacity: 0;
+  }
+}
+
+.dayCellHidden {
+  flex: 1 0 0;
+  min-width: 0;
+  height: var(--hojo-calendar-day-hit-size);
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titleIcon,
+  .navButton,
+  .navButton::before,
+  .navButtonToday,
+  .dayCell,
+  .dayCell::before,
+  .yearMonthPicker,
+  .gridReveal,
+  .gridSlideNext,
+  .gridSlidePrev,
+  .navButtonToday,
+  .weekHighlightBar {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@keyframes navTodayReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pickerExpand {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scaleY(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes gridSlideNext {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes gridSlidePrev {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+

@@ -1,0 +1,124 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://internal/iconrc.schema.json",
+  "title": "icon-sync Project Configuration",
+  "description": "Per-project configuration for the icon-sync Claude Code Skill. Drop at project root as .iconrc.json.",
+  "type": "object",
+  "required": ["figma", "categories"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Pointer back to this schema for IDE autocomplete."
+    },
+    "figma": {
+      "type": "object",
+      "description": "Figma source — which file to pull from and how to authenticate.",
+      "required": ["fileKey", "tokenEnv"],
+      "additionalProperties": false,
+      "properties": {
+        "fileKey": {
+          "type": "string",
+          "description": "Figma file key. From URL like figma.com/design/<fileKey>/<name>.",
+          "minLength": 8
+        },
+        "tokenEnv": {
+          "type": "string",
+          "description": "Name of the environment variable that holds the Figma Personal Access Token. NEVER store the token itself here.",
+          "pattern": "^[A-Z][A-Z0-9_]*$",
+          "examples": ["FIGMA_TOKEN"]
+        },
+        "boardNodeId": {
+          "type": "string",
+          "description": "Optional. Node ID of the showcase Board containing icon instances. If omitted, full-sync mode requires the user to specify a parent node interactively.",
+          "pattern": "^\\d+[:-]\\d+$"
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "description": "Resource categories to sync. Each category maps to one Figma section + one project output directory + optionally one registry file.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "prefix", "out", "format"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Category identifier — used as the --category arg value. Recommended: system / business / logo.",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "prefix": {
+            "type": "string",
+            "description": "Required filename prefix for icons in this category (e.g. 'system-', 'business-', 'business-logo-').",
+            "pattern": "^[a-z][a-z0-9-]*-$"
+          },
+          "out": {
+            "type": "string",
+            "description": "Output directory (project-relative) where exported icon files are written.",
+            "examples": ["public/assets/pa/icon/system"]
+          },
+          "registry": {
+            "type": ["string", "null"],
+            "description": "Project-relative path to the .tsx registry file. Set null to skip registry updates (logo PNGs typically don't need a registry)."
+          },
+          "registryArrayName": {
+            "type": "string",
+            "description": "The exported array name inside the registry file (e.g. 'PA_SYSTEM_ICON_LIBRARY_ENTRIES'). Required when 'registry' is set.",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["svg", "png"],
+            "description": "Export format. 'svg' for vector icons, 'png' for raster logos."
+          },
+          "scale": {
+            "type": "number",
+            "description": "Export scale factor. Only meaningful when format=png. Default: 2 (for retina).",
+            "minimum": 1,
+            "maximum": 4,
+            "default": 2
+          },
+          "allowColor": {
+            "type": "boolean",
+            "description": "Whether downstream consumers may pass a `color` prop to the wrapper component. true = monochrome icons (system); false = preserves original colors/gradients (business).",
+            "default": true
+          },
+          "postProcess": {
+            "type": "array",
+            "description": "Optional list of post-processing steps applied to each exported file in order.",
+            "items": {
+              "type": "string",
+              "enum": ["unify-noise-filter"]
+            },
+            "uniqueItems": true
+          },
+          "componentNamePrefix": {
+            "type": "string",
+            "description": "PascalCase prefix used when generating the registry entry `id` field. Default: 'PaIcon' for general categories, can be 'PaBizIcon' for business. Will be combined with the icon's CamelCase name.",
+            "pattern": "^[A-Z][A-Za-z0-9]*$",
+            "default": "PaIcon"
+          }
+        }
+      }
+    },
+    "wrapper": {
+      "type": "object",
+      "description": "The React component used to render SVG icons at runtime. Documented here so onboarding docs / generated snippets stay consistent.",
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "type": "string",
+          "description": "Component name. Default: 'HojoRemoteSvgIcon'.",
+          "examples": ["HojoRemoteSvgIcon"]
+        },
+        "importPath": {
+          "type": "string",
+          "description": "Import specifier for the wrapper component.",
+          "examples": ["@/components/ui/HojoRemoteSvgIcon"]
+        }
+      }
+    }
+  }
+}

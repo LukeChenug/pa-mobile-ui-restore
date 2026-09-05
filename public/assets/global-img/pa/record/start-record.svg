@@ -1,0 +1,29 @@
+<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_n_3094_7117)">
+<path d="M10.6387 9.12031C10.6387 6.60202 12.6801 4.56055 15.1984 4.56055C17.7167 4.56055 19.7582 6.60202 19.7582 9.12031V16.7199C19.7582 19.2382 17.7167 21.2797 15.1984 21.2797C12.6801 21.2797 10.6387 19.2382 10.6387 16.7199V9.12031Z" fill="url(#paint0_linear_3094_7117)"/>
+</g>
+<path d="M7.59961 16.7188C7.59961 20.9159 11.0021 24.3184 15.1992 24.3184C19.3964 24.3184 22.7988 20.9159 22.7988 16.7188" stroke="#2B2D28" stroke-width="1.51992"/>
+<path d="M9 7.82318C9 7.4481 9.39765 7.20657 9.73049 7.37948L15.2219 10.2322C15.5656 10.4107 15.5846 10.8953 15.2559 11.1002L9.7645 14.5234C9.43146 14.731 9 14.4916 9 14.0991V7.82318Z" fill="#2B2D28"/>
+<defs>
+<filter id="filter0_n_3094_7117" x="10.6387" y="4.56055" width="9.11914" height="16.7191" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="3.3836309909820557 3.3836309909820557" stitchTiles="stitch" numOctaves="3" result="noise" seed="5386" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(0, 0, 0, 0.13)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_3094_7117">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_3094_7117" x1="10.9644" y1="21.2797" x2="20.4163" y2="20.993" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CFB258"/>
+<stop offset="1" stop-color="#FFF1C7"/>
+</linearGradient>
+</defs>
+</svg>

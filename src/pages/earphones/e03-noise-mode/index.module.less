@@ -1,0 +1,99 @@
+/* e03 降噪模式 — HTML 转页面；状态栏由 MobilePreview 承接 */
+
+@project-font-stack: var(--font-montserrat-name), var(--font-notosanssc-name), 'Montserrat', 'Noto Sans SC', sans-serif;
+
+.root {
+  width: 100%;
+  max-width: 402px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  flex: 1 1 auto !important;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background);
+  border: 1px solid var(--border-weak-default);
+  position: relative;
+  box-shadow: 0 20px 40px rgba(43, 45, 40, 0.12);
+  font-family: @project-font-stack;
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+  }
+
+  :global(#hojo-header) {
+    flex-shrink: 0;
+  }
+}
+
+.body {
+  padding: var(--space-elements-xs) var(--space-card-padding-left-right-s) var(--space-elements-xl);
+  display: flex;
+  flex-direction: column;
+}
+
+.noiseList {
+  background-color: transparent;
+}
+
+.noiseItem {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: var(--space-elements-l) 0;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-s);
+  border-bottom: 0.5px solid var(--divider-list);
+  cursor: pointer;
+  font-family: inherit;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:active {
+    opacity: 0.86;
+  }
+}
+
+.noiseItemMain {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-xxs);
+}
+
+.noiseItemTitle {
+  color: var(--text-title);
+}
+
+.noiseItemCheck {
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  flex-shrink: 0;
+  display: block;
+  background-color: var(--text-bt-default);
+  mask-image: var(--noise-check-mask-url);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-image: var(--noise-check-mask-url);
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  opacity: 0;
+}
+
+.noiseItemSelected .noiseItemCheck {
+  opacity: 1;
+}

@@ -1,0 +1,41 @@
+.container {
+  position: relative;
+  width: 100%;
+  height: 874px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(153deg, #fcfcfc 3%, #f1f1f1 51%);
+}
+
+.loadingButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.dotsContainer {
+  display: flex;
+  align-items: center;
+}
+
+.dot {
+  border-radius: 50%;
+  background: white;
+  animation: bounceDot 1.2s ease-in-out infinite;
+}
+
+@keyframes bounceDot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}

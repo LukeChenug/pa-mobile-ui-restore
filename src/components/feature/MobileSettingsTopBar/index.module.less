@@ -1,0 +1,52 @@
+.topBar {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 50px;
+  padding: 13px var(--space-elements-l);
+  padding-top: calc(13px + var(--safe-area-inset-top));
+  background: var(--background);
+}
+
+.backBtn {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius-comp0);
+}
+
+.backIcon {
+  display: block;
+  width: var(--size-icon-m);
+  height: var(--size-icon-m);
+  flex-shrink: 0;
+  pointer-events: none;
+  color: var(--text-primary);
+}
+
+.titleWrap {
+  position: absolute;
+  inset: 0;
+  top: var(--safe-area-inset-top);
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.title {
+  color: var(--text-primary);
+  text-align: center;
+}

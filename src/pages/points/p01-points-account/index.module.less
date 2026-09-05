@@ -1,0 +1,199 @@
+.page {
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  background: var(--background);
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  padding: var(--space-elements-m) var(--space-elements-l) var(--space-elements-l);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-l);
+}
+
+.rulesLink {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  font: inherit;
+}
+
+.accountCard {
+  border-color: var(--border-weak-default);
+  background: var(--container-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.pointsOverview {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: var(--space-elements-m);
+}
+
+.pointsDivider {
+  width: 1px;
+  background-color: var(--divider-list);
+}
+
+.pointsBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-element-xxs);
+}
+
+.pointsLabel {
+  color: var(--text-secondary);
+}
+
+.pointsValueWrap {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: var(--space-elements-xxs);
+}
+
+.pointsValue {
+  color: var(--text-bt-default);
+}
+
+.pointsValueDark {
+  color: var(--text-primary);
+}
+
+.pointsUnit {
+  color: var(--text-secondary);
+  line-height: 1.4;
+  transform: translateY(-3px);
+}
+
+.expireTip {
+  width: 100%;
+  border-radius: var(--radius-comp0);
+  background-color: var(--container-bt-weak-default);
+  display: flex;
+  align-items: flex-start;
+  padding: 9px var(--space-elements-s);
+  gap: var(--space-elements-xs);
+  margin-top: var(--space-elements-m);
+
+  > span {
+    flex: 1;
+    min-width: 0;
+    color: var(--text-primary);
+  }
+}
+
+.expireTipIcon {
+  flex-shrink: 0;
+  display: block;
+  color: var(--icon-primary);
+}
+
+.recordCard {
+  border-color: var(--border-weak-default);
+  background: var(--container-primary);
+  padding-top: 0;
+  padding-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.recordTabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-l);
+  border-bottom: 0.5px solid var(--divider-list);
+  padding-top: var(--space-card-padding-updown-s);
+  padding-bottom: var(--space-elements-m);
+}
+
+.tabItem {
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  font: inherit;
+}
+
+.tabItemActive {
+  color: var(--text-primary);
+}
+
+.recordList {
+  display: flex;
+  flex-direction: column;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.recordItem {
+  padding: var(--space-elements-m) 0;
+  border-bottom: 0.5px solid var(--divider-list);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-element-xxs);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.recordMain {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-elements-s);
+}
+
+.recordTitle {
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.recordChange {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--text-bt-default);
+  white-space: nowrap;
+}
+
+.coinIcon {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  display: block;
+  flex-shrink: 0;
+}
+
+.recordSub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-s);
+}
+
+.recordTime {
+  color: var(--text-secondary);
+}
+
+.recordBalance {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}

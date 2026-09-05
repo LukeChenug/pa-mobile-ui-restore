@@ -1,0 +1,104 @@
+.container {
+  padding: var(--space-elements-l);
+  background: var(--container-primary);
+  min-height: 100vh;
+}
+
+.section {
+  margin-bottom: var(--space-elements-xl);
+
+  h2 {
+    margin-bottom: var(--space-elements-xs);
+    color: var(--text-title);
+  }
+}
+
+.description {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-elements-m);
+}
+
+.demoCard {
+  composes: previewCard from '../_shared/ui-component-doc.module.less';
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-l);
+}
+
+.demoItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-elements-s);
+  width: 100%;
+
+  span {
+    color: var(--text-secondary);
+  }
+}
+
+.codeBlock {
+  margin-top: var(--space-elements-l);
+  padding: var(--space-elements-m);
+  background: var(--container-secondary);
+  border-radius: var(--radius-comp0);
+  overflow-x: auto;
+
+  pre {
+    margin: 0;
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+}
+
+.inlineCode {
+  padding: 0 var(--space-elements-xxs);
+  border-radius: var(--radius-comp2);
+  background: var(--container-secondary);
+  font-size: 0.92em;
+}
+
+.dialogCustomBody {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  /* 摘要 ↔ 按钮 20px（与全局 .dialog .adm-dialog-content margin-bottom 分工：此处管文案到按钮，margin-bottom 管按钮到底） */
+  gap: 20px;
+}
+
+.dialogCustomDesc {
+  margin: 0;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.dialogCustomActions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  /* 垂直间距只由 .dialogCustomBody gap 承担，避免与摘要之间超过 20px */
+  padding: 0;
+}
+
+.dialogActionBtn {
+  width: 125px;
+  flex-shrink: 0;
+}
+
+/* 单按钮：通栏，左右与正文对齐（.adm-dialog-content 已 padding 0 20px，即距弹窗边 20px） */
+.dialogCustomActionsSingle {
+  flex-direction: column;
+  align-items: stretch;
+  align-self: stretch;
+}
+
+.dialogActionBtnFull {
+  width: 100%;
+  max-width: 100%;
+  flex-shrink: 0;
+}

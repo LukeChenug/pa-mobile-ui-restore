@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>点数账户</title>
+  <!-- 设计规范：guideline/hojo-oversea-style-guide.html -->
+  <!-- 非工作台预览：项目根目录 npm run preview:html:points → http://127.0.0.1:8910/src/pages/points/p01-点数账户.html -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&family=Montserrat:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    p, h1, h2, h3 {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: 0;
+      background: transparent;
+    }
+
+    :root {
+      --iconPrimary: #2B2D28;
+      --textPrimary: #2B2D28;
+      --textPrimaryDisabled: #2B2D284D;
+      --textTitle: #2B2D28;
+      --textSecondary: #2B2D2880;
+      --textBrand: #A68212;
+      --textInverse: #FFFFFF;
+      --containerPrimary: #FFFFFF;
+      --containerSecondary: #2B2D280D;
+      --containerBtWeakDefault: #EDECE1;
+      --background: #F4F4F4;
+      --borderWeakDefault: #2B2D281A;
+      --dividerList: #2B2D281A;
+      --radiusCard: 16px;
+      --radiusComp0: 8px;
+      --radiusComp1: 10px;
+      --spaceElementsMin: 0px;
+      --spaceElementXxs: 4px;
+      --spaceElementsXs: 8px;
+      --spaceElementsS: 12px;
+      --spaceElementsM: 16px;
+      --spaceElementsL: 20px;
+      --spaceElementsXl: 24px;
+      --spaceCardPaddingUpdownS: 20px;
+      --spaceCardPaddingLeftRightS: 20px;
+      --sizeIconXs: 16px;
+      --sizeIconM: 24px;
+      --sizeAvatarS: 44px;
+    }
+
+    .cnHeadlineXsStrong { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMsStrong { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    .cnHeadlineMs { font-size: 16px; font-weight: 400; line-height: 1.3; }
+    .cnAiHeadlineXsStrong { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; line-height: 1.3; letter-spacing: -0.03em; }
+    .cnAiDisplayMsStrong { font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; }
+    .cnDisplayXsStrong { font-size: 38px; font-weight: 600; line-height: 1.1; }
+    .cnDisplayMsStrong { font-size: 28px; font-weight: 600; line-height: 1.2; }
+    .cnBodyS { font-size: 12px; font-weight: 400; line-height: 1.3; }
+    .cnBodyM { font-size: 14px; font-weight: 400; line-height: 1.6; }
+
+    html, body {
+      width: 100vw;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: var(--spaceElementsL) 0;
+      background-color: var(--background);
+      font-family: 'Montserrat', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--textPrimary);
+    }
+
+    .page-shell {
+      width: 402px;
+      min-height: 874px;
+      max-height: 874px;
+      background-color: var(--background);
+      border: 1px solid var(--borderWeakDefault);
+      box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .floating-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      flex-shrink: 0;
+      background-color: var(--background);
+    }
+
+    .floating-header::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--sizeAvatarS) * 2);
+      background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--background) 85%, transparent) 0%,
+        color-mix(in srgb, var(--background) 60%, transparent) 70%,
+        color-mix(in srgb, var(--background) 20%, transparent) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .status-bar {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 var(--spaceElementsL);
+      color: var(--textPrimary);
+    }
+
+    .status-bar-icons {
+      display: flex;
+      gap: var(--spaceElementXxs);
+      align-items: center;
+    }
+
+    .status-signal path {
+      fill: var(--iconPrimary);
+    }
+
+    .status-battery-outline {
+      stroke: var(--iconPrimary);
+      fill: none;
+    }
+
+    .status-battery-fill {
+      fill: var(--iconPrimary);
+    }
+
+    .nav-header {
+      height: var(--sizeAvatarS);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 var(--spaceElementsL);
+    }
+
+    .nav-back-link {
+      position: absolute;
+      left: var(--spaceElementsXl);
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-back-link img {
+      width: var(--sizeIconM);
+      height: var(--sizeIconM);
+      display: block;
+    }
+
+    .nav-title {
+      color: var(--textTitle);
+    }
+
+    .nav-right-link {
+      position: absolute;
+      right: var(--spaceElementsXl);
+      color: var(--textPrimary);
+      text-decoration: none;
+    }
+
+    .page-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: var(--spaceElementsM) var(--spaceElementsL) var(--spaceElementsL);
+    }
+
+    .mobile-card {
+      border-radius: var(--radiusCard);
+      border: 1px solid var(--borderWeakDefault);
+      background-color: var(--containerPrimary);
+      padding: var(--spaceCardPaddingUpdownS) var(--spaceCardPaddingLeftRightS);
+    }
+
+    .account-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-bottom: var(--spaceElementsL);
+    }
+
+    .points-overview {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: var(--spaceElementsM);
+    }
+
+    .points-divider {
+      width: 1px;
+      background-color: var(--dividerList);
+    }
+
+    .points-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spaceElementXxs);
+    }
+
+    .points-label {
+      color: var(--textSecondary);
+    }
+
+    .points-value-wrap {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .points-value {
+      color: var(--textBrand);
+    }
+
+    .points-value-dark {
+      color: var(--textPrimary);
+    }
+
+    .points-unit {
+      color: var(--textSecondary);
+      line-height: 1.4;
+      transform: translateY(-3px);
+    }
+
+    .points-dot-matrix {
+      border: none;
+      background: transparent;
+      padding: 0;
+      margin: 0;
+      margin-top: var(--spaceElementsM);
+      /* 点阵图形化：暂不展示，恢复时将 display 改回 flex */
+      display: none;
+      flex-direction: column;
+      gap: var(--spaceElementsXs);
+    }
+
+    .points-dot-grid {
+      position: relative;
+      display: grid;
+      width: 100%;
+      grid-template-columns: repeat(24, minmax(0, 1fr));
+      grid-template-rows: repeat(5, 4px);
+      row-gap: 6px;
+      gap: 6px;
+    }
+
+    .points-dot {
+      width: 4px;
+      height: 4px;
+      justify-self: center;
+      border-radius: 50%;
+      background-color: color-mix(in srgb, var(--textPrimary) 14%, transparent);
+    }
+
+    .points-dot.available {
+      background-color: var(--textBrand);
+      opacity: 0.9;
+    }
+
+    .points-dot.used {
+      background-color: var(--textPrimaryDisabled);
+      opacity: 0.5;
+    }
+
+
+    .expire-tip {
+      width: 100%;
+      border-radius: var(--radiusComp0);
+      background-color: var(--containerBtWeakDefault);
+      display: flex;
+      align-items: flex-start;
+      padding: var(--spaceElementsS);
+      gap: var(--spaceElementsXs);
+      margin-top: var(--spaceElementsM);
+      box-sizing: border-box;
+    }
+
+    .expire-tip > span {
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .expire-tip-icon {
+      width: var(--sizeIconXs);
+      height: var(--sizeIconXs);
+      display: block;
+      flex-shrink: 0;
+      align-self: flex-start;
+      opacity: 0.7;
+      /* 与 cnBodyS 首行（12px / line-height 1.3）垂直居中对齐 */
+      margin-top: calc((12px * 1.3 - var(--sizeIconXs)) / 2);
+    }
+
+    .record-card {
+      padding-top: 0;
+      padding-bottom: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .record-tabs {
+      display: flex;
+      align-items: center;
+      gap: var(--spaceElementsL);
+      border-bottom: 0.5px solid var(--dividerList);
+      padding-top: var(--spaceCardPaddingUpdownS);
+      padding-bottom: var(--spaceElementsM);
+    }
+
+    .tab-item {
+      border: none;
+      background: none;
+      color: var(--textSecondary);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .tab-item.active {
+      color: var(--textPrimary);
+    }
+
+    .record-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .record-list[hidden] {
+      display: none;
+    }
+
+    .record-item {
+      padding: var(--spaceElementsM) 0;
+      border-bottom: 0.5px solid var(--dividerList);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .record-item:last-child {
+      border-bottom: none;
+    }
+
+    .record-main {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--spaceElementsS);
+    }
+
+    .record-title {
+      color: var(--textPrimary);
+    }
+
+    .record-change {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      color: var(--textBrand);
+      white-space: nowrap;
+    }
+
+    .coin-icon {
+      width: var(--sizeIconXs);
+      height: var(--sizeIconXs);
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .record-sub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spaceElementsS);
+    }
+
+    .record-time {
+      color: var(--textSecondary);
+    }
+
+    .record-balance {
+      color: var(--textSecondary);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="floating-header">
+      <div class="status-bar">
+        <span class="cnHeadlineXsStrong">9:41</span>
+        <div class="status-bar-icons">
+          <svg class="status-signal" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 10H3V7H1V10ZM5 10H7V5H5V10ZM9 10H11V3H9V10ZM13 10H15V1H13V10Z"/></svg>
+          <svg width="24" height="12" viewBox="0 0 24 12" aria-hidden="true">
+            <rect class="status-battery-outline" x="1" y="1" width="20" height="10" rx="2.5"></rect>
+            <rect class="status-battery-fill" x="3" y="3" width="16" height="6" rx="1"></rect>
+          </svg>
+        </div>
+      </div>
+      <div class="nav-header">
+        <a href="#" class="nav-back-link" aria-label="返回">
+          <img src="../../../public/assets/pa/icon/system/system-nav-back.svg" alt="">
+        </a>
+        <h1 class="nav-title cnHeadlineMsStrong">点数账户</h1>
+        <a class="nav-right-link cnBodyM" href="p02-点数消耗规则.html">规则</a>
+      </div>
+    </header>
+
+    <div class="page-scroll">
+      <section class="mobile-card account-card" aria-label="点数汇总">
+        <div class="points-overview">
+          <div class="points-block">
+            <span class="points-label cnBodyM">当前可用点数</span>
+            <span class="points-value-wrap">
+              <strong class="points-value cnAiDisplayMsStrong">620</strong>
+              <span class="points-unit cnBodyM">点</span>
+            </span>
+          </div>
+          <span class="points-divider" aria-hidden="true"></span>
+          <div class="points-block">
+            <span class="points-label cnBodyM">本月已使用点数</span>
+            <span class="points-value-wrap">
+              <strong class="points-value-dark cnAiDisplayMsStrong">180</strong>
+              <span class="points-unit cnBodyM">点</span>
+            </span>
+          </div>
+        </div>
+        <div class="points-dot-matrix" role="img" aria-label="点数分布图，5行24列，每列高亮点随机0到5个">
+          <div class="points-dot-grid" aria-hidden="true" id="pointsDotGrid"></div>
+        </div>
+        <div class="expire-tip" role="note" aria-label="点数过期提醒">
+          <img class="expire-tip-icon" src="../../../public/assets/pa/icon/system/system-recommend-tag.svg" alt="">
+          <span class="cnBodyS">80 点 将于 5月31日 失效！</span>
+        </div>
+      </section>
+
+      <section class="mobile-card record-card" aria-label="点数记录">
+        <div class="record-tabs" role="tablist" aria-label="记录类型">
+          <button class="tab-item active cnHeadlineMsStrong" type="button" role="tab" aria-selected="true" id="tab-usage" data-target="record-list-usage">使用记录</button>
+          <button class="tab-item cnHeadlineMs" type="button" role="tab" aria-selected="false" id="tab-gain" data-target="record-list-gain">获取记录</button>
+        </div>
+
+        <div class="record-list" id="record-list-usage">
+          <article class="record-item">
+            <div class="record-main">
+              <h2 class="record-title cnHeadlineMs">深度研究</h2>
+              <span class="record-change cnAiHeadlineXsStrong">
+                <img class="coin-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-business-point.svg" alt="">
+                -20
+              </span>
+            </div>
+            <div class="record-sub">
+              <span class="record-time cnBodyS">2026-05-24 13:00</span>
+              <span class="record-balance cnBodyS">余额 620</span>
+            </div>
+          </article>
+
+          <article class="record-item">
+            <div class="record-main">
+              <h2 class="record-title cnHeadlineMs">会议纪要</h2>
+              <span class="record-change cnAiHeadlineXsStrong">
+                <img class="coin-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-business-point.svg" alt="">
+                -8
+              </span>
+            </div>
+            <div class="record-sub">
+              <span class="record-time cnBodyS">2026-05-24 09:00</span>
+              <span class="record-balance cnBodyS">余额 640</span>
+            </div>
+          </article>
+
+          <article class="record-item">
+            <div class="record-main">
+              <h2 class="record-title cnHeadlineMs">会议纪要</h2>
+              <span class="record-change cnAiHeadlineXsStrong">
+                <img class="coin-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-business-point.svg" alt="">
+                -12
+              </span>
+            </div>
+            <div class="record-sub">
+              <span class="record-time cnBodyS">2026-05-23 09:00</span>
+              <span class="record-balance cnBodyS">余额 648</span>
+            </div>
+          </article>
+
+          <article class="record-item">
+            <div class="record-main">
+              <h2 class="record-title cnHeadlineMs">会议纪要</h2>
+              <span class="record-change cnAiHeadlineXsStrong">
+                <img class="coin-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-business-point.svg" alt="">
+                -12
+              </span>
+            </div>
+            <div class="record-sub">
+              <span class="record-time cnBodyS">2026-05-22 09:00</span>
+              <span class="record-balance cnBodyS">余额 660</span>
+            </div>
+          </article>
+
+          <article class="record-item">
+            <div class="record-main">
+              <h2 class="record-title cnHeadlineMs">深度研究</h2>
+              <span class="record-change cnAiHeadlineXsStrong">
+                <img class="coin-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-business-point.svg" alt="">
+                -10
+              </span>
+            </div>
+            <div class="record-sub">
+              <span class="record-time cnBodyS">2026-05-22 09:00</span>
+              <span class="record-balance cnBodyS">余额 670</span>
+            </div>
+          </article>
+
+          <article class="record-item">
+            <div class="record-main">
+              <h2 class="record-title cnHeadlineMs">智能问答</h2>
+              <span class="record-change cnAiHeadlineXsStrong">
+                <img class="coin-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-business-point.svg" alt="">
+                -14
+              </span>
+            </div>
+            <div class="record-sub">
+              <span class="record-time cnBodyS">2026-05-21 10:15</span>
+              <span class="record-balance cnBodyS">余额 686</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="record-list" id="record-list-gain" hidden>
+          <article class="record-item">
+            <div class="record-main">
+              <h2 class="record-title cnHeadlineMs">Pro会员月度发放</h2>
+              <span class="record-change cnAiHeadlineXsStrong">
+                <img class="coin-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-business-point.svg" alt="">
+                +800
+              </span>
+            </div>
+            <div class="record-sub">
+              <span class="record-time cnBodyS">获取时间 2026-06-01</span>
+              <span class="record-balance cnBodyS">有效期至 2026-06-31</span>
+            </div>
+          </article>
+
+          <article class="record-item">
+            <div class="record-main">
+              <h2 class="record-title cnHeadlineMs">任务奖励</h2>
+              <span class="record-change cnAiHeadlineXsStrong">
+                <img class="coin-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-business-point.svg" alt="">
+                +20
+              </span>
+            </div>
+            <div class="record-sub">
+              <span class="record-time cnBodyS">获取时间 2026-06-01</span>
+              <span class="record-balance cnBodyS">永久有效</span>
+            </div>
+          </article>
+
+          <article class="record-item">
+            <div class="record-main">
+              <h2 class="record-title cnHeadlineMs">任务奖励</h2>
+              <span class="record-change cnAiHeadlineXsStrong">
+                <img class="coin-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-business-point.svg" alt="">
+                +20
+              </span>
+            </div>
+            <div class="record-sub">
+              <span class="record-time cnBodyS">Received on Jun 1, 2026</span>
+              <span class="record-balance cnBodyS">Expires on Jun 30, 2026</span>
+            </div>
+          </article>
+
+          <article class="record-item">
+            <div class="record-main">
+              <h2 class="record-title cnHeadlineMs">Pro会员月度发放</h2>
+              <span class="record-change cnAiHeadlineXsStrong">
+                <img class="coin-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-business-point.svg" alt="">
+                +800
+              </span>
+            </div>
+            <div class="record-sub">
+              <span class="record-time cnBodyS">获取时间 2026-06-01</span>
+              <span class="record-balance cnBodyS">有效期至 2026-06-31</span>
+            </div>
+          </article>
+
+          <article class="record-item">
+            <div class="record-main">
+              <h2 class="record-title cnHeadlineMs">邀请奖励</h2>
+              <span class="record-change cnAiHeadlineXsStrong">
+                <img class="coin-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-business-point.svg" alt="">
+                +50
+              </span>
+            </div>
+            <div class="record-sub">
+              <span class="record-time cnBodyS">获取时间 2026-05-28</span>
+              <span class="record-balance cnBodyS">永久有效</span>
+            </div>
+          </article>
+
+          <article class="record-item">
+            <div class="record-main">
+              <h2 class="record-title cnHeadlineMs">签到奖励</h2>
+              <span class="record-change cnAiHeadlineXsStrong">
+                <img class="coin-icon" src="https://hojo-website-daily.oss-cn-shanghai.aliyuncs.com/hojo-design/hojo-pa/icons/icon-business-point.svg" alt="">
+                +10
+              </span>
+            </div>
+            <div class="record-sub">
+              <span class="record-time cnBodyS">获取时间 2026-05-27</span>
+              <span class="record-balance cnBodyS">有效期至 2026-06-30</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script>
+    (function renderPointsDotGrid() {
+      var rows = 5;
+      var cols = 24;
+      var grid = document.getElementById('pointsDotGrid');
+      if (!grid) return;
+
+      var matrix = Array.from({ length: rows }, function () {
+        return Array(cols).fill('used');
+      });
+
+      for (var col = 0; col < cols; col++) {
+        var highlightCount = Math.floor(Math.random() * (rows + 1));
+        var rowPool = [0, 1, 2, 3, 4];
+        for (var i = rowPool.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var temp = rowPool[i];
+          rowPool[i] = rowPool[j];
+          rowPool[j] = temp;
+        }
+        for (var k = 0; k < highlightCount; k++) {
+          matrix[rowPool[k]][col] = 'available';
+        }
+      }
+
+      var fragment = document.createDocumentFragment();
+      for (var row = 0; row < rows; row++) {
+        for (var colIndex = 0; colIndex < cols; colIndex++) {
+          var dot = document.createElement('span');
+          dot.className = 'points-dot ' + matrix[row][colIndex];
+          fragment.appendChild(dot);
+        }
+      }
+      grid.replaceChildren(fragment);
+    })();
+
+    (function bindRecordTabs() {
+      var tabUsage = document.getElementById('tab-usage');
+      var tabGain = document.getElementById('tab-gain');
+      var listUsage = document.getElementById('record-list-usage');
+      var listGain = document.getElementById('record-list-gain');
+      if (!tabUsage || !tabGain || !listUsage || !listGain) return;
+
+      function setActiveTab(activeTab, inactiveTab, activeList, inactiveList) {
+        activeTab.classList.add('active', 'cnHeadlineMsStrong');
+        activeTab.classList.remove('cnHeadlineMs');
+        activeTab.setAttribute('aria-selected', 'true');
+
+        inactiveTab.classList.remove('active', 'cnHeadlineMsStrong');
+        inactiveTab.classList.add('cnHeadlineMs');
+        inactiveTab.setAttribute('aria-selected', 'false');
+
+        activeList.hidden = false;
+        inactiveList.hidden = true;
+      }
+
+      tabUsage.addEventListener('click', function () {
+        setActiveTab(tabUsage, tabGain, listUsage, listGain);
+      });
+
+      tabGain.addEventListener('click', function () {
+        setActiveTab(tabGain, tabUsage, listGain, listUsage);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+.page {
+  width: 100%;
+  max-width: 402px;
+  margin: 0 auto;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+.mainColumn {
+  flex: 1 0 auto;
+  padding-bottom: calc(4px + var(--safe-area-inset-bottom, 0px));
+}
+
+.heroSheet {
+  background: var(--container-secondary);
+  border-radius: 0 0 20px 20px;
+  padding-bottom: 30px;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--safe-area-inset-top, 0px) + 12px) 20px 0;
+}
+
+.iconBtn {
+  width: 40px;
+  height: 40px;
+  margin: -8px;
+  border: none;
+  padding: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.icon24 {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.titleBlock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px 0;
+}
+
+.titleIcon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: block;
+  object-fit: contain;
+}
+
+.pageTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.sheetInner {
+  width: 362px;
+  max-width: calc(100% - 40px);
+  margin: 12px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.inputCard {
+  border: 1px solid var(--container-primary);
+  border-radius: var(--radius-chat, 16px);
+  padding: 16px;
+  background: var(--background);
+}
+
+/* 稿面：主内容区与语言条之间约 158px */
+.inputCardStack {
+  display: flex;
+  flex-direction: column;
+  gap: 158px;
+}
+
+.inputCardMain {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sourceText {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.inputDivider {
+  display: block;
+  width: 100%;
+  height: 2px;
+  flex-shrink: 0;
+}
+
+.resultBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.translatedText {
+  margin: 0;
+  color: var(--text-bt-default);
+}
+
+.actionRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.iconActionBtn {
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.actionIcon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.inputCardFooter {
+  display: flex;
+  align-items: center;
+}
+
+.langPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 20px;
+  background: var(--container-secondary);
+}
+
+.langPair {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.langLabel {
+  color: var(--text-primary);
+}
+
+.langChevron {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  display: block;
+  opacity: 0.5;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+.langSwapIcon {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.modeRow {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+.modeCard {
+  flex: 0 0 170px;
+  width: 170px;
+  max-width: calc(50% - 8px);
+  border: 1px solid var(--container-primary);
+  border-radius: var(--radius-chat, 16px);
+  padding: 16px;
+  background: var(--background);
+  box-sizing: border-box;
+}
+
+.modeCardInner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.modeIcon {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  max-width: 28px;
+  max-height: 28px;
+  display: block;
+  object-fit: contain;
+}
+
+.modeTexts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modeTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.modeDesc,
+.modeDescSingle {
+  margin: 0;
+  color: var(--text-primary);
+  opacity: 0.5;
+}
+
+.history {
+  margin-top: 24px;
+  padding: 0 20px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.historyTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.historyList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.historyCard {
+  border: 1px solid var(--border-weak-default);
+  border-radius: var(--radius-chat, 16px);
+  padding: 20px;
+}
+
+.historyBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.historyItemTitle {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.historyItemSummary {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.historyMeta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: 20px;
+  gap: 12px;
+}
+
+.historyDate {
+  margin: 0;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.historyTags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.tag {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 18px;
+  padding: 0 7px;
+  border-radius: 4px;
+  background: var(--container-secondary);
+  color: var(--text-secondary);
+}
+
+.keyboardStub {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 402px;
+  margin: 0 auto;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.keyboardImg {
+  display: block;
+  width: 100%;
+  height: 326px;
+  object-fit: cover;
+  object-position: 50% 100%;
+}

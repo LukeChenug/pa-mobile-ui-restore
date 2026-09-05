@@ -1,0 +1,515 @@
+.container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 402px;
+  height: 100%;
+  min-height: 100%;
+  max-height: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 24% 80%, rgba(235, 197, 84, 0.22) 0%, rgba(43, 43, 43, 0) 42%),
+    linear-gradient(95deg, #2b2b2b 0%, #2d2e30 54%, #2b2b2b 100%);
+  color: var(--text-inverse);
+}
+
+.topPanel {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  padding: 0 0 var(--space-elements-l);
+}
+
+.topNav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  padding: calc(var(--safe-area-inset-top, 0px) + 21px) var(--space-elements-l) 0;
+  box-sizing: border-box;
+}
+
+.navBack {
+  flex-shrink: 0;
+  width: var(--size-comph-xs);
+  height: var(--size-comph-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-inverse);
+  cursor: pointer;
+}
+
+.navBackIcon {
+  font-size: 18px;
+}
+
+.navTitle {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--text-inverse);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navActions {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.iconButton {
+  width: var(--size-comph-xs);
+  height: var(--size-comph-xs);
+  border: none;
+  padding: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: inherit;
+}
+
+.iconButton img {
+  width: var(--size-comph-xs);
+  height: var(--size-comph-xs);
+  display: block;
+}
+
+.moreIcon {
+  width: var(--size-comph-xs);
+  height: var(--size-comph-xs);
+  display: block;
+  color: var(--text-inverse);
+}
+
+.shareIcon {
+  width: 13.8px;
+  height: 16.2px;
+}
+
+.playerBlock {
+  margin: var(--space-elements-xl) var(--space-elements-l) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-l);
+}
+
+.waveWrap {
+  position: relative;
+  height: 58px;
+}
+
+.waveTrack {
+  width: 100%;
+  height: 37px;
+  display: block;
+}
+
+.waveProgress {
+  position: absolute;
+  left: 9px;
+  top: 0;
+  width: 132px;
+  height: 37px;
+}
+
+.markerStart {
+  position: absolute;
+  left: 0;
+  top: 34px;
+  width: 3px;
+  height: 3px;
+}
+
+.markerOne {
+  position: absolute;
+  left: 54px;
+  top: 43px;
+  width: 8px;
+  height: 8px;
+}
+
+.markerTwo {
+  position: absolute;
+  left: 102px;
+  top: 43px;
+  width: 8px;
+  height: 8px;
+}
+
+.playerControlsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-xl);
+}
+
+.playerControlsLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  min-width: 0;
+}
+
+.roundGhostButton {
+  width: 34px;
+  height: 34px;
+  border-radius: 653px;
+  border: none;
+  background: rgba(255, 255, 255, 0.05);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+}
+
+.bookmarkImg {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+.progressMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  min-width: 0;
+}
+
+.progressText {
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+}
+
+.speedPill {
+  border: none;
+  border-radius: var(--radius-comp1);
+  padding: 2px 10px;
+  min-width: 31px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  font: inherit;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.controlGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  flex-shrink: 0;
+}
+
+.squareGhostButton {
+  height: 34px;
+  width: 28px;
+  border: none;
+  border-radius: var(--radius-comp0);
+  background: rgba(255, 255, 255, 0.05);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-elements-m);
+  box-sizing: border-box;
+  cursor: pointer;
+  color: inherit;
+}
+
+.squareGhostButton .seekIcon {
+  width: 12.8px;
+  height: 16.5px;
+  opacity: 0.8;
+}
+
+.mainControl {
+  width: 54px;
+}
+
+.mainControl .playIcon {
+  width: 10.6px;
+  height: 11.7px;
+  color: var(--text-inverse);
+}
+
+.sheet {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--background);
+  border-top-left-radius: var(--radius-card);
+  border-top-right-radius: var(--radius-card);
+  padding: var(--space-elements-l);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-l);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  gap: var(--space-elements-xl);
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tabItem {
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.tabActive {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.transcriptList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-l);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.transcriptItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-elements-s);
+}
+
+.itemHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-elements-s);
+}
+
+.speaker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-xs);
+  min-width: 0;
+}
+
+.timeAndAction {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-elements-xxs);
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: var(--size-comph-xs);
+  height: var(--size-comph-xs);
+  border-radius: 50%;
+}
+
+.pendingAvatarIcon {
+  width: var(--size-comph-xs);
+  height: var(--size-comph-xs);
+  display: block;
+}
+
+.speakerName {
+  color: var(--text-primary);
+}
+
+.timestamp {
+  color: var(--text-secondary);
+}
+
+.inlineIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.itemBody {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.highlightText {
+  color: var(--text-bt-default);
+}
+
+.divider {
+  height: 1px;
+  width: 100%;
+  background: var(--divider-list);
+}
+
+/* —— 播放速度：CustomPopup 挂载在 .container，面板内容区 —— */
+
+.speedPanel {
+  width: 100%;
+  height: auto;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  background: var(--container-primary);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  padding-bottom: calc(var(--safe-area-inset-bottom, 0px) + var(--space-elements-l));
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.speedHeader {
+  position: relative;
+  flex-shrink: 0;
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-elements-xl);
+  box-sizing: border-box;
+}
+
+.speedSheetTitle {
+  margin: 0;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.speedHeaderClose {
+  position: absolute;
+  right: var(--space-elements-l);
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--size-comph-xs);
+  height: var(--size-comph-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.speedHeaderCloseIcon {
+  font-size: 18px;
+}
+
+.speedListWrap {
+  flex: 1;
+  min-height: 0;
+  margin: 0 var(--space-elements-l);
+  padding: var(--space-elements-l);
+  border-radius: var(--radius-comp1);
+  background: var(--container-secondary);
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.speedList {
+  display: flex;
+  flex-direction: column;
+}
+
+.speedRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: var(--space-elements-m);
+  padding: 0 0 var(--space-elements-l);
+  margin-bottom: var(--space-elements-l);
+  border: none;
+  border-bottom: 1px solid var(--divider-list);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.speedRow:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.speedRowLabel {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.speedCheck {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.speedCheckSpacer {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.speedSheetFooter {
+  flex-shrink: 0;
+  padding: var(--space-elements-l) var(--space-elements-l) 0;
+}
+
+.speedSaveBtn {
+  width: 100%;
+  max-width: 362px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-comph-s);
+  border: none;
+  border-radius: var(--radius-comp1);
+  background: var(--container-bp-default);
+  color: var(--text-inverse);
+  cursor: pointer;
+  box-sizing: border-box;
+  font: inherit;
+}
+
+@media (max-width: 450px) {
+  .container {
+    max-width: 100vw;
+  }
+}

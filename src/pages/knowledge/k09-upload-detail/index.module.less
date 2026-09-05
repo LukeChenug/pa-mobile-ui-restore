@@ -1,0 +1,177 @@
+/* k09 AI 收纳动态 — HTML 转页面，Token kebab-case；无内嵌状态栏（由 MobilePreview 承接） */
+
+@project-font-stack: var(--font-montserrat-name), var(--font-notosanssc-name), 'Montserrat', 'Noto Sans SC', sans-serif;
+
+.cardContainer {
+  width: 100%;
+  max-width: 402px;
+  margin: 0 auto;
+  position: relative;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background-color: var(--background);
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto !important;
+  min-height: 0;
+  border: 1px solid var(--border-weak-default);
+  overflow-x: clip;
+  box-shadow: 0 20px 40px rgba(43, 45, 40, 0.08);
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+  font-family: @project-font-stack;
+
+  :global {
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+  }
+
+  :global(::-webkit-scrollbar) {
+    width: var(--space-elements-min);
+    background: transparent;
+  }
+
+  :global(#hojo-header) {
+    flex-shrink: 0;
+  }
+}
+
+.filterTabs {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-elements-xl);
+  padding: var(--space-elements-s) var(--space-elements-l);
+  background-color: var(--background);
+}
+
+.filterTab {
+  margin: 0;
+  padding: var(--space-elements-min);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.filterTabActive {
+  color: var(--text-title);
+}
+
+.scrollContent {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: var(--space-elements-min) var(--space-elements-min) var(--space-elements-l);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.dynList {
+  display: flex;
+  flex-direction: column;
+  margin: 0 var(--space-card-padding-left-right-s);
+}
+
+.dynRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-elements-m);
+  padding: var(--space-elements-m) 0;
+  border-bottom: 0.5px solid var(--divider-list);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.dynRowMain {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-element-xxs);
+}
+
+.dynRowTitle {
+  color: var(--text-title);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-all;
+}
+
+.dynRowMeta {
+  color: var(--text-secondary);
+}
+
+.dynIconWrap {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.dynIconSvg {
+  width: 40px;
+  height: 40px;
+  display: block;
+  fill: none;
+}
+
+.dynIconCenterTask {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.paTypePlate {
+  background-color: var(--container-primary);
+  border-radius: var(--radius-image-m);
+}
+
+.dynPaTypeIcon {
+  width: 20px;
+  height: 20px;
+  display: block;
+  object-fit: contain;
+}
+
+.dynRingTrack {
+  fill: none;
+  stroke: var(--border-weak-default);
+  stroke-width: 1.5;
+}
+
+.dynRingProgress {
+  fill: none;
+  stroke: var(--text-bt-default);
+  stroke-width: 2;
+  stroke-dasharray: 89.5 29.9;
+  stroke-linecap: round;
+}
+
+.dynRingProgressPct1 {
+  stroke-dasharray: 1.19 118.19;
+}

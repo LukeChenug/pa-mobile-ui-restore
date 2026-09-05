@@ -1,0 +1,42 @@
+<svg width="24" height="31" viewBox="0 0 24 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon/Illust/MainComponent">
+
+
+<g id="icon/illust-voice-message-gray">
+<g id="Size=100">
+<g id="Group 2147209729">
+<g id="Union" filter="url(#filter0_n_1166_2509)">
+<path d="M2.86618 14.5506C2.86643 19.3649 6.76941 23.2677 11.5837 23.2681C16.3983 23.2681 20.3023 19.3652 20.3026 14.5506V13.953H23.1687V14.5506C23.1685 20.4624 18.739 25.3368 13.0182 26.0433V30.8352H10.152V26.0433C4.43052 25.3375 0.000231737 20.463 0 14.5506V13.953H2.86618V14.5506Z" fill="url(#paint0_linear_1166_2509)"/>
+<path d="M18.2173 13.7347C18.2171 17.3621 15.2768 20.3024 11.6494 20.3026C8.02197 20.3026 5.08176 17.3621 5.08159 13.7347V6.56786C5.08159 2.94053 8.02212 0 11.6494 0C15.2768 0 18.2173 2.94053 18.2173 6.56786V13.7347Z" fill="url(#paint1_linear_1166_2509)"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_n_1166_2509" x="0" y="0" width="23.1689" height="30.8354" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="15 15" stitchTiles="stitch" numOctaves="3" result="noise" seed="5386" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(0,0,0,0.10)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_1166_2509">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_1166_2509" x1="-5.52781" y1="34.4563" x2="23.3617" y2="34.8718" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#D0D0D0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_1166_2509" x1="-5.52781" y1="34.4563" x2="23.3617" y2="34.8718" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#D0D0D0"/>
+</linearGradient>
+</defs>
+</svg>
