@@ -1,0 +1,4 @@
+interface:
+  display_name: "Crspy UI Design"
+  short_description: "Generate and review Crspy mobile AI product UI"
+  default_prompt: "Use $crspy-ui-design to create a Crspy mobile UI from this product requirement."
